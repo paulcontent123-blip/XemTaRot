@@ -32,6 +32,7 @@ yarn-error.log*
 
 # env files (can opt-in for committing if needed)
 .env*
+!.env.example
 
 # vercel
 .vercel
@@ -39,3 +40,25 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Cấu hình / hướng dẫn cho công cụ AI (Claude Code, Codex, ...) — không đưa lên git
+.claude/
+.codex/
+.agents/
+.mcp.json
+CLAUDE.md
+CLAUDE.local.md
+AGENTS.md
+
+# OS / editor
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.log
+*.swp
+
+# Supabase CLI (trạng thái liên kết dự án cục bộ; supabase/.gitignore cũng đã chặn .temp)
+/supabase/.temp
+/supabase/.branches

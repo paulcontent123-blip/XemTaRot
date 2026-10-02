@@ -1,0 +1,2325 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta name="description" content="XemTarot.com.vn — Bói bài Tarot online miễn phí. Rút bài AI 24/7, đặt lịch Reader 1-1, học Tarot, quà tặng tâm linh.">
+<title>XemTarot.com.vn — Tarot Online · AI 24/7 · Reader 1-1</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ── TOKENS ───────────────────────────────────────────────── */
+:root{
+  --bg:#FFF8F2;--bg2:#FFF1E6;--bg3:#FFE8D6;
+  --surface:#FFFFFF;--surface2:#FEF6EE;
+  --border:#EDCFB8;--border2:#DEB99A;
+  --ink:#1A1208;--ink2:#4A3728;--muted:#7A6454;--faint:#B8A090;
+  --ora:#D4560A;--ora2:#B84608;--ora-l:rgba(212,86,10,.09);--ora-g:rgba(212,86,10,.18);
+  --amb:#E8990A;--amb-l:rgba(232,153,10,.09);--amb-g:rgba(232,153,10,.2);
+  --purple:#7B4FA0;--purple-l:rgba(123,79,160,.09);
+  --rose:#C0446A;--rose-l:rgba(192,68,106,.09);
+  --teal:#178A76;--teal-l:rgba(23,138,118,.09);
+  --green:#2E7D52;
+  --sh:0 2px 10px rgba(212,86,10,.07);--sh2:0 10px 36px rgba(212,86,10,.13);--sh3:0 20px 60px rgba(0,0,0,.12);
+  --r:10px;--r2:16px;--r3:24px;
+  --pf:'Playfair Display',Georgia,serif;--sans:'Inter',system-ui,sans-serif;
+  --nav-h:52px;
+}
+[data-theme="dark"]{
+  --bg:#0D0818;--bg2:#160D2A;--bg3:#1E1040;
+  --surface:#160D2A;--surface2:#1E1040;
+  --border:#2E1A4A;--border2:#3D2560;
+  --ink:#F0E6FF;--ink2:#C8B0E8;--muted:#8A70AA;--faint:#4A3068;
+  --ora:#D4960A;--ora2:#F0AA10;--ora-l:rgba(212,150,10,.12);--ora-g:rgba(212,150,10,.25);
+  --amb:#F0C020;--amb-l:rgba(240,192,32,.1);--amb-g:rgba(240,192,32,.22);
+  --purple:#A07ACA;--purple-l:rgba(160,122,202,.12);
+  --sh:0 2px 10px rgba(0,0,0,.3);--sh2:0 10px 36px rgba(0,0,0,.4);--sh3:0 20px 60px rgba(0,0,0,.5);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);background:var(--bg);color:var(--ink);font-size:14px;line-height:1.7;transition:background .3s,color .3s}
+
+/* ── NAV ──────────────────────────────────────────────────── */
+nav{position:sticky;top:0;z-index:600;height:var(--nav-h);background:rgba(255,248,242,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);display:flex;align-items:center;padding:0 24px;gap:0;transition:background .3s,border .3s;overflow:visible}
+[data-theme="dark"] nav{background:rgba(13,8,24,.94)}
+[data-theme="dark"] footer{background:#06030F !important;border-top-color:var(--ora)}
+[data-theme="dark"] footer .ft-logo{color:#fff !important}
+[data-theme="dark"] footer .ft-about{color:rgba(255,255,255,.32) !important}
+[data-theme="dark"] footer .ft-col h4{color:rgba(255,255,255,.28) !important}
+[data-theme="dark"] footer .ft-col a{color:rgba(255,255,255,.32) !important}
+[data-theme="dark"] footer .ft-col a:hover{color:#fff !important}
+[data-theme="dark"] footer .ft-bot{color:rgba(255,255,255,.25) !important}
+[data-theme="dark"] footer .ft-disc{color:rgba(255,255,255,.15) !important}
+.nav-logo{display:flex;align-items:center;gap:7px;cursor:pointer;flex-shrink:0;margin-right:18px}
+.nav-logo-ico{width:26px;height:26px;background:linear-gradient(135deg,var(--purple),var(--ora));border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:13px}
+.nav-logo-text{font-family:var(--pf);font-size:15px;font-weight:700;color:var(--ora);letter-spacing:-.2px}
+.nav-logo-sub{font-size:9px;font-weight:500;color:var(--muted);margin-left:1px}
+.nav-links{display:flex;flex:1;gap:0;overflow:visible}
+.nl{padding:0 10px;height:var(--nav-h);display:flex;align-items:center;font-size:12px;font-weight:500;color:var(--muted);cursor:pointer;border:none;background:transparent;font-family:var(--sans);transition:color .15s;white-space:nowrap;position:relative}
+.nl:hover,.nl.on{color:var(--ora)}
+.nl.on::after{content:'';position:absolute;bottom:0;left:8px;right:8px;height:2px;background:var(--ora);border-radius:2px 2px 0 0}
+.nav-drop{position:relative}.nav-drop:hover .ddm{display:block}
+.ddm{display:none;position:absolute;top:var(--nav-h);left:0;background:var(--surface);border:1px solid var(--border);border-top:2px solid var(--ora);box-shadow:var(--sh2);padding:5px 0;min-width:210px;z-index:700;border-radius:0 0 var(--r) var(--r)}
+.ddi{display:block;padding:9px 14px;font-size:12px;color:var(--muted);cursor:pointer;border:none;background:transparent;font-family:var(--sans);width:100%;text-align:left;transition:all .15s}
+.ddi:hover{background:var(--bg2);color:var(--ora)}
+.nav-r{display:flex;gap:7px;align-items:center;margin-left:auto;flex-shrink:0}
+.btn-sm{font-size:11.5px;font-weight:600;padding:6px 13px;border:1.5px solid var(--border2);border-radius:20px;color:var(--muted);background:transparent;cursor:pointer;font-family:var(--sans);transition:all .2s;white-space:nowrap}
+.btn-sm:hover{border-color:var(--ora);color:var(--ora)}
+.btn-cta-nav{font-size:11.5px;font-weight:600;padding:6px 14px;border:none;background:var(--ora);color:#fff;cursor:pointer;font-family:var(--sans);transition:all .2s;border-radius:20px;white-space:nowrap}
+.btn-cta-nav:hover{background:var(--ora2)}
+.theme-toggle{width:30px;height:30px;border:1px solid var(--border);border-radius:50%;background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:14px;transition:all .2s;flex-shrink:0}
+.theme-toggle:hover{background:var(--bg2)}
+
+/* ── PAGES ──────────────────────────────────────────────────── */
+.page{display:none}.page.on{display:block}
+
+/* ── TICKER ─────────────────────────────────────────────────── */
+.ticker{background:linear-gradient(90deg,var(--purple),var(--ora));overflow:hidden;padding:5px 0}
+.ticker-track{display:flex;width:max-content;animation:tick 60s linear infinite}
+@keyframes tick{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+.ti{display:inline-flex;align-items:center;gap:6px;font-size:10.5px;font-weight:600;color:rgba(255,255,255,.88);padding:0 20px;white-space:nowrap;font-family:var(--sans)}
+.ts{color:rgba(255,255,255,.4);font-size:7px}
+
+/* ── FLOAT ───────────────────────────────────────────────────── */
+.float-bar{position:fixed;bottom:20px;right:16px;z-index:500;display:flex;flex-direction:column;gap:7px;align-items:flex-end}
+.fb{display:flex;align-items:center;gap:7px;padding:9px 14px;border:none;border-radius:24px;font-size:12.5px;font-weight:600;cursor:pointer;font-family:var(--sans);box-shadow:var(--sh2);transition:all .2s;white-space:nowrap}
+.fb-free{background:var(--ora);color:#fff}.fb-free:hover{background:var(--ora2)}
+.fb-ai{background:var(--purple);color:#fff}.fb-ai:hover{background:#6A3F8E}
+.fb-zalo{background:#0068FF;color:#fff}.fb-zalo:hover{background:#0055CC}
+
+/* ── HERO ──────────────────────────────────────────────────── */
+.hero{background:linear-gradient(150deg,var(--bg) 0%,var(--bg2) 60%,var(--bg) 100%);padding:56px 32px 48px;border-bottom:1px solid var(--border);position:relative;overflow:hidden}
+.hero::before{content:'✦ ✦ ✦';position:absolute;font-size:120px;right:-30px;top:-20px;opacity:.04;pointer-events:none;letter-spacing:60px;color:var(--ora)}
+.hero-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 380px;gap:56px;align-items:center}
+.hero-label{font-size:10px;font-weight:600;letter-spacing:.12em;color:var(--amb);margin-bottom:16px;font-family:var(--sans)}
+.hero-h{font-family:var(--pf);font-size:48px;font-weight:400;line-height:1.1;color:var(--ink);margin-bottom:16px}
+.hero-h i{font-style:italic;color:var(--ora)}
+.hero-sub{font-size:14.5px;color:var(--muted);line-height:1.85;margin-bottom:24px;max-width:440px}
+.hero-acts{display:flex;gap:10px;margin-bottom:28px;flex-wrap:wrap}
+.btn-main{background:var(--ora);color:#fff;border:none;padding:13px 24px;font-size:13.5px;font-weight:600;font-family:var(--sans);cursor:pointer;transition:all .2s;border-radius:28px}
+.btn-main:hover{background:var(--ora2);transform:translateY(-1px)}
+.btn-ghost{background:transparent;color:var(--ora);border:2px solid var(--ora);padding:12px 22px;font-size:13.5px;font-weight:600;font-family:var(--sans);cursor:pointer;transition:all .2s;border-radius:28px}
+.btn-ghost:hover{background:var(--ora);color:#fff}
+.hero-stats{display:flex;gap:20px;border-top:1px solid var(--border);padding-top:20px;flex-wrap:wrap}
+.hs-n{font-family:var(--pf);font-size:20px;font-weight:600;color:var(--ora)}
+.hs-l{font-size:10.5px;color:var(--muted);margin-top:1px}
+.hdiv{width:1px;height:32px;background:var(--border);align-self:center}
+
+/* ── BREATH + CARD DRAW (hero right) ─────────────────────────── */
+.draw-panel{background:var(--surface);border:1.5px solid var(--border);border-radius:var(--r2);padding:22px;box-shadow:var(--sh2);position:relative}
+.dp-label{font-size:10px;font-weight:600;letter-spacing:.1em;color:var(--amb);margin-bottom:14px;font-family:var(--sans)}
+
+/* topic chips */
+.topic-chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+.chip{padding:6px 12px;border:1.5px solid var(--border);border-radius:20px;font-size:11.5px;font-weight:600;color:var(--muted);cursor:pointer;transition:all .2s;background:transparent;font-family:var(--sans)}
+.chip:hover,.chip.on{border-color:var(--ora);color:var(--ora);background:var(--ora-l)}
+
+/* breath timer */
+#breath-screen{text-align:center;padding:10px 0 14px}
+.breath-ring{width:80px;height:80px;border-radius:50%;border:3px solid var(--border);display:flex;align-items:center;justify-content:center;margin:0 auto 12px;position:relative;background:var(--surface)}
+.breath-ring::before{content:'';position:absolute;inset:-3px;border-radius:50%;border:3px solid var(--ora);clip-path:inset(0 0 0 0);animation:breathe-ring 5s ease-in-out infinite;opacity:.7}
+@keyframes breathe-ring{0%,100%{clip-path:polygon(50% 50%,50% 0%,50% 0%,50% 0%,50% 0%)}50%{clip-path:polygon(50% 50%,100% 0%,100% 100%,0% 100%,0% 0%)}}
+.breath-n{font-family:var(--pf);font-size:28px;font-weight:700;color:var(--ora)}
+.breath-label{font-size:11px;color:var(--muted);margin-bottom:8px}
+.sp-btn{padding:9px 12px;border:1.5px solid var(--border);border-radius:var(--r);background:var(--bg);font-size:12px;color:var(--muted);cursor:pointer;text-align:left;font-family:var(--sans);transition:all .2s;width:100%}
+.sp-btn:hover{border-color:var(--ora)}
+.sp-btn.sp-active{border-color:var(--ora);background:var(--ora-l);color:var(--ora);font-weight:600}
+.sp-btn.sp-premium{border-color:var(--purple);background:var(--purple-l);color:var(--purple);font-weight:600}
+/* Card slots */
+.card-slots{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:16px 0}
+.card-slot{display:flex;flex-direction:column;align-items:center;gap:6px}
+.card-slot-frame{width:64px;height:100px;border:2px solid var(--ora-g);border-radius:8px;background:linear-gradient(135deg,#2D1260,#1A0A38);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .3s;position:relative;overflow:hidden}
+.card-slot-frame:hover{border-color:var(--ora);transform:translateY(-4px);box-shadow:0 8px 20px rgba(232,93,4,.3)}
+.card-slot-frame.flipped{background:linear-gradient(135deg,var(--ora-l),var(--bg2));border-color:var(--ora)}
+.card-slot-back{font-size:22px}
+.card-slot-label{font-size:9.5px;font-weight:600;color:var(--muted);text-align:center;max-width:68px;line-height:1.3}
+/* Celtic cross layout */
+.celtic-grid{display:grid;grid-template-columns:repeat(5,52px);grid-template-rows:repeat(4,52px);gap:4px;margin:10px auto;width:fit-content;position:relative}
+.celtic-cell{width:52px;height:80px;border:2px solid var(--ora-g);border-radius:6px;background:linear-gradient(135deg,#2D1260,#1A0A38);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .3s;font-size:16px}
+.celtic-cell:hover{border-color:var(--ora);transform:scale(1.05)}
+.celtic-cell.empty{border:none;background:transparent;pointer-events:none}
+.celtic-cell.flipped{background:linear-gradient(135deg,var(--ora-l),var(--bg2));border-color:var(--ora)}
+.breath-bar{height:3px;background:var(--border);border-radius:2px;overflow:hidden}
+.breath-prog{height:100%;background:linear-gradient(90deg,var(--purple),var(--ora));border-radius:2px;transition:width .3s linear;width:0%}
+
+/* arc of cards */
+#arc-screen{display:none}
+.arc-title{font-size:12px;color:var(--muted);text-align:center;margin-bottom:14px;font-family:var(--sans)}
+.arc-container{position:relative;height:120px;margin-bottom:14px;overflow:visible}
+.arc-card{position:absolute;bottom:0;left:50%;width:40px;height:60px;transform-origin:bottom center;cursor:pointer;transition:transform .15s}
+.arc-card .card-face{width:40px;height:60px;background:linear-gradient(135deg,#3D1A6E,#6B3FA0);border-radius:6px;border:1.5px solid rgba(255,255,255,.15);display:flex;align-items:center;justify-content:center;font-size:16px;box-shadow:0 2px 8px rgba(0,0,0,.2);transition:all .3s}
+.arc-card:hover .card-face{box-shadow:0 0 14px rgba(212,86,10,.6);border-color:var(--ora)}
+.arc-card.selected .card-face{background:linear-gradient(135deg,var(--ora2),var(--amb));animation:glow-pulse .6s ease-in-out}
+@keyframes glow-pulse{0%,100%{box-shadow:0 0 0 rgba(212,86,10,.6)}50%{box-shadow:0 0 24px rgba(212,86,10,.9)}}
+.arc-card.flipping .card-face{animation:flip-card 1.5s ease-in-out forwards}
+@keyframes flip-card{0%{transform:rotateY(0deg)}50%{transform:rotateY(90deg);background:linear-gradient(135deg,#3D1A6E,#6B3FA0)}51%{transform:rotateY(90deg)}100%{transform:rotateY(0deg)}}
+.arc-hint{text-align:center;font-size:11px;color:var(--muted);margin-bottom:12px}
+.btn-draw-arc{width:100%;background:var(--ora);color:#fff;border:none;border-radius:28px;padding:11px;font-size:13px;font-weight:600;cursor:pointer;font-family:var(--sans);transition:all .2s}
+.btn-draw-arc:hover{background:var(--ora2)}
+
+/* flip result */
+#flip-result{display:none;text-align:center;padding:8px 0}
+.fr-ico{font-size:38px;margin-bottom:8px}
+.fr-name{font-family:var(--pf);font-size:16px;font-weight:600;color:var(--ora);margin-bottom:4px}
+.fr-vi{font-size:11px;color:var(--muted);margin-bottom:8px}
+.fr-msg{font-size:12.5px;color:var(--ink2);line-height:1.7;margin-bottom:12px}
+.fr-cta{font-size:11.5px;font-weight:600;color:var(--purple);cursor:pointer;text-decoration:underline}
+
+/* ── SECTIONS ──────────────────────────────────────────────── */
+.sec{max-width:1100px;margin:0 auto;padding:52px 32px}
+.sec-label{font-size:10px;font-weight:600;letter-spacing:.1em;color:var(--amb);margin-bottom:10px;font-family:var(--sans)}
+.sec-h{font-family:var(--pf);font-size:32px;font-weight:400;color:var(--ink);line-height:1.15;margin-bottom:8px}
+.sec-h b{font-weight:700;color:var(--ora)}
+.sec-p{font-size:14px;color:var(--muted);line-height:1.8;max-width:520px;margin-bottom:20px}
+.bg-sec{background:var(--bg2)}.bg-deep{background:var(--bg3)}
+.sdiv{height:1px;background:var(--border);max-width:1100px;margin:0 32px}
+
+/* ── TOPICS GRID ──────────────────────────────────────────── */
+.topic-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.tc{background:var(--surface);border:1.5px solid var(--border);border-radius:var(--r2);padding:20px 16px;cursor:pointer;transition:all .25s;text-align:center}
+.tc:hover{border-color:var(--ora);transform:translateY(-3px);box-shadow:var(--sh2)}
+.tc-ico{font-size:32px;margin-bottom:10px}
+.tc-name{font-size:13px;font-weight:600;font-family:var(--sans);color:var(--ink);margin-bottom:4px}
+.tc-desc{font-size:11.5px;color:var(--muted);line-height:1.55}
+.tc-badge{display:inline-block;margin-top:8px;font-size:9.5px;font-weight:600;padding:2px 9px;border-radius:10px}
+.tc-free{background:var(--teal-l);color:var(--teal);border:1px solid rgba(23,138,118,.2)}
+.tc-vip{background:var(--purple-l);color:var(--purple);border:1px solid rgba(123,79,160,.2)}
+
+/* ── AI TAROT CHAT ──────────────────────────────────────────── */
+.ai-demo{background:var(--surface);border:1.5px solid var(--border);border-radius:var(--r2);overflow:hidden;box-shadow:var(--sh)}
+.ai-header{background:linear-gradient(135deg,var(--purple),#4A2880);padding:14px 18px;display:flex;align-items:center;gap:10px}
+.ai-dot{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.4)}
+.ai-title{font-size:13px;font-weight:600;color:#fff;font-family:var(--sans)}
+.ai-sub{font-size:10.5px;color:rgba(255,255,255,.6);margin-left:auto}
+.ai-msgs{padding:16px;display:flex;flex-direction:column;gap:10px;min-height:180px}
+.msg-ai{align-self:flex-start;max-width:82%;background:var(--purple-l);border:1px solid rgba(123,79,160,.15);border-radius:0 var(--r) var(--r) var(--r);padding:10px 13px;font-size:12.5px;color:var(--ink);line-height:1.7}
+.msg-user{align-self:flex-end;max-width:78%;background:var(--ora);color:#fff;border-radius:var(--r) 0 var(--r) var(--r);padding:10px 13px;font-size:12.5px;line-height:1.65}
+.ai-input-row{display:flex;border-top:1px solid var(--border);padding:10px}
+.ai-inp{flex:1;border:none;background:transparent;font-size:12.5px;font-family:var(--sans);color:var(--ink);outline:none;padding:4px 8px}
+.ai-inp::placeholder{color:var(--faint)}
+.ai-send{background:var(--purple);color:#fff;border:none;padding:7px 14px;border-radius:20px;font-size:12px;font-weight:600;cursor:pointer;font-family:var(--sans);transition:all .2s}
+.ai-send:hover{background:#6A3F8E}
+.ai-limit{text-align:center;font-size:11px;color:var(--muted);padding:6px;border-top:1px solid var(--border);background:var(--bg2)}
+
+/* ── READER GRID ──────────────────────────────────────────── */
+.reader-grid{width:100%;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.rc{background:var(--surface);border:1.5px solid var(--border);border-radius:var(--r2);padding:18px;cursor:pointer;transition:all .25s;text-align:center}
+.rc:hover{border-color:var(--ora);box-shadow:var(--sh)}
+.rc-avatar{width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,var(--bg3),var(--bg2));display:flex;align-items:center;justify-content:center;font-size:24px;margin:0 auto 10px;border:2.5px solid var(--border)}
+.rc-name{font-size:14px;font-weight:600;font-family:var(--pf);color:var(--ink);margin-bottom:2px}
+.rc-exp{font-size:10.5px;color:var(--amb);font-weight:600;margin-bottom:6px}
+.rc-stars{color:var(--amb);font-size:12px;margin-bottom:6px}
+.rc-specs{display:flex;gap:4px;flex-wrap:wrap;justify-content:center;margin-bottom:10px}
+.rc-tag{font-size:9.5px;padding:2px 7px;border-radius:9px;background:var(--bg2);color:var(--muted);border:1px solid var(--border)}
+.rc-energy{font-size:10px;color:var(--purple);font-weight:600;margin-bottom:10px}
+.rc-btn{width:100%;padding:8px;border:1.5px solid var(--amb);border-radius:20px;font-size:11.5px;font-weight:600;color:var(--ora);background:transparent;cursor:pointer;font-family:var(--sans);transition:all .2s}
+.rc-btn:hover{background:var(--ora);color:#fff;border-color:var(--ora)}
+
+/* ── READER PORTFOLIO ──────────────────────────────────────── */
+.rp-modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:900;align-items:center;justify-content:center}
+.rp-modal.on{display:flex}
+.rp-box{background:var(--surface);max-width:560px;width:94%;max-height:90vh;overflow-y:auto;border-radius:var(--r2);border-top:3px solid var(--amb);position:relative}
+.rp-close{position:absolute;top:12px;right:14px;background:none;border:none;font-size:20px;cursor:pointer;color:var(--muted)}
+.rp-hero{background:linear-gradient(135deg,var(--bg3),var(--bg2));padding:24px;border-bottom:1px solid var(--border);text-align:center}
+.rp-av{width:80px;height:80px;border-radius:50%;background:var(--surface);display:flex;align-items:center;justify-content:center;font-size:32px;margin:0 auto 12px;border:3px solid var(--border)}
+.rp-name{font-family:var(--pf);font-size:22px;font-weight:700;color:var(--ink);margin-bottom:3px}
+.rp-tagline{font-size:12px;color:var(--muted);font-style:italic;margin-bottom:12px}
+.rp-stats{display:flex;justify-content:center;gap:20px}
+.rp-stat-n{font-family:var(--pf);font-size:20px;font-weight:700;color:var(--ora)}
+.rp-stat-l{font-size:10px;color:var(--muted)}
+.rp-body{padding:20px}
+.rp-section{margin-bottom:16px}
+.rp-sec-title{font-size:10px;font-weight:600;letter-spacing:.1em;color:var(--amb);margin-bottom:8px}
+.rp-chips{display:flex;gap:6px;flex-wrap:wrap}
+.rp-chip{font-size:11px;padding:4px 10px;background:var(--ora-l);color:var(--ora);border:1px solid var(--ora-g);border-radius:12px}
+.rp-review{background:var(--bg2);border-radius:var(--r);padding:12px 14px;font-size:12.5px;color:var(--ink2);line-height:1.7;font-style:italic;margin-bottom:8px}
+.rp-review-user{font-size:11px;color:var(--muted);margin-top:4px}
+.rp-book-btn{width:100%;background:var(--ora);color:#fff;border:none;border-radius:28px;padding:13px;font-size:14px;font-weight:600;cursor:pointer;font-family:var(--sans);margin-top:6px}
+
+/* ── GOIS ────────────────────────────────────────────────── */
+.goi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.goi{background:var(--surface);border:1.5px solid var(--border);border-radius:var(--r2);padding:24px 20px;cursor:pointer;transition:all .25s;position:relative;overflow:hidden}
+.goi:hover{border-color:var(--ora);box-shadow:var(--sh2)}
+.goi.hot{border-color:var(--ora);border-width:2px}
+.goi.hot::before{content:'PHỔ BIẾN';position:absolute;top:14px;right:-26px;background:var(--ora);color:#fff;font-size:8px;font-weight:700;padding:3px 36px;transform:rotate(45deg);width:100px;text-align:center;font-family:var(--sans)}
+.goi-ico{font-size:28px;margin-bottom:12px}
+.goi-name{font-family:var(--pf);font-size:16px;font-weight:600;color:var(--ink);margin-bottom:3px}
+.goi-time{font-size:11px;color:var(--muted);margin-bottom:12px}
+.goi-price{font-family:var(--pf);font-size:26px;font-weight:700;color:var(--ora)}
+.goi-price span{font-size:13px;font-weight:400;color:var(--muted)}
+.goi-orig{font-size:11px;color:var(--faint);text-decoration:line-through;margin-bottom:14px}
+.goi-feats{list-style:none;display:flex;flex-direction:column;gap:7px;margin-bottom:18px}
+.goi-feats li{display:flex;align-items:flex-start;gap:7px;font-size:12.5px;color:var(--muted)}
+.goi-feats li::before{content:"✓";color:var(--green);font-weight:700;flex-shrink:0;margin-top:1px}
+.goi-btn{width:100%;padding:11px;border:none;border-radius:28px;font-size:13px;font-weight:600;cursor:pointer;font-family:var(--sans);transition:all .2s}
+.goi-btn.pri{background:var(--ora);color:#fff}.goi-btn.pri:hover{background:var(--ora2)}
+.goi-btn.out{background:transparent;color:var(--ora);border:2px solid var(--ora)}.goi-btn.out:hover{background:var(--ora);color:#fff}
+
+/* ── TIMER WIDGET ──────────────────────────────────────────── */
+.timer-widget{background:linear-gradient(135deg,var(--surface2),var(--surface));border:1.5px solid var(--border);border-radius:var(--r2);padding:20px;box-shadow:var(--sh)}
+.tw-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.tw-label{font-size:10.5px;font-weight:600;color:var(--muted);font-family:var(--sans)}
+.tw-reader{font-size:12.5px;font-weight:600;color:var(--ink);font-family:var(--pf)}
+.tw-clock{text-align:center;margin-bottom:12px}
+.tw-time{font-family:var(--pf);font-size:48px;font-weight:700;color:var(--ora);line-height:1;margin-bottom:4px}
+.tw-time.warning{color:var(--rose);animation:pulse-red 1s infinite}
+@keyframes pulse-red{0%,100%{opacity:1}50%{opacity:.6}}
+.tw-progress{height:6px;background:var(--border);border-radius:3px;overflow:hidden;margin-bottom:14px}
+.tw-prog-bar{height:100%;background:linear-gradient(90deg,var(--purple),var(--ora));border-radius:3px;transition:width .5s linear}
+.tw-extend-banner{background:linear-gradient(135deg,var(--ora-l),var(--amb-l));border:1.5px solid var(--ora-g);border-radius:var(--r);padding:12px 14px;display:none;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.tw-extend-banner.show{display:flex}
+.tw-extend-text{font-size:12px;color:var(--ink2);line-height:1.5}
+.tw-extend-text strong{color:var(--ora)}
+.btn-extend{background:var(--ora);color:#fff;border:none;padding:8px 14px;border-radius:20px;font-size:12px;font-weight:600;cursor:pointer;font-family:var(--sans);white-space:nowrap;flex-shrink:0}
+.tw-controls{display:flex;gap:8px}
+.tw-btn{flex:1;padding:8px;border:1.5px solid var(--border);border-radius:20px;font-size:11.5px;font-weight:600;cursor:pointer;font-family:var(--sans);background:transparent;color:var(--muted);transition:all .2s}
+.tw-btn:hover{border-color:var(--ora);color:var(--ora)}
+.tw-btn.active{background:var(--ora);color:#fff;border-color:var(--ora)}
+
+/* ── GIFTING ──────────────────────────────────────────────── */
+.gift-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.gift-card{background:var(--surface);border:1.5px solid var(--border);border-radius:var(--r2);padding:20px;cursor:pointer;transition:all .25s;text-align:center;position:relative;overflow:hidden}
+.gift-card:hover{border-color:var(--amb);box-shadow:var(--sh2);transform:translateY(-2px)}
+.gift-card::before{content:attr(data-ribbon);position:absolute;top:12px;left:-28px;background:var(--rose);color:#fff;font-size:8px;font-weight:700;padding:3px 40px;transform:rotate(-45deg);width:110px;text-align:center;font-family:var(--sans)}
+.gf-ico{font-size:36px;margin-bottom:12px}
+.gf-name{font-family:var(--pf);font-size:15px;font-weight:600;color:var(--ink);margin-bottom:4px}
+.gf-desc{font-size:12px;color:var(--muted);line-height:1.65;margin-bottom:14px}
+.gf-price{font-family:var(--pf);font-size:22px;font-weight:700;color:var(--ora);margin-bottom:14px}
+.gf-btn{width:100%;background:var(--rose);color:#fff;border:none;border-radius:28px;padding:10px;font-size:12.5px;font-weight:600;cursor:pointer;font-family:var(--sans);transition:all .2s}
+.gf-btn:hover{background:#A83458}
+
+/* ── REVIEWS ──────────────────────────────────────────────── */
+.rv-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.rv{background:var(--surface);border:1.5px solid var(--border);border-radius:var(--r2);padding:18px;transition:all .2s}
+.rv:hover{box-shadow:var(--sh)}
+.rv-stars{color:var(--amb);font-size:13px;margin-bottom:9px}
+.rv-text{font-size:13px;color:var(--ink2);line-height:1.75;margin-bottom:11px;font-style:italic}
+.rv-user{font-size:12px;font-weight:600;color:var(--ink)}
+.rv-topic{font-size:11px;color:var(--ora)}
+
+/* ── BLOG ─────────────────────────────────────────────────── */
+.blog-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:20px}
+.bg-main{border:1.5px solid var(--border);border-radius:var(--r2);cursor:pointer;transition:all .2s;overflow:hidden}
+.bg-main:hover{border-color:var(--ora)}
+.bg-img{height:170px;background:linear-gradient(145deg,var(--bg2),var(--bg3));display:flex;align-items:center;justify-content:center;font-size:56px}
+.bg-body{padding:16px}
+.bg-cat{font-size:9px;font-weight:600;letter-spacing:.1em;color:var(--amb);margin-bottom:6px}
+.bg-title{font-family:var(--pf);font-size:15px;font-weight:600;color:var(--ink);line-height:1.38;margin-bottom:6px}
+.bg-exc{font-size:12px;color:var(--muted);line-height:1.7;margin-bottom:7px}
+.bg-date{font-size:10.5px;color:var(--faint)}
+.bg-side{display:flex;flex-direction:column;gap:9px}
+.bg-sm{border:1.5px solid var(--border);border-radius:var(--r);display:flex;cursor:pointer;transition:all .2s;overflow:hidden}
+.bg-sm:hover{border-color:var(--ora)}
+.bg-sm-img{width:76px;flex-shrink:0;background:linear-gradient(145deg,var(--bg2),var(--bg3));display:flex;align-items:center;justify-content:center;font-size:22px}
+.bg-sm-body{padding:8px 10px}
+.bg-sm-cat{font-size:8.5px;font-weight:600;letter-spacing:.1em;color:var(--amb);margin-bottom:2px}
+.bg-sm-title{font-size:12px;font-weight:600;color:var(--ink);line-height:1.35}
+.bg-sm-date{font-size:9.5px;color:var(--faint);margin-top:2px}
+
+/* ── PARTNER STRIP ──────────────────────────────────────────── */
+.ps{background:var(--bg2);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:14px 0;overflow:hidden}
+.ps-track{display:flex;width:max-content;animation:tick 28s linear infinite}
+.ps-item{padding:0 22px;opacity:.5;transition:opacity .2s;display:flex;align-items:center}
+.ps-item:hover{opacity:1}
+.ps-logo{font-family:var(--sans);font-size:12.5px;font-weight:600;color:var(--muted);white-space:nowrap}
+
+/* ── PARTNERSHIP HUB ──────────────────────────────────────── */
+.hub-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+[data-theme="dark"] .hub-card{background:#1A0D2E;border-color:rgba(255,255,255,.12)}
+[data-theme="dark"] .hub-title{color:#F0E6FF !important}
+[data-theme="dark"] .hub-desc{color:rgba(255,255,255,.65) !important}
+[data-theme="dark"] .hub-card>div{color:rgba(255,255,255,.55) !important}
+[data-theme="dark"] .hub-card .hub-ico{color:rgba(255,255,255,.9) !important}
+[data-theme="dark"] .hub-btn{background:var(--ora) !important;color:#fff !important}
+[data-theme="dark"] #pg-hop-tac .muted,.hub-feats,[style*="color:var(--muted)"]{color:rgba(255,255,255,.55)}
+[data-theme="dark"] .banner-slot{background:#1A0D2E;border-color:rgba(255,255,255,.12)}
+[data-theme="dark"] .banner-slot *{color:rgba(255,255,255,.6) !important}
+[data-theme="dark"] #pg-hop-tac h1,[data-theme="dark"] #pg-hop-tac .sec-label,[data-theme="dark"] #pg-hop-tac p{color:inherit}
+.hub-card{background:var(--surface);border:1.5px solid var(--border);border-radius:var(--r2);padding:24px;transition:all .25s}
+.hub-card:hover{border-color:var(--ora);box-shadow:var(--sh)}
+.hub-ico{font-size:30px;margin-bottom:12px}
+.hub-title{font-family:var(--pf);font-size:16px;font-weight:600;color:var(--ink);margin-bottom:5px}
+.hub-desc{font-size:12.5px;color:var(--muted);line-height:1.7;margin-bottom:14px}
+.hub-btn{padding:9px 18px;border:none;background:var(--green);color:#fff;border-radius:20px;font-size:12px;font-weight:600;cursor:pointer;font-family:var(--sans);transition:all .2s}
+.hub-btn:hover{background:#1E5E38}
+.banner-slot{background:linear-gradient(135deg,var(--bg2),var(--bg3));border:2px dashed var(--border2);border-radius:var(--r2);padding:28px;text-align:center;cursor:pointer}
+.banner-slot-txt{font-size:12px;color:var(--ink);margin-top:8px}
+
+/* ── FORM ──────────────────────────────────────────────────── */
+.contact-split{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
+.form-box{background:var(--surface);border:1.5px solid var(--border);border-radius:var(--r2);padding:24px}
+.form-title{font-family:var(--pf);font-size:17px;font-weight:600;color:var(--ink);margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid var(--border)}
+.fg{display:flex;flex-direction:column;gap:4px;margin-bottom:11px}
+.fg label{font-size:9.5px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;font-family:var(--sans)}
+.fg input,.fg select,.fg textarea{padding:9px 12px;border:1.5px solid var(--border);border-radius:8px;font-size:13.5px;font-family:var(--sans);color:var(--ink);outline:none;transition:border .15s;background:var(--bg);width:100%}
+.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:var(--ora);background:var(--surface)}
+.fg2{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.submit-btn{width:100%;background:var(--ora);color:#fff;border:none;border-radius:28px;padding:13px;font-size:14px;font-weight:600;font-family:var(--sans);cursor:pointer;transition:all .2s;margin-top:3px}
+.submit-btn:hover{background:var(--ora2)}
+.ci-box{background:var(--surface);border:1.5px solid var(--border);border-radius:var(--r2);padding:16px;margin-bottom:12px}
+.ci-title{font-family:var(--pf);font-size:14px;font-weight:600;color:var(--ink);margin-bottom:11px}
+.ci-btn{display:flex;align-items:center;gap:9px;padding:10px 13px;border:none;width:100%;cursor:pointer;font-size:13px;font-weight:600;font-family:var(--sans);margin-bottom:7px;transition:all .2s;border-radius:10px}
+.ci-btn:last-child{margin-bottom:0}
+.ci-btn-ora{background:var(--ora);color:#fff}.ci-btn-ora:hover{background:var(--ora2)}
+.ci-btn-zalo{background:#0068FF;color:#fff}.ci-btn-zalo:hover{background:#0055CC}
+
+/* ── ADMIN LOGIN ──────────────────────────────────────────── */
+/* ── ADMIN SIDEBAR ── */
+.dash-wrap{display:grid;grid-template-columns:220px 1fr;min-height:calc(100vh - 54px)}
+.dash-sidebar{background:#0D0517;padding:0;border-right:1px solid rgba(255,255,255,.08)}
+.dash-sidebar-user{padding:18px;border-bottom:1px solid rgba(255,255,255,.08);margin-bottom:6px}
+.dash-avatar{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--purple),var(--ora));display:flex;align-items:center;justify-content:center;font-size:20px;margin-bottom:9px}
+.dash-uname{font-size:13px;font-weight:700;color:#fff}
+.dash-urole{font-size:10.5px;color:rgba(255,255,255,.4);margin-top:2px}
+.dash-sec-label{font-size:9px;font-weight:700;letter-spacing:.12em;color:rgba(255,255,255,.25);text-transform:uppercase;padding:10px 18px 5px}
+.dash-mi{display:flex;align-items:center;gap:10px;padding:10px 18px;font-size:12.5px;font-weight:500;color:rgba(255,255,255,.5);cursor:pointer;transition:all .2s;border-left:3px solid transparent;border:none;background:transparent;font-family:var(--sans);width:100%;text-align:left}
+.dash-mi:hover{background:rgba(255,255,255,.05);color:rgba(255,255,255,.85)}
+.dash-mi.active{background:rgba(255,255,255,.08);color:#fff;border-left:3px solid var(--ora)}
+.dash-mi .mi-ico{font-size:16px;width:20px;text-align:center;flex-shrink:0}
+.dash-main{background:var(--bg);padding:28px 32px;min-height:80vh;overflow-y:auto}
+.dash-topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px;padding-bottom:18px;border-bottom:1px solid var(--border)}
+.dash-title{font-size:20px;font-weight:800;color:var(--ink);letter-spacing:-.3px}
+.sg4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:24px}
+.sg3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:24px}
+.sg2{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-bottom:24px}
+.dcard{background:var(--surface);border:1.5px solid var(--border);border-radius:var(--r2);padding:18px}
+.dcard-ico{font-size:20px;float:right}
+.dcard-l{font-size:10px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px;clear:none}
+.dcard-v{font-size:26px;font-weight:800}
+.dcard-sub{font-size:11px;color:var(--muted);margin-top:3px}
+.dt{width:100%;border-collapse:collapse;font-size:13px}
+.dt th{background:var(--purple);color:#fff;padding:10px 13px;text-align:left;font-size:11.5px;font-weight:700}
+.dt td{padding:10px 13px;border-bottom:1px solid var(--border);vertical-align:middle}
+.dt tr:nth-child(even) td{background:var(--bg2)}
+.dt tr:hover td{background:var(--bg3)}
+.sp{font-size:10.5px;font-weight:700;padding:3px 9px;border-radius:20px}
+.sp-new{background:var(--ora-l);color:var(--ora)}
+.sp-done{background:rgba(16,185,129,.1);color:#059669}
+.sp-wait{background:rgba(200,168,75,.1);color:var(--amb)}
+.sp-active{background:rgba(16,185,129,.1);color:#059669}
+.admin-screen{display:flex;align-items:center;justify-content:center;min-height:70vh;padding:40px}
+.admin-box{background:var(--surface);border:1.5px solid var(--border);border-radius:var(--r2);padding:36px;max-width:420px;width:100%;box-shadow:var(--sh2)}
+.admin-logo{text-align:center;margin-bottom:24px}
+.admin-logo-ico{font-size:40px;margin-bottom:8px}
+.admin-logo-text{font-family:var(--pf);font-size:22px;font-weight:700;color:var(--ora)}
+.admin-logo-sub{font-size:12px;color:var(--muted);margin-top:2px}
+.admin-tabs{display:flex;border:1.5px solid var(--border);border-radius:8px;overflow:hidden;margin-bottom:20px}
+.admin-tab{flex:1;padding:9px;text-align:center;font-size:12px;font-weight:600;color:var(--muted);cursor:pointer;transition:all .2s;border:none;background:transparent;font-family:var(--sans)}
+.admin-tab.on{background:var(--ora);color:#fff}
+
+/* ── MODAL ──────────────────────────────────────────────────── */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:800;align-items:center;justify-content:center}
+.modal-overlay.on{display:flex}
+.modal{background:var(--surface);max-width:500px;width:92%;padding:26px;position:relative;max-height:90vh;overflow-y:auto;border-radius:var(--r2);border-top:3px solid var(--ora)}
+.modal-close{position:absolute;top:12px;right:14px;background:none;border:none;font-size:20px;cursor:pointer;color:var(--muted)}
+.modal-title{font-family:var(--pf);font-size:18px;font-weight:700;color:var(--ink);margin-bottom:3px}
+.modal-sub{font-size:12.5px;color:var(--muted);margin-bottom:16px;line-height:1.6}
+
+/* ── TOAST ──────────────────────────────────────────────────── */
+.toast{position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:var(--ora);color:#fff;padding:10px 22px;font-size:13.5px;font-family:var(--sans);font-weight:600;border-radius:28px;z-index:9999;opacity:0;transition:opacity .3s;pointer-events:none;white-space:nowrap;box-shadow:var(--sh2)}
+.toast.show{opacity:1}
+
+/* ── FOOTER ──────────────────────────────────────────────────── */
+footer{background:var(--ink);color:rgba(255,255,255,.38);padding:40px 32px 22px;border-top:3px solid var(--ora)}
+.ft-inner{max-width:1100px;margin:0 auto}
+.ft-grid{display:grid;grid-template-columns:1.8fr 1fr 1fr 1fr;gap:32px;margin-bottom:24px;padding-bottom:24px;border-bottom:1px solid rgba(255,255,255,.07)}
+.ft-logo{font-family:var(--pf);font-size:17px;font-weight:700;color:#fff;margin-bottom:6px}
+.ft-logo em{font-style:normal;color:var(--amb)}
+.ft-about{font-size:12px;line-height:1.7;max-width:200px;color:rgba(255,255,255,.32)}
+.ft-disc{font-size:10px;color:rgba(255,255,255,.16);margin-top:9px;line-height:1.65}
+.ft-col h4{font-size:9px;font-weight:600;text-transform:uppercase;letter-spacing:.12em;color:rgba(255,255,255,.28);margin-bottom:10px;font-family:var(--sans)}
+.ft-col a{display:block;font-size:12px;color:rgba(255,255,255,.32);margin-bottom:6px;cursor:pointer;transition:color .15s}
+.ft-col a:hover{color:#fff}
+.ft-bot{display:flex;justify-content:space-between;font-size:10.5px;flex-wrap:wrap;gap:5px}
+
+/* ── AFFILIATE BADGE ──────────────────────────────────────── */
+.aff-link{display:inline-flex;align-items:center;gap:4px;font-size:9.5px;font-weight:600;padding:2px 8px;background:var(--amb-l);color:var(--amb);border:1px solid var(--amb-g);border-radius:10px}
+.hb{background:var(--ora-l);border:1.5px solid var(--ora-g);border-left:4px solid var(--ora);border-radius:0 var(--r) var(--r) 0;padding:13px 18px;margin:14px 0}
+.hb-t{font-size:12.5px;font-weight:600;color:var(--ora);margin-bottom:4px}
+.hb-b{font-size:12px;color:var(--ink2);line-height:1.7}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo" onclick="go('home')">
+    <div class="nav-logo-ico">🔮</div>
+    <span class="nav-logo-text">XemTarot</span><span class="nav-logo-sub">.com.vn</span>
+  </div>
+  <div class="nav-links">
+    <button class="nl on" onclick="go('home',this)">Trang chủ</button>
+    <div class="nav-drop">
+      <button class="nl" onclick="go('xem-bai',this)">Xem Bài Free</button>
+      <div class="ddm">
+        <button class="ddi" onclick="go('xem-bai',null)">❤️ Tình yêu</button>
+        <button class="ddi" onclick="go('xem-bai',null)">💼 Công việc</button>
+        <button class="ddi" onclick="go('xem-bai',null)">💰 Tài chính</button>
+        <button class="ddi" onclick="go('xem-bai',null)">🌿 Sức khoẻ</button>
+        <button class="ddi" onclick="go('xem-bai',null)">🔮 Ngày hôm nay</button>
+      </div>
+    </div>
+    <button class="nl" onclick="go('ai-tarot',this)">🤖 AI Tarot 24/7</button>
+    <div class="nav-drop">
+      <button class="nl" onclick="go('dat-lich',this)">Đặt Lịch Reader</button>
+      <div class="ddm">
+        <button class="ddi" onclick="go('dat-lich',null)">Gói Cơ bản · 99k</button>
+        <button class="ddi" onclick="go('dat-lich',null)">Gói Tiêu chuẩn · 199k</button>
+        <button class="ddi" onclick="go('dat-lich',null)">Gói Healing · 350k</button>
+        <button class="ddi" onclick="go('dat-lich',null)">Gói VIP Năm · 1.5tr</button>
+        <button class="ddi" onclick="go('dat-lich',null)">Tất cả Reader</button>
+      </div>
+    </div>
+    <button class="nl" onclick="go('qua-tang',this)">🎁 Quà Tặng</button>
+    <div class="nav-drop">
+      <button class="nl" onclick="go('hop-tac',this)">Hợp Tác</button>
+      <div class="ddm">
+        <button class="ddi" onclick="go('hop-tac',null);setTimeout(function(){document.querySelector('#pg-tuyen-reader') && (document.querySelector('#pg-tuyen-reader').style.display='block')},100)">🧑‍🎤 Tuyển dụng Reader</button>
+        <button class="ddi" onclick="go('hop-tac',null)">🎓 XemTarot Academy</button>
+        <button class="ddi" onclick="go('hop-tac',null);setTimeout(function(){openModal('modal-b2b')},100)">🏢 Sự kiện B2B</button>
+        <button class="ddi" onclick="go('hop-tac',null)">📢 Affiliate & Referral</button>
+        <div style="border-top:1px solid var(--border);margin:5px 0"></div>
+        <button class="ddi" onclick="openModal('modal-booking')" style="color:var(--ora);font-weight:600">📣 Đặt banner quảng cáo →</button>
+      </div>
+    </div>
+    <div class="nav-drop">
+      <button class="nl" onclick="go('blog',this)">Blog</button>
+      <div class="ddm">
+        <button class="ddi" onclick="go('blog',null)">🌙 Tarot & Chiêm tinh</button>
+        <button class="ddi" onclick="go('blog',null)">❤️ Tình yêu & Năng lượng</button>
+        <button class="ddi" onclick="go('blog',null)">🔮 Hướng dẫn đọc bài</button>
+        <button class="ddi" onclick="go('blog',null)">✨ Chữa lành & Mindset</button>
+      </div>
+    </div>
+    <button class="nl" onclick="go('lien-he',this)">Liên Hệ</button>
+  </div>
+  <div class="nav-r">
+    <button class="theme-toggle" onclick="toggleTheme()" title="Chuyển giao diện" id="theme-btn">🌙</button>
+    <button class="btn-sm" onclick="go('xem-bai',null)">Rút bài free</button>
+    <button class="btn-cta-nav" onclick="openTimeslot(r.name,r.price)">Đặt lịch</button>
+    <button class="btn-sm" onclick="go('admin',null)" style="border-color:var(--purple);color:var(--purple)">⚙ Admin</button>
+  </div>
+</nav>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-track">
+    <span class="ti"><span class="ts">✦</span>AI Tarot 24/7 — Hỏi không giới hạn với gói 49k/tháng</span>
+    <span class="ti"><span class="ts">✦</span>Rút bài trải nghiệm 78 lá xòe vòng cung — Chạm &amp; Lật ngay</span>
+    <span class="ti"><span class="ts">✦</span>Tặng E-Voucher Healing 350k cho người thân — Giao qua Zalo tức thì</span>
+    <span class="ti"><span class="ts">✦</span>Affiliate Reader: Lan toả link cá nhân, nhận 70% phí mỗi buổi xem</span>
+    <span class="ti"><span class="ts">✦</span>AI Tarot 24/7 — Hỏi không giới hạn với gói 49k/tháng</span>
+    <span class="ti"><span class="ts">✦</span>Rút bài trải nghiệm 78 lá xòe vòng cung — Chạm &amp; Lật ngay</span>
+    <span class="ti"><span class="ts">✦</span>Tặng E-Voucher Healing 350k cho người thân — Giao qua Zalo tức thì</span>
+    <span class="ti"><span class="ts">✦</span>Affiliate Reader: Lan toả link cá nhân, nhận 70% phí mỗi buổi xem</span>
+  </div>
+</div>
+
+<!-- FLOAT -->
+<div class="float-bar">
+  <button class="fb fb-free" onclick="go('xem-bai',null)">🎴 Rút bài miễn phí</button>
+  <button class="fb fb-ai" onclick="go('ai-tarot',null)">🤖 AI Tarot 24/7</button>
+  <button class="fb fb-zalo" onclick="showToast('Đang mở Zalo...')">💬 Chat Reader</button>
+</div>
+
+<!-- ══ HOME ══════════════════════════════════════════════════ -->
+<div class="page on" id="pg-home">
+  <div class="hero">
+    <div class="hero-inner">
+      <div>
+        <div class="hero-label">✦ Nền tảng Tarot hàng đầu Việt Nam</div>
+        <h1 class="hero-h">Lắng nghe vũ trụ,<br>hiểu rõ <i>chính mình</i></h1>
+        <p class="hero-sub">Rút bài Tarot miễn phí với trải nghiệm lật bài 78 lá vòng cung sống động. Hỏi AI Tarot 24/7. Hoặc đặt lịch 1-1 với Reader chuyên nghiệp.</p>
+        <div class="hero-acts">
+          <button class="btn-main" onclick="go('xem-bai',null)">🎴 Rút bài ngay — miễn phí</button>
+          <button class="btn-ghost" onclick="go('ai-tarot',null)">🤖 Hỏi AI Tarot</button>
+        </div>
+        <div class="hero-stats">
+          <div><div class="hs-n">120K+</div><div class="hs-l">Lượt xem/tháng</div></div>
+          <div class="hdiv"></div>
+          <div><div class="hs-n">48</div><div class="hs-l">Reader chuyên nghiệp</div></div>
+          <div class="hdiv"></div>
+          <div><div class="hs-n">4.9★</div><div class="hs-l">Đánh giá trung bình</div></div>
+          <div class="hdiv"></div>
+          <div><div class="hs-n">AI 24/7</div><div class="hs-l">Từ 49k/tháng</div></div>
+        </div>
+      </div>
+      <!-- BREATH + ARC DRAW -->
+      <div class="draw-panel">
+        <div class="dp-label">✦ Rút bài hôm nay</div>
+        <div class="topic-chips" id="home-chips">
+          <button class="chip on" onclick="selectChip(this,'tinh-yeu')">❤️ Tình yêu</button>
+          <button class="chip" onclick="selectChip(this,'cong-viec')">💼 Công việc</button>
+          <button class="chip" onclick="selectChip(this,'tai-chinh')">💰 Tài chính</button>
+          <button class="chip" onclick="selectChip(this,'suc-khoe')">🌿 Sức khoẻ</button>
+        </div>
+        <!-- BREATH SCREEN -->
+        <div id="breath-screen">
+          <div class="breath-ring"><div class="breath-n" id="breath-num">5</div></div>
+          <div class="breath-label">Hít thở sâu và tập trung vào câu hỏi của bạn...</div>
+          <div class="breath-bar"><div class="breath-prog" id="breath-prog"></div></div>
+          <div style="text-align:center;margin-top:12px">
+            <button class="btn-main" style="font-size:12.5px;padding:10px 20px" onclick="startBreath()">✨ Bắt đầu hành trình</button>
+          </div>
+        </div>
+        <!-- ARC SCREEN -->
+        <div id="arc-screen">
+          <div class="arc-title" id="arc-hint-txt">Chạm vào lá bài bạn cảm thấy thu hút...</div>
+          <div class="arc-container" id="arc-container"></div>
+          <button class="btn-draw-arc" onclick="drawRandom()">🎴 Rút ngẫu nhiên</button>
+        </div>
+        <!-- RESULT -->
+        <div id="flip-result"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOPICS -->
+  <div class="bg-sec">
+    <div class="sec">
+      <div class="sec-label">Chọn chủ đề</div>
+      <h2 class="sec-h">Hôm nay bạn muốn <b>xem điều gì?</b></h2>
+      <div class="topic-grid" id="topic-grid"></div>
+    </div>
+  </div>
+
+  <!-- AI TAROT PREVIEW -->
+  <div class="sec">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center">
+      <div>
+        <div class="sec-label">Mới · AI Tarot 24/7</div>
+        <h2 class="sec-h">Hỏi <b>bất cứ điều gì</b>,<br>nhận câu trả lời ngay</h2>
+        <p class="sec-p">Không cần chờ Reader online. AI Tarot của chúng tôi được huấn luyện sâu trên 78 lá bài, phân tích theo bối cảnh riêng của bạn, bằng giọng văn thấu cảm và chữa lành.</p>
+        <div class="hb"><div class="hb-t">Miễn phí 1 câu/ngày</div><div class="hb-b">Gói không giới hạn chỉ từ <strong>49.000đ/tháng</strong> — ít hơn một tách cà phê.</div></div>
+        <button class="btn-main" onclick="go('ai-tarot',null)">Thử AI Tarot miễn phí →</button>
+      </div>
+      <div class="ai-demo">
+        <div class="ai-header">
+          <div class="ai-dot"></div><div class="ai-dot"></div><div class="ai-dot"></div>
+          <div class="ai-title" style="margin-left:6px">🔮 AI Tarot · Online</div>
+          <div class="ai-sub">49k/tháng không giới hạn</div>
+        </div>
+        <div class="ai-msgs">
+          <div class="msg-ai">Xin chào ✨ Hôm nay bạn muốn hỏi về điều gì? Hãy chia sẻ thật lòng — tôi ở đây để lắng nghe.</div>
+          <div class="msg-user">Mình và người yêu vừa cãi nhau vì chuyện tiền bạc, không biết có chia tay không...</div>
+          <div class="msg-ai">Tôi cảm nhận được sự lo lắng trong lời bạn chia sẻ 🌙 Hãy để tôi trải 3 lá bài — Quá khứ · Hiện tại · Tiềm năng — để nhìn sâu vào năng lượng của mối quan hệ này...</div>
+        </div>
+        <div class="ai-input-row">
+          <input class="ai-inp" placeholder="Hỏi bất cứ điều gì..." onkeydown="if(event.key==='Enter'){sendAiDemo(this)}">
+          <button class="ai-send" onclick="sendAiDemo(this.previousElementSibling)">Gửi</button>
+        </div>
+        <div class="ai-limit">1 câu hỏi miễn phí mỗi ngày · <span style="color:var(--ora);cursor:pointer;font-weight:600" onclick="go('ai-tarot',null)">Nâng cấp để hỏi không giới hạn →</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sdiv"></div>
+
+  <!-- READERS -->
+  <div class="sec">
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:20px">
+      <div><div class="sec-label">Đội ngũ Reader</div><h2 class="sec-h" style="font-size:28px">Reader <b>nổi bật</b></h2></div>
+      <button class="btn-ghost" style="padding:8px 18px;font-size:12.5px" onclick="go('dat-lich',null)">Xem tất cả →</button>
+    </div>
+    <div class="reader-grid" id="reader-grid"></div>
+  </div>
+
+  <!-- REVIEWS -->
+  <div class="bg-sec">
+    <div class="sec">
+      <div class="sec-label">Phản hồi thật</div>
+      <h2 class="sec-h">Khách hàng <b>chia sẻ gì?</b></h2>
+      <div class="rv-grid" id="rv-grid"></div>
+    </div>
+  </div>
+
+  <!-- GIFTING PREVIEW -->
+  <div class="sec">
+    <div class="sec-label">🎁 Quà tặng tâm linh</div>
+    <h2 class="sec-h">Gửi tặng <b>trải nghiệm chữa lành</b></h2>
+    <p class="sec-p">Người trẻ tặng nhau trải nghiệm tinh thần. Mua E-Voucher xem Tarot, hệ thống tự gửi thiệp điện tử kèm mã kích hoạt qua Zalo/Email.</p>
+    <div class="gift-grid" id="gift-grid"></div>
+  </div>
+
+  <!-- PARTNER -->
+  <div class="ps">
+    <div class="ps-track">
+      <div class="ps-item"><div class="ps-logo">🃏 Rider-Waite Tarot</div></div>
+      <div class="ps-item"><div class="ps-logo">🌙 Thoth Tarot</div></div>
+      <div class="ps-item"><div class="ps-logo">🔮 Osho Zen Tarot</div></div>
+      <div class="ps-item"><div class="ps-logo">✨ Cộng đồng Tarot VN</div></div>
+      <div class="ps-item"><div class="ps-logo">🌟 VEA Media</div></div>
+      <div class="ps-item"><div class="ps-logo">💫 The Wild Unknown</div></div>
+      <div class="ps-item"><div class="ps-logo">🃏 Rider-Waite Tarot</div></div>
+      <div class="ps-item"><div class="ps-logo">🌙 Thoth Tarot</div></div>
+      <div class="ps-item"><div class="ps-logo">🔮 Osho Zen Tarot</div></div>
+      <div class="ps-item"><div class="ps-logo">✨ Cộng đồng Tarot VN</div></div>
+    </div>
+  </div>
+
+  <!-- BLOG -->
+  <div class="bg-sec">
+    <div class="sec">
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:20px">
+        <div><div class="sec-label">Blog</div><h2 class="sec-h" style="font-size:28px">Kiến thức <b>Tarot &amp; Tâm linh</b></h2></div>
+        <button class="btn-ghost" style="padding:8px 18px;font-size:12.5px" onclick="go('blog',null)">Xem tất cả →</button>
+      </div>
+      <div class="blog-grid" id="blog-home"></div>
+    </div>
+  </div>
+
+  <!-- CTA -->
+  <div style="background:linear-gradient(145deg,var(--bg3),var(--bg2));padding:52px 32px;border-top:1px solid var(--border);border-bottom:1px solid var(--border)">
+    <div style="max-width:1100px;margin:0 auto;text-align:center">
+      <div style="font-size:36px;margin-bottom:14px">🔮</div>
+      <h2 style="font-family:var(--pf);font-size:36px;font-weight:400;color:var(--ink);margin-bottom:10px">Vũ trụ luôn có câu trả lời<br><i style="color:var(--ora)">dành cho bạn</i></h2>
+      <p style="font-size:14px;color:var(--muted);line-height:1.85;max-width:480px;margin:0 auto 24px">Tarot không cố định tương lai. Tarot giúp bạn hiểu rõ bản thân, thấy rõ các lựa chọn và tự quyết định con đường của mình.</p>
+      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+        <button class="btn-main" onclick="go('xem-bai',null)">🎴 Rút bài miễn phí</button>
+        <button class="btn-ghost" onclick="openModal('modal-booking')">Đặt lịch Reader 1-1</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ XEM BAI (with arc UX) ════════════════════════════════ -->
+<div class="page" id="pg-xem-bai">
+  <div style="background:linear-gradient(145deg,var(--bg),var(--bg2));padding:32px 32px;border-bottom:1px solid var(--border)">
+    <div style="max-width:1100px;margin:0 auto">
+      <div class="sec-label" style="margin-bottom:7px">Xem bài miễn phí</div>
+      <h1 style="font-family:var(--pf);font-size:38px;font-weight:400;color:var(--ink)">Rút Bài Tarot <i style="color:var(--ora)">Hôm Nay</i></h1>
+    </div>
+  </div>
+  <div class="sec">
+    <div style="display:grid;grid-template-columns:260px 1fr;gap:28px">
+      <div>
+        <div style="background:var(--surface);border:1.5px solid var(--border);border-radius:var(--r2);padding:18px;margin-bottom:14px">
+          <div style="font-size:10px;font-weight:600;letter-spacing:.1em;color:var(--amb);margin-bottom:11px">CHỦ ĐỀ</div>
+          <div id="topic-list" style="display:flex;flex-direction:column;gap:7px"></div>
+        </div>
+        <div style="background:var(--surface);border:1.5px solid var(--border);border-radius:var(--r2);padding:18px">
+          <div style="font-size:10px;font-weight:600;letter-spacing:.1em;color:var(--amb);margin-bottom:11px">TRẢI BÀI</div>
+          <div style="display:flex;flex-direction:column;gap:7px">
+            <button id="sp-1" class="sp-btn sp-active" onclick="selectSpread(1,'1 lá — Định hướng ngày','1 lá',['Thông điệp hôm nay'])">1 lá — Định hướng ngày</button>
+            <button id="sp-3" class="sp-btn" onclick="selectSpread(3,'3 lá — Quá khứ / Hiện tại / Tương lai','3 lá',['Quá khứ','Hiện tại','Tương lai'])">3 lá — Quá khứ / Hiện tại / Tương lai</button>
+            <button id="sp-5" class="sp-btn" onclick="selectSpread(5,'5 lá — Tổng quan tình huống','5 lá',['Tình huống','Thách thức','Quá khứ','Lời khuyên','Kết quả'])">5 lá — Tổng quan tình huống</button>
+            <button id="sp-10" class="sp-btn sp-premium" onclick="selectSpread(10,'Celtic Cross — 10 lá','Celtic Cross',['Tình huống','Thách thức','Gốc rễ','Quá khứ','Có thể xảy ra','Tương lai gần','Bản thân','Môi trường','Hy vọng/Lo sợ','Kết quả'])">Celtic Cross — 10 lá 🔒</button>
+          </div>
+        </div>
+      </div>
+      <div>
+        <!-- Full arc experience -->
+        <div style="background:var(--surface);border:1.5px solid var(--border);border-radius:var(--r2);padding:28px;text-align:center;margin-bottom:16px" id="free-arc-panel">
+          <div style="font-size:12px;color:var(--muted);margin-bottom:6px;font-family:var(--sans)">Hít thở sâu · Tập trung vào câu hỏi của bạn</div>
+          <div style="font-size:11px;color:var(--faint);margin-bottom:20px">Chạm vào lá bài bạn cảm thấy thu hút nhất</div>
+          <!-- Full 78-card arc -->
+          <div style="position:relative;height:160px;margin:0 auto 18px;max-width:500px" id="full-arc"></div>
+          <div id="card-slots-container" style="margin-bottom:12px"></div>
+          <button class="btn-main" id="draw-btn-dyn" style="font-size:13px;padding:12px 28px" onclick="drawDynamic()">🎴 Rút 1 lá ngay</button>
+        </div>
+        <div id="full-result" style="display:none;margin-bottom:16px"></div>
+        <!-- PDF export strip (shown after reading) -->
+        <div id="pdf-export-strip" style="display:none;background:linear-gradient(135deg,#1A0A38,#2D1260);border:1.5px solid rgba(255,200,100,.25);border-radius:var(--r2);padding:14px 18px;margin-bottom:14px;display:none;align-items:center;justify-content:space-between;gap:12px">
+          <div>
+            <div style="font-size:12.5px;font-weight:700;color:var(--amb);margin-bottom:3px">📦 Đóng gói Nhật ký Năng lượng</div>
+            <div style="font-size:11.5px;color:rgba(255,255,255,.55)">Xuất PDF sang trọng kèm hình lá bài & lời luận giải · Lưu vào tài khoản hoặc chia sẻ</div>
+          </div>
+          <div style="display:flex;gap:7px;flex-shrink:0">
+            <button onclick="exportPDF()" style="background:var(--amb);color:#fff;border:none;padding:9px 16px;border-radius:20px;font-size:12px;font-weight:700;cursor:pointer;font-family:var(--sans);white-space:nowrap">📄 Xuất PDF</button>
+            <button onclick="shareReading()" style="background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.2);padding:9px 16px;border-radius:20px;font-size:12px;font-weight:700;cursor:pointer;font-family:var(--sans);white-space:nowrap">↗ Chia sẻ</button>
+          </div>
+        </div>
+        <!-- upsell -->
+        <div style="background:var(--ora-l);border:1.5px solid var(--ora-g);border-radius:var(--r2);padding:16px 18px;display:flex;align-items:center;justify-content:space-between;gap:14px">
+          <div>
+            <div style="font-size:12.5px;font-weight:600;color:var(--ora);margin-bottom:3px">Muốn xem sâu hơn?</div>
+            <div style="font-size:12px;color:var(--muted)">Rút bài free chỉ cho góc nhìn tổng quan. Đặt lịch 1-1 với Reader để được phân tích chuyên sâu theo tình huống riêng của bạn.</div>
+          </div>
+          <button class="btn-main" style="font-size:12px;padding:9px 16px;white-space:nowrap" onclick="openModal('modal-booking')">Đặt lịch Reader</button>
+        </div>
+      </div>
+    </div>
+    <div style="margin-top:40px">
+      <div class="sec-label" style="margin-bottom:14px">Xem theo chủ đề</div>
+      <div class="topic-grid" id="topic-grid-2"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ AI TAROT ══════════════════════════════════════════════ -->
+<div class="page" id="pg-ai-tarot">
+  <div style="background:linear-gradient(135deg,#1A0A38,#2D1260);padding:32px;border-bottom:1px solid rgba(255,255,255,.08)">
+    <div style="max-width:1100px;margin:0 auto">
+      <div style="font-size:10px;font-weight:600;letter-spacing:.1em;color:var(--amb);margin-bottom:8px">🤖 AI Tarot 24/7</div>
+      <h1 style="font-family:var(--pf);font-size:38px;font-weight:400;color:#fff">Hỏi <i style="color:var(--amb)">bất cứ điều gì</i> — Nhận câu trả lời ngay</h1>
+      <p style="font-size:14px;color:rgba(255,255,255,.6);margin-top:8px">AI được huấn luyện sâu trên 78 lá bài · Phân tích theo bối cảnh riêng · Giọng văn thấu cảm, chữa lành</p>
+    </div>
+  </div>
+  <div class="sec">
+    <div style="display:grid;grid-template-columns:1fr 320px;gap:28px;align-items:start">
+      <!-- Chat -->
+      <div>
+        <div style="background:var(--surface);border:1.5px solid var(--border);border-radius:var(--r2);overflow:hidden;box-shadow:var(--sh2)">
+          <div style="background:linear-gradient(135deg,var(--purple),#4A2880);padding:14px 18px;display:flex;align-items:center;gap:10px">
+            <div style="font-size:20px">🔮</div>
+            <div>
+              <div style="font-size:13px;font-weight:600;color:#fff;font-family:var(--sans)">AI Tarot Reader</div>
+              <div style="font-size:10px;color:rgba(255,255,255,.5)">Powered by LLM · Phân tích bối cảnh riêng</div>
+            </div>
+            <div style="margin-left:auto;font-size:9.5px;background:rgba(255,255,255,.15);color:#fff;padding:3px 9px;border-radius:10px">● Online</div>
+          </div>
+          <div id="ai-chat-msgs" style="padding:18px;display:flex;flex-direction:column;gap:10px;min-height:300px;max-height:420px;overflow-y:auto">
+            <div class="msg-ai">Chào bạn ✨ Tôi là AI Tarot Reader của XemTarot.com.vn. Hãy chia sẻ câu hỏi hay tình huống bạn đang trăn trở — tôi sẽ rút bài và phân tích chuyên sâu theo bối cảnh riêng của bạn.<br><br>Bạn đang muốn hỏi về <strong>tình yêu, công việc, tài chính</strong> hay điều gì khác? 🌙</div>
+          </div>
+          <div style="border-top:1px solid var(--border);padding:12px">
+            <div style="display:flex;gap:8px;margin-bottom:8px;flex-wrap:wrap" id="ai-quick-chips">
+              <button onclick="sendQuickQ('Tình hình tình cảm của mình hiện tại thế nào?')" style="font-size:11px;padding:5px 10px;border:1px solid var(--border);border-radius:12px;background:transparent;color:var(--muted);cursor:pointer;font-family:var(--sans);transition:all .2s" onmouseover="this.style.borderColor='var(--ora)'" onmouseout="this.style.borderColor='var(--border)'">❤️ Tình cảm</button>
+              <button onclick="sendQuickQ('Công việc của mình sắp tới có gì đáng lo không?')" style="font-size:11px;padding:5px 10px;border:1px solid var(--border);border-radius:12px;background:transparent;color:var(--muted);cursor:pointer;font-family:var(--sans);transition:all .2s" onmouseover="this.style.borderColor='var(--ora)'" onmouseout="this.style.borderColor='var(--border)'">💼 Công việc</button>
+              <button onclick="sendQuickQ('Vận tài chính tháng này của mình ra sao?')" style="font-size:11px;padding:5px 10px;border:1px solid var(--border);border-radius:12px;background:transparent;color:var(--muted);cursor:pointer;font-family:var(--sans);transition:all .2s" onmouseover="this.style.borderColor='var(--ora)'" onmouseout="this.style.borderColor='var(--border)'">💰 Tài chính</button>
+            </div>
+            <div style="display:flex;gap:8px">
+              <input id="ai-main-inp" style="flex:1;border:1.5px solid var(--border);border-radius:20px;padding:9px 14px;font-size:13px;font-family:var(--sans);color:var(--ink);outline:none;background:var(--bg);transition:border .15s" placeholder="Nhập câu hỏi của bạn..." onkeydown="if(event.key==='Enter'){sendAiMain()}" onfocus="this.style.borderColor='var(--ora)'" onblur="this.style.borderColor='var(--border)'">
+              <button onclick="sendAiMain()" style="background:var(--purple);color:#fff;border:none;padding:9px 18px;border-radius:20px;font-size:13px;font-weight:600;cursor:pointer;font-family:var(--sans);flex-shrink:0;transition:all .2s" onmouseover="this.style.background='#6A3F8E'" onmouseout="this.style.background='var(--purple)'">Gửi</button>
+            </div>
+          </div>
+          <div style="background:var(--bg2);border-top:1px solid var(--border);padding:9px 14px;text-align:center;font-size:11px;color:var(--muted)">
+            Còn <strong id="ai-remaining" style="color:var(--ora)">1</strong> câu miễn phí hôm nay · <span style="color:var(--purple);font-weight:600;cursor:pointer" onclick="openModal('modal-ai-upgrade')">Nâng cấp không giới hạn →</span>
+          </div>
+        </div>
+      </div>
+      <!-- Plan comparison -->
+      <div>
+        <div style="background:var(--surface);border:1.5px solid var(--border);border-radius:var(--r2);padding:20px;margin-bottom:14px">
+          <div style="font-size:10px;font-weight:600;letter-spacing:.1em;color:var(--amb);margin-bottom:14px">GÓI AI TAROT</div>
+          <div style="display:flex;flex-direction:column;gap:10px">
+            <div style="background:var(--bg2);border-radius:var(--r);padding:14px">
+              <div style="font-size:13px;font-weight:600;color:var(--ink);margin-bottom:3px">Miễn phí</div>
+              <div style="font-size:20px;font-weight:700;font-family:var(--pf);color:var(--muted);margin-bottom:8px">0đ</div>
+              <div style="font-size:11.5px;color:var(--muted);line-height:1.6">1 câu hỏi/ngày · Phân tích cơ bản · 3 lá bài</div>
+            </div>
+            <div style="background:linear-gradient(135deg,var(--purple-l),var(--ora-l));border:1.5px solid var(--ora-g);border-radius:var(--r);padding:14px;position:relative">
+              <div style="position:absolute;top:10px;right:10px;font-size:8.5px;font-weight:700;background:var(--ora);color:#fff;padding:2px 8px;border-radius:8px">PHỔ BIẾN</div>
+              <div style="font-size:13px;font-weight:600;color:var(--ink);margin-bottom:3px">AI Không Giới Hạn</div>
+              <div style="font-family:var(--pf);font-size:22px;font-weight:700;color:var(--ora);margin-bottom:2px">49.000đ<span style="font-size:13px;font-weight:400;color:var(--muted)">/tháng</span></div>
+              <div style="font-size:10.5px;color:var(--faint);text-decoration:line-through;margin-bottom:8px">Giá gốc 99.000đ</div>
+              <div style="font-size:11.5px;color:var(--muted);line-height:1.65">Không giới hạn câu · Phân tích sâu theo bối cảnh · Trải bài 5 lá · Lưu lịch sử chat</div>
+              <button class="btn-main" style="width:100%;margin-top:12px;font-size:13px;padding:11px" onclick="openModal('modal-ai-upgrade')">Nâng cấp ngay</button>
+            </div>
+          </div>
+        </div>
+        <div style="background:var(--surface);border:1.5px solid var(--border);border-radius:var(--r2);padding:16px;font-size:12px;color:var(--muted);line-height:1.7">
+          <div style="font-weight:600;color:var(--ink);margin-bottom:7px">💡 AI Tarot của chúng tôi</div>
+          Không phải câu trả lời có sẵn — AI phân tích theo đúng bối cảnh bạn chia sẻ, kết hợp ý nghĩa 78 lá bài và trực giác năng lượng. Mỗi câu trả lời là duy nhất.
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ DAT LICH ══════════════════════════════════════════════ -->
+<div class="page" id="pg-dat-lich">
+  <div style="background:linear-gradient(145deg,var(--bg),var(--bg2));padding:32px;border-bottom:1px solid var(--border)">
+    <div style="max-width:1100px;margin:0 auto">
+      <div class="sec-label" style="margin-bottom:7px">Đặt lịch 1-1</div>
+      <h1 style="font-family:var(--pf);font-size:38px;font-weight:400;color:var(--ink)">Gói Xem Bài <i style="color:var(--ora)">Cùng Reader</i></h1>
+      <p style="font-size:14px;color:var(--muted);margin-top:8px">Cam kết xem bài 1-1. Không hợp năng lượng — đổi Reader miễn phí 100%. Có đồng hồ đếm ngược phiên xem trực tiếp.</p>
+    </div>
+  </div>
+  <div class="sec">
+    <!-- Timer demo -->
+    <div style="max-width:480px;margin-bottom:36px">
+      <div class="sec-label" style="margin-bottom:12px">⏱ Đồng hồ phiên xem — Demo</div>
+      <div class="timer-widget">
+        <div class="tw-header">
+          <div>
+            <div class="tw-label">Đang xem với</div>
+            <div class="tw-reader">🌙 Luna Nguyễn</div>
+          </div>
+          <div style="font-size:10.5px;color:var(--muted)">Gói Tiêu chuẩn · 45 phút</div>
+        </div>
+        <div class="tw-clock">
+          <div class="tw-time" id="timer-display">38:24</div>
+          <div style="font-size:11px;color:var(--muted)">thời gian còn lại</div>
+        </div>
+        <div class="tw-progress"><div class="tw-prog-bar" id="timer-bar" style="width:85%"></div></div>
+        <div class="tw-extend-banner" id="extend-banner">
+          <div class="tw-extend-text">Còn <strong>5 phút!</strong> Bạn có muốn gia hạn thêm 15 phút để tiếp tục không?</div>
+          <button class="btn-extend" onclick="showToast('Đã gia hạn +15 phút! 30.000đ');document.getElementById(\'extend-banner\').classList.remove(\'show\')">Gia hạn · 30k</button>
+        </div>
+        <div class="tw-controls">
+          <button class="tw-btn active" onclick="showToast('Đang kết nối video call...')">📹 Video Call</button>
+          <button class="tw-btn" onclick="showToast('Đang mở chat...')">💬 Chat</button>
+          <button class="tw-btn" onclick="document.getElementById('extend-banner').classList.toggle('show')">⏱ Gia hạn</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="goi-full"></div>
+
+    <div style="margin-top:36px">
+      <div class="sec-label" style="margin-bottom:14px">Chọn Reader yêu thích</div>
+      <div class="reader-grid" id="reader-full"></div>
+    </div>
+    <!-- TIME-SLOT CALENDAR -->
+    <div id="timeslot-panel" style="display:none;margin-top:32px;background:var(--surface);border:1.5px solid var(--border);border-radius:var(--r2);padding:24px">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:18px">
+        <div>
+          <div class="sec-label" style="margin-bottom:4px">📅 Chọn khung giờ</div>
+          <div style="font-size:16px;font-weight:700;color:var(--ink)" id="ts-reader-name">—</div>
+          <div style="font-size:12px;color:var(--muted)" id="ts-plan-name">—</div>
+        </div>
+        <button onclick="document.getElementById('timeslot-panel').style.display='none'" style="font-size:12px;padding:6px 14px;border:1px solid var(--border);border-radius:20px;background:transparent;cursor:pointer;color:var(--muted);font-family:var(--sans)">✕ Đóng</button>
+      </div>
+      <!-- Week strip -->
+      <div style="display:flex;gap:7px;margin-bottom:18px;overflow-x:auto;padding-bottom:4px" id="ts-dates"></div>
+      <!-- Time slots grid -->
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px" id="ts-slots"></div>
+      <!-- Confirm bar -->
+      <div id="ts-confirm-bar" style="display:none;margin-top:16px;background:var(--ora-l);border:1.5px solid var(--ora-g);border-radius:var(--r);padding:14px 16px;display:none;align-items:center;justify-content:space-between;gap:12px">
+        <div>
+          <div style="font-size:13px;font-weight:700;color:var(--ora)" id="ts-selected-text">—</div>
+          <div style="font-size:11.5px;color:var(--muted)">Giờ này sẽ được khóa sau khi xác nhận</div>
+        </div>
+        <button class="btn-main" style="font-size:13px;padding:10px 20px;white-space:nowrap" onclick="confirmBooking()">✅ Xác nhận đặt lịch</button>
+      </div>
+    </div>
+    <div class="hb" style="margin-top:24px">
+      <div class="hb-t">🔒 Cam kết nền tảng</div>
+      <div class="hb-b">Xem bài 1-1 riêng tư qua Zalo Video / Zoom. Không hài lòng trong 10 phút đầu — đổi Reader khác hoàn toàn miễn phí. Thanh toán qua chuyển khoản hoặc ví điện tử.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ QUÀ TẶNG ══════════════════════════════════════════════ -->
+<div class="page" id="pg-qua-tang">
+  <div style="background:linear-gradient(135deg,#3D0030,#5A0A45);padding:32px;border-bottom:1px solid rgba(255,255,255,.08)">
+    <div style="max-width:1100px;margin:0 auto">
+      <div style="font-size:10px;font-weight:600;letter-spacing:.1em;color:var(--amb);margin-bottom:8px">🎁 Quà tặng tâm linh</div>
+      <h1 style="font-family:var(--pf);font-size:38px;font-weight:400;color:#fff">Gửi Tặng <i style="color:var(--amb)">Trải Nghiệm Chữa Lành</i></h1>
+      <p style="font-size:14px;color:rgba(255,255,255,.6);margin-top:8px">Mua E-Voucher · Hệ thống tự gửi thiệp điện tử kèm mã kích hoạt qua Zalo/Email · Giao tức thì 24/7</p>
+    </div>
+  </div>
+  <div class="sec">
+    <div class="gift-grid" id="gift-full"></div>
+    <div style="margin-top:32px;background:var(--surface);border:1.5px solid var(--border);border-radius:var(--r2);padding:24px">
+      <div class="sec-label" style="margin-bottom:14px">Cách gửi quà tặng</div>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:14px;text-align:center">
+        <div><div style="font-size:28px;margin-bottom:8px">🛒</div><div style="font-size:13px;font-weight:600;color:var(--ink);margin-bottom:4px">Chọn gói</div><div style="font-size:12px;color:var(--muted)">Chọn gói xem bài phù hợp với người nhận</div></div>
+        <div><div style="font-size:28px;margin-bottom:8px">💳</div><div style="font-size:13px;font-weight:600;color:var(--ink);margin-bottom:4px">Thanh toán</div><div style="font-size:12px;color:var(--muted)">Chuyển khoản hoặc ví điện tử</div></div>
+        <div><div style="font-size:28px;margin-bottom:8px">✉️</div><div style="font-size:13px;font-weight:600;color:var(--ink);margin-bottom:4px">Thiệp gửi tức thì</div><div style="font-size:12px;color:var(--muted)">Hệ thống tự gửi thiệp + mã qua Zalo/Email</div></div>
+        <div><div style="font-size:28px;margin-bottom:8px">🌸</div><div style="font-size:13px;font-weight:600;color:var(--ink);margin-bottom:4px">Người nhận dùng</div><div style="font-size:12px;color:var(--muted)">Kích hoạt mã và đặt lịch với Reader</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ HỢP TÁC ══════════════════════════════════════════════ -->
+<div class="page" id="pg-hop-tac">
+  <div style="background:linear-gradient(145deg,var(--bg),var(--bg2));padding:32px;border-bottom:1px solid var(--border)">
+    <div style="max-width:1100px;margin:0 auto">
+      <div class="sec-label" style="margin-bottom:7px">Partnership Hub</div>
+      <h1 style="font-family:var(--pf);font-size:38px;font-weight:400;color:var(--ink)">Hợp Tác &amp; <i style="color:var(--ora)">Cơ Hội</i></h1>
+    </div>
+  </div>
+  <div class="sec">
+    <!-- Hub 4 cards -->
+    <div class="hub-grid" style="margin-bottom:28px">
+      <div class="hub-card">
+        <div class="hub-ico">🧑‍🎤</div>
+        <div class="hub-title">Tuyển Dụng Reader</div>
+        <div class="hub-desc">Bạn là Reader Tarot tự do? Gia nhập đội ngũ 48+ Reader của chúng tôi. Nộp hồ sơ, tham gia "Phỏng vấn năng lượng" và nhận 70% phí mỗi buổi xem bài qua nền tảng.</div>
+        <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:16px;font-size:12.5px;color:var(--muted)">
+          <div>✓ Nhận 70% phí mỗi buổi xem</div>
+          <div>✓ Link affiliate cá nhân xemtarot.com.vn/ten-reader</div>
+          <div>✓ Hỗ trợ kỹ thuật và marketing</div>
+          <div>✓ Cộng đồng Reader hỗ trợ nhau</div>
+        </div>
+        <button class="hub-btn" onclick="go('tuyen-reader',null)">Nộp đơn ứng tuyển →</button>
+      </div>
+      <div class="hub-card">
+        <div class="hub-ico">🎓</div>
+        <div class="hub-title">XemTarot Academy</div>
+        <div class="hub-desc">Tận dụng 120K lượt truy cập/tháng để bán khóa học Tarot. Reader hàng đầu của nền tảng đứng lớp. Doanh thu khóa học là nguồn dòng tiền ổn định.</div>
+        <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:16px;font-size:12.5px;color:var(--muted)">
+          <div>✓ Khóa học từ cơ bản đến chuyên sâu</div>
+          <div>✓ Ebook &amp; Workshop tâm linh</div>
+          <div>✓ Reader dạy và chia sẻ doanh thu</div>
+          <div>✓ Cộng đồng học viên</div>
+        </div>
+        <button class="hub-btn" onclick="go('academy',null)">Xem các khóa học →</button>
+      </div>
+      <div class="hub-card">
+        <div class="hub-ico">🏢</div>
+        <div class="hub-title">Dịch Vụ Sự Kiện B2B</div>
+        <div class="hub-desc">Thuê Reader Tarot về sự kiện doanh nghiệp: Valentine, Halloween, khai trương, team building. 3-5 Reader phục vụ khách check-in, tạo điểm nhấn viral cho nhãn hàng.</div>
+        <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:16px;font-size:12.5px;color:var(--muted)">
+          <div>✓ Combo 3-5 Reader theo giờ</div>
+          <div>✓ Setup bàn xem bài phong cách</div>
+          <div>✓ Phù hợp: Cafe, Local Brand, Vincom...</div>
+          <div>✓ Báo giá trong 2 giờ làm việc</div>
+        </div>
+        <button class="hub-btn" onclick="openModal('modal-b2b')">Yêu cầu báo giá →</button>
+      </div>
+      <div class="hub-card">
+        <div class="hub-ico">📢</div>
+        <div class="hub-title">Affiliate &amp; Referral</div>
+        <div class="hub-desc">Biến Reader và TikToker phong cách Mystic thành cộng tác viên. Mỗi Reader có link định danh riêng — làm clip TikTok gắn link, khách đặt lịch, nhận 70% phí.</div>
+        <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:16px;font-size:12.5px;color:var(--muted)">
+          <div>✓ Link riêng: xemtarot.com.vn/luna</div>
+          <div>✓ Dashboard doanh thu real-time</div>
+          <div>✓ Thanh toán hàng tuần</div>
+          <div>✓ Training marketing content</div>
+        </div>
+        <button class="hub-btn" onclick="showToast('Đang mở form đăng ký affiliate...')">Đăng ký CTV →</button>
+      </div>
+    </div>
+
+    <!-- Advisory Council -->
+    <div style="background:linear-gradient(135deg,#1A0A38,#2D1260);border-radius:var(--r2);padding:32px;margin-bottom:24px;border:1px solid rgba(255,200,100,.2)">
+      <div style="text-align:center;margin-bottom:24px">
+        <div style="font-size:11px;font-weight:700;letter-spacing:.15em;color:var(--amb);text-transform:uppercase;margin-bottom:10px">🏛 Tổ chức uy tín bậc nhất Việt Nam</div>
+        <h2 style="font-family:var(--pf);font-size:28px;font-weight:400;color:#fff;margin-bottom:10px">Hội đồng Cố vấn &amp; Sát hạch Chuyên môn</h2>
+        <p style="font-size:13.5px;color:rgba(255,255,255,.6);max-width:560px;margin:0 auto;line-height:1.75">Mọi Reader trên nền tảng đều phải trải qua <strong style="color:var(--amb)">3 vòng Phỏng vấn năng lượng thực địa</strong> và đạt chứng chỉ nội bộ của <strong style="color:var(--amb)">XemTarot Academy</strong> trước khi được kết nối với khách hàng.</p>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:24px">
+        <div style="background:rgba(255,255,255,.06);border:1px solid rgba(255,200,100,.2);border-radius:var(--r2);padding:20px;text-align:center">
+          <div style="width:72px;height:72px;border-radius:50%;background:linear-gradient(135deg,#6B4F8E,#9B6FBE);display:flex;align-items:center;justify-content:center;font-size:28px;margin:0 auto 12px;border:2px solid rgba(255,200,100,.4)">🌙</div>
+          <div style="font-size:15px;font-weight:700;color:#fff;font-family:var(--pf)">Luna Nguyễn</div>
+          <div style="font-size:11px;color:var(--amb);font-weight:600;margin:4px 0">Trưởng ban Sát hạch · 8 năm kinh nghiệm</div>
+          <div style="font-size:11.5px;color:rgba(255,255,255,.5);line-height:1.6">Chuyên: Tình cảm · Thần số học · Rider-Waite</div>
+          <div style="margin-top:10px;font-size:10px;background:rgba(255,200,100,.12);color:var(--amb);padding:4px 10px;border-radius:10px;display:inline-block">🏅 Certified Master Reader</div>
+        </div>
+        <div style="background:rgba(255,255,255,.06);border:1px solid rgba(255,200,100,.2);border-radius:var(--r2);padding:20px;text-align:center">
+          <div style="width:72px;height:72px;border-radius:50%;background:linear-gradient(135deg,#2D5A8E,#4A8FBE);display:flex;align-items:center;justify-content:center;font-size:28px;margin:0 auto 12px;border:2px solid rgba(255,200,100,.4)">⭐</div>
+          <div style="font-size:15px;font-weight:700;color:#fff;font-family:var(--pf)">Stella Trần</div>
+          <div style="font-size:11px;color:var(--amb);font-weight:600;margin:4px 0">Phó ban Chuyên môn · 6 năm kinh nghiệm</div>
+          <div style="font-size:11.5px;color:rgba(255,255,255,.5);line-height:1.6">Chuyên: Định hướng nghề · Healing · Thoth Tarot</div>
+          <div style="margin-top:10px;font-size:10px;background:rgba(255,200,100,.12);color:var(--amb);padding:4px 10px;border-radius:10px;display:inline-block">🏅 Certified Healing Reader</div>
+        </div>
+        <div style="background:rgba(255,255,255,.06);border:1px solid rgba(255,200,100,.2);border-radius:var(--r2);padding:20px;text-align:center">
+          <div style="width:72px;height:72px;border-radius:50%;background:linear-gradient(135deg,#8E2D5A,#BE4A7A);display:flex;align-items:center;justify-content:center;font-size:28px;margin:0 auto 12px;border:2px solid rgba(255,200,100,.4)">🔮</div>
+          <div style="font-size:15px;font-weight:700;color:#fff;font-family:var(--pf)">Mystara</div>
+          <div style="font-size:11px;color:var(--amb);font-weight:600;margin:4px 0">Giám khảo Năng lượng · 5 năm kinh nghiệm</div>
+          <div style="font-size:11.5px;color:rgba(255,255,255,.5);line-height:1.6">Chuyên: Chiêm tinh · Cung hoàng đạo · Celtic</div>
+          <div style="margin-top:10px;font-size:10px;background:rgba(255,200,100,.12);color:var(--amb);padding:4px 10px;border-radius:10px;display:inline-block">🏅 Certified Astro Reader</div>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px">
+        <div style="background:rgba(255,255,255,.05);border-radius:var(--r);padding:14px;text-align:center"><div style="font-size:22px;font-weight:800;color:var(--amb)">3 Vòng</div><div style="font-size:11.5px;color:rgba(255,255,255,.5);margin-top:3px">Sát hạch năng lượng</div></div>
+        <div style="background:rgba(255,255,255,.05);border-radius:var(--r);padding:14px;text-align:center"><div style="font-size:22px;font-weight:800;color:var(--amb)">48+</div><div style="font-size:11.5px;color:rgba(255,255,255,.5);margin-top:3px">Reader được chứng nhận</div></div>
+        <div style="background:rgba(255,255,255,.05);border-radius:var(--r);padding:14px;text-align:center"><div style="font-size:22px;font-weight:800;color:var(--amb)">100%</div><div style="font-size:11.5px;color:rgba(255,255,255,.5);margin-top:3px">Có chứng chỉ nội bộ</div></div>
+      </div>
+    </div>
+
+    <!-- Banner slot -->
+    <div class="banner-slot" onclick="showToast('Liên hệ để đặt banner quảng cáo')">
+      <div style="font-size:32px">📣</div>
+      <div style="font-size:15px;font-weight:600;color:var(--muted);margin-top:8px">Quảng cáo banner — 120.000 lượt xem/tháng</div>
+      <div class="banner-slot-txt">Slot quảng cáo có sẵn · Liên hệ để biết bảng giá và các vị trí còn trống</div>
+      <button class="hub-btn" style="margin-top:14px" onclick="event.stopPropagation();openModal('modal-booking')">Liên hệ đặt banner</button>
+    </div>
+
+    <!-- Reader Application Form -->
+    <div id="pg-tuyen-reader" style="margin-top:40px;display:none">
+      <div class="sec-label" style="margin-bottom:14px">Form ứng tuyển Reader</div>
+      <div class="contact-split">
+        <div class="form-box">
+          <div class="form-title">🧑‍🎤 Nộp Đơn Ứng Tuyển Reader</div>
+          <div class="fg"><label>Tên nghệ danh / Reader name *</label><input placeholder="VD: Luna, Stella, Butterfly..."></div>
+          <div class="fg2">
+            <div class="fg"><label>Cung hoàng đạo</label><input placeholder="VD: Scorpio, Pisces..."></div>
+            <div class="fg"><label>Số năm kinh nghiệm</label><select><option>Dưới 1 năm</option><option>1-2 năm</option><option>2-5 năm</option><option>Trên 5 năm</option></select></div>
+          </div>
+          <div class="fg"><label>Bộ bài sở trường</label><input placeholder="VD: Rider-Waite, Thoth, Wild Unknown..."></div>
+          <div class="fg"><label>Thế mạnh chuyên sâu</label><input placeholder="VD: Chuyên tình yêu, định hướng nghề, healing..."></div>
+          <div class="fg"><label>Link trang cá nhân / TikTok / Instagram</label><input placeholder="https://tiktok.com/@tenban"></div>
+          <div class="fg"><label>Số Zalo liên hệ *</label><input placeholder="0912 xxx xxx" type="tel"></div>
+          <div class="fg"><label>Giới thiệu bản thân (tùy chọn)</label><textarea placeholder="Chia sẻ hành trình học Tarot và điều bạn tin nhất về bộ bài..." rows="3"></textarea></div>
+          <button class="submit-btn" onclick="showToast('Đã gửi! Chúng tôi sẽ gửi lịch hẹn phỏng vấn năng lượng trong 24 giờ.')">Nộp đơn ứng tuyển</button>
+        </div>
+        <div>
+          <div class="ci-box">
+            <div class="ci-title">📋 Quy trình tuyển dụng</div>
+            <div style="display:flex;flex-direction:column;gap:10px;font-size:12.5px;color:var(--muted)">
+              <div>1️⃣ Nộp form ứng tuyển hôm nay</div>
+              <div>2️⃣ Nhận lịch "Phỏng vấn năng lượng" sau 24h</div>
+              <div>3️⃣ Làm bài test trải bài giả định trực tuyến</div>
+              <div>4️⃣ Được cấp link affiliate cá nhân</div>
+              <div>5️⃣ Bắt đầu nhận lịch và kiếm thu nhập</div>
+            </div>
+          </div>
+          <div class="ci-box">
+            <div class="ci-title">💰 Thu nhập tiềm năng</div>
+            <div style="font-size:12.5px;color:var(--muted);line-height:1.7">5 buổi/ngày × 199.000đ × 70% = <strong style="color:var(--green)">700.000đ/ngày</strong><br>Chủ động hoàn toàn về lịch làm việc.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Academy section -->
+    <div id="pg-academy" style="margin-top:40px;display:none">
+      <div class="sec-label" style="margin-bottom:14px">XemTarot Academy</div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px" id="academy-courses"></div>
+    </div>
+
+    <script>
+    document.querySelectorAll('.hub-btn').forEach(function(btn){
+      btn.onclick=function(){
+        var pg=this.getAttribute('onclick');
+        if(pg&&pg.includes('go(\'tuyen-reader\'')){
+          var el=document.getElementById('pg-tuyen-reader');
+          if(el){el.style.display=el.style.display==='none'?'block':'none';if(el.style.display==='block')el.scrollIntoView({behavior:'smooth'});}
+        } else if(pg&&pg.includes('go(\'academy\'')){
+          var el2=document.getElementById('pg-academy');
+          if(el2){
+            el2.style.display=el2.style.display==='none'?'block':'none';
+            if(el2.style.display==='block'){el2.scrollIntoView({behavior:'smooth'});renderAcademy();}
+          }
+        }
+      };
+    });
+    </script>
+  </div>
+</div>
+
+<!-- ══ BLOG ══════════════════════════════════════════════════ -->
+<div class="page" id="pg-blog">
+  <div style="background:linear-gradient(145deg,var(--bg),var(--bg2));padding:32px;border-bottom:1px solid var(--border)">
+    <div style="max-width:1100px;margin:0 auto">
+      <div class="sec-label" style="margin-bottom:7px">Blog</div>
+      <h1 style="font-family:var(--pf);font-size:38px;font-weight:400;color:var(--ink)">Kiến Thức <i style="color:var(--ora)">Tarot &amp; Tâm Linh</i></h1>
+    </div>
+  </div>
+  <div class="sec"><div class="blog-grid" id="blog-full"></div></div>
+</div>
+
+<!-- ══ LIÊN HỆ ══════════════════════════════════════════════ -->
+<div class="page" id="pg-lien-he">
+  <div style="background:linear-gradient(145deg,var(--bg),var(--bg2));padding:32px;border-bottom:1px solid var(--border)">
+    <div style="max-width:1100px;margin:0 auto">
+      <div class="sec-label" style="margin-bottom:7px">Liên hệ</div>
+      <h1 style="font-family:var(--pf);font-size:38px;font-weight:400;color:var(--ink)">Kết Nối Với <i style="color:var(--ora)">XemTarot</i></h1>
+    </div>
+  </div>
+  <div class="sec">
+    <div class="contact-split">
+      <div class="form-box">
+        <div class="form-title">🔮 Đặt lịch xem bài</div>
+        <div class="fg"><label>Họ tên *</label><input placeholder="Nguyễn Thị A"></div>
+        <div class="fg2">
+          <div class="fg"><label>Zalo / SĐT *</label><input placeholder="0912 xxx xxx" type="tel"></div>
+          <div class="fg"><label>Email</label><input placeholder="email@gmail.com" type="email"></div>
+        </div>
+        <div class="fg"><label>Gói muốn chọn</label><select><option>Gói Cơ bản (1 câu) · 99k</option><option>Gói Tiêu chuẩn (45 phút) · 199k</option><option>Gói Healing (90 phút) · 350k</option><option>Gói VIP Trọn năm · 1.5tr</option><option>AI Tarot không giới hạn · 49k/tháng</option></select></div>
+        <div class="fg"><label>Chủ đề</label><select><option>Tình yêu & Hôn nhân</option><option>Công việc & Sự nghiệp</option><option>Tài chính</option><option>Sức khoẻ</option><option>Healing / Chữa lành</option></select></div>
+        <div class="fg"><label>Khung giờ</label><select><option>Buổi sáng (8:00-12:00)</option><option>Buổi chiều (13:00-17:00)</option><option>Buổi tối (20:00-23:00)</option><option>Linh hoạt</option></select></div>
+        <div class="fg"><label>Câu hỏi (tùy chọn)</label><textarea placeholder="Chia sẻ tình huống ngắn..." rows="2"></textarea></div>
+        <button class="submit-btn" onclick="showToast('Đã gửi! Reader liên hệ Zalo trong 2 giờ.')">Gửi yêu cầu</button>
+      </div>
+      <div>
+        <div class="ci-box">
+          <div class="ci-title">Liên hệ trực tiếp</div>
+          <button class="ci-btn ci-btn-ora" onclick="showToast('Đang kết nối...')">📞 Hotline: 0912 xxx xxx</button>
+          <button class="ci-btn ci-btn-zalo" onclick="showToast('Đang mở Zalo...')">💬 Zalo: XemTarot.com.vn</button>
+        </div>
+        <div class="ci-box">
+          <div class="ci-title">✨ Cam kết</div>
+          <div style="display:flex;flex-direction:column;gap:8px;font-size:12.5px;color:var(--muted)">
+            <div>✓ Xem bài 1-1 riêng tư, không chia sẻ thông tin</div>
+            <div>✓ Đổi Reader miễn phí nếu không hợp năng lượng</div>
+            <div>✓ Đồng hồ đếm ngược minh bạch trong phiên xem</div>
+            <div>✓ Mở cửa 8:00 — 23:00 mỗi ngày</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ ADMIN LOGIN ════════════════════════════════════════════ -->
+<div class="page" id="pg-admin">
+  <!-- LOGIN -->
+  <div id="xt-login-screen" style="display:flex;align-items:center;justify-content:center;min-height:80vh;padding:40px;background:linear-gradient(135deg,#0D0517,#1A0A38)">
+    <div style="background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:var(--r2);max-width:380px;width:100%;padding:36px;box-shadow:0 20px 60px rgba(0,0,0,.5)">
+      <div style="text-align:center;margin-bottom:28px">
+        <div style="font-size:44px;margin-bottom:10px">🔮</div>
+        <div style="font-size:20px;font-weight:800;color:#fff;font-family:var(--pf)">XemTarot Admin</div>
+        <div style="font-size:12px;color:rgba(255,255,255,.4);margin-top:4px">Đăng nhập vào hệ thống quản trị</div>
+      </div>
+      <div class="fg"><label style="color:rgba(255,255,255,.5)">Email</label><input type="email" id="xt-email" placeholder="admin@xemtarot.com.vn" onkeydown="if(event.key==='Enter')xtLogin()" style="background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.12);color:#fff"></div>
+      <div class="fg" style="margin-bottom:8px"><label style="color:rgba(255,255,255,.5)">Mật khẩu</label><input type="password" id="xt-pass" placeholder="••••••••" onkeydown="if(event.key==='Enter')xtLogin()" style="background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.12);color:#fff"></div>
+      <div id="xt-err" style="display:none;color:var(--ora);font-size:12px;margin-bottom:10px;background:rgba(232,93,4,.1);padding:8px 10px;border-radius:var(--r)">❌ Sai tài khoản hoặc mật khẩu</div>
+      <button onclick="xtLogin()" style="width:100%;background:var(--ora);color:#fff;border:none;border-radius:var(--r3);padding:13px;font-size:14px;font-weight:700;cursor:pointer;font-family:var(--sans);transition:all .2s;margin-bottom:14px">Đăng nhập →</button>
+      <div style="background:rgba(255,255,255,.05);border-radius:var(--r);padding:11px 13px;font-size:11.5px;color:rgba(255,255,255,.4)">
+        <div style="font-weight:700;color:rgba(255,255,255,.6);margin-bottom:5px">Tài khoản demo:</div>
+        <div>🔑 Admin: <strong style="color:rgba(255,255,255,.7)">admin@xemtarot.com.vn</strong> / <strong style="color:rgba(255,255,255,.7)">Admin@2025</strong></div>
+        <div style="margin-top:3px">👤 User: <strong style="color:rgba(255,255,255,.7)">user@xemtarot.com.vn</strong> / <strong style="color:rgba(255,255,255,.7)">User@2025</strong></div>
+      </div>
+    </div>
+  </div>
+  <!-- DASHBOARD -->
+  <div id="xt-dash-screen" style="display:none">
+    <div class="dash-wrap">
+      <!-- Sidebar -->
+      <div class="dash-sidebar">
+        <div class="dash-sidebar-user">
+          <div class="dash-avatar" id="xt-avatar">🔮</div>
+          <div class="dash-uname" id="xt-uname">—</div>
+          <div class="dash-urole" id="xt-urole">—</div>
+        </div>
+        <div id="xt-menu"></div>
+        <div style="padding:14px 18px;margin-top:16px">
+          <button onclick="xtLogout()" style="width:100%;font-size:12px;padding:8px;border:1px solid rgba(255,255,255,.15);border-radius:var(--r3);background:transparent;color:rgba(255,255,255,.4);cursor:pointer;font-family:var(--sans);transition:all .2s" onmouseover="this.style.background='rgba(255,255,255,.06)'" onmouseout="this.style.background='transparent'">↩ Đăng xuất</button>
+        </div>
+      </div>
+      <!-- Main -->
+      <div class="dash-main" id="xt-dash-content"></div>
+    </div>
+  </div>
+  <!-- Dummy compat -->
+  <div style="display:none"><div id="admin-login-form"></div><div id="admin-dashboard"></div></div>
+</div>
+
+<!-- MODALS -->
+<div class="modal-overlay" id="modal-booking" onclick="closeModal('modal-booking')">
+  <div class="modal" onclick="event.stopPropagation()">
+    <button class="modal-close" onclick="closeModal('modal-booking')">×</button>
+    <div class="modal-title">🔮 Đặt lịch xem bài 1-1</div>
+    <div class="modal-sub">Reader liên hệ Zalo trong 2 giờ. Xem qua Zalo Video / Zoom.</div>
+    <div class="fg"><label>Họ tên *</label><input placeholder="Nguyễn Thị A"></div>
+    <div class="fg2">
+      <div class="fg"><label>Zalo *</label><input placeholder="0912 xxx xxx" type="tel"></div>
+      <div class="fg"><label>Gói</label><select><option>Cơ bản · 99k</option><option>Tiêu chuẩn · 199k</option><option>Healing · 350k</option><option>VIP Năm · 1.5tr</option></select></div>
+    </div>
+    <div class="fg"><label>Chủ đề</label><select><option>Tình yêu</option><option>Công việc</option><option>Tài chính</option><option>Sức khoẻ</option><option>Healing</option></select></div>
+    <button class="submit-btn" onclick="showToast('Đã đặt! Reader liên hệ trong 2 giờ.');closeModal('modal-booking')">Xác nhận đặt lịch</button>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal-ai-upgrade" onclick="closeModal('modal-ai-upgrade')">
+  <div class="modal" onclick="event.stopPropagation()">
+    <button class="modal-close" onclick="closeModal('modal-ai-upgrade')">×</button>
+    <div class="modal-title">🤖 Nâng cấp AI Tarot</div>
+    <div class="modal-sub">Hỏi không giới hạn mỗi ngày · Phân tích sâu theo bối cảnh · Trải bài 5 lá · Lưu lịch sử</div>
+    <div style="background:linear-gradient(135deg,var(--purple-l),var(--ora-l));border:1.5px solid var(--ora-g);border-radius:var(--r2);padding:18px;text-align:center;margin-bottom:16px">
+      <div style="font-family:var(--pf);font-size:32px;font-weight:700;color:var(--ora)">49.000đ<span style="font-size:16px;font-weight:400;color:var(--muted)">/tháng</span></div>
+      <div style="font-size:12px;color:var(--faint);text-decoration:line-through">Giá gốc 99.000đ</div>
+    </div>
+    <div class="fg"><label>Zalo để nhận mã kích hoạt *</label><input placeholder="0912 xxx xxx" type="tel"></div>
+    <button class="submit-btn" style="background:var(--purple)" onclick="showToast('Đang xử lý thanh toán...');closeModal('modal-ai-upgrade')">Đăng ký ngay · 49k/tháng</button>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal-b2b" onclick="closeModal('modal-b2b')">
+  <div class="modal" onclick="event.stopPropagation()">
+    <button class="modal-close" onclick="closeModal('modal-b2b')">×</button>
+    <div class="modal-title">🏢 Dịch Vụ Reader Sự Kiện</div>
+    <div class="modal-sub">Báo giá trong 2 giờ làm việc. Phục vụ toàn quốc.</div>
+    <div class="fg"><label>Tên doanh nghiệp / Nhãn hàng *</label><input placeholder="Công ty / Cửa hàng ABC"></div>
+    <div class="fg2">
+      <div class="fg"><label>Liên hệ *</label><input placeholder="0912 xxx xxx" type="tel"></div>
+      <div class="fg"><label>Số Reader cần</label><select><option>3 Reader</option><option>4 Reader</option><option>5 Reader</option><option>5+ Reader</option></select></div>
+    </div>
+    <div class="fg"><label>Loại sự kiện</label><select><option>Valentine / Lễ tình nhân</option><option>Halloween</option><option>Khai trương / Grand opening</option><option>Team building</option><option>Sinh nhật thương hiệu</option><option>Khác</option></select></div>
+    <div class="fg"><label>Ngày tổ chức & Địa điểm</label><input placeholder="VD: 14/2/2025 · Vincom Đồng Khởi Q1 TP.HCM"></div>
+    <button class="submit-btn" onclick="showToast('Đã gửi! Chúng tôi báo giá trong 2 giờ.');closeModal('modal-b2b')">Yêu cầu báo giá</button>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal-reader" onclick="closeModal('modal-reader')">
+  <div class="rp-modal on" id="rp-modal-inner" onclick="event.stopPropagation()">
+    <div class="rp-box" id="rp-box">
+      <button class="rp-close" onclick="closeModal('modal-reader')">×</button>
+      <div id="rp-content"></div>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="ft-inner">
+    <div class="ft-grid">
+      <div>
+        <div class="ft-logo">🔮 Xem<em>Tarot</em>.com.vn</div>
+        <div class="ft-about">Nền tảng Tarot online hàng đầu Việt Nam. Rút bài miễn phí · AI 24/7 · Reader 1-1 chuyên nghiệp.</div>
+        <div class="ft-disc">Tarot mang tính định hướng tham khảo. Không thay thế tư vấn y tế, pháp lý hay tài chính. Quyết định cuối cùng luôn thuộc về bạn.</div>
+      </div>
+      <div class="ft-col"><h4>Xem bài</h4><a onclick="go('xem-bai',null)">Rút bài miễn phí</a><a onclick="go('ai-tarot',null)">AI Tarot 24/7</a><a onclick="go('dat-lich',null)">Đặt lịch Reader</a><a onclick="go('qua-tang',null)">Quà tặng tâm linh</a></div>
+      <div class="ft-col"><h4>Hợp tác</h4><a onclick="go('hop-tac',null)">Gia nhập Reader</a><a onclick="go('hop-tac',null)">XemTarot Academy</a><a onclick="go('hop-tac',null)">Sự kiện B2B</a><a onclick="go('hop-tac',null)">Affiliate Program</a></div>
+      <div class="ft-col"><h4>Liên hệ</h4><a>📞 0912 xxx xxx</a><a>💬 Zalo: XemTarot</a><a onclick="go('blog',null)">Blog Tarot</a><a>🌟 VEA Media · Vận hành</a></div>
+    </div>
+    <div class="ft-bot"><span>© 2025 XemTarot.com.vn — Thuộc VEA Media / VEA Group</span><span>Chính sách bảo mật · Điều khoản</span></div>
+  </div>
+</footer>
+
+<script>
+// ── DATA ──────────────────────────────────────────────────────
+var TOPICS=[
+  {ico:'❤️',name:'Tình Yêu & Hôn Nhân',desc:'Cảm xúc, mối quan hệ, tương lai tình duyên',free:true},
+  {ico:'💼',name:'Công Việc & Sự Nghiệp',desc:'Định hướng nghề nghiệp, thăng tiến, thay đổi',free:true},
+  {ico:'💰',name:'Tài Chính & Tiền Bạc',desc:'Dòng tiền, đầu tư, vận may tài lộc',free:true},
+  {ico:'🌿',name:'Sức Khoẻ & Năng Lượng',desc:'Sức khoẻ thể chất, tinh thần, cân bằng',free:true},
+  {ico:'🔮',name:'Tổng Quan Ngày Hôm Nay',desc:'Năng lượng, cơ hội và thách thức trong ngày',free:true},
+  {ico:'⭐',name:'Bài Tarot Năm 2025',desc:'Tổng quan vận mệnh cả năm — tình, tài, nghiệp',free:false},
+  {ico:'🌙',name:'Tiền Kiếp & Nghiệp',desc:'Khám phá ảnh hưởng từ quá khứ đến hiện tại',free:false},
+  {ico:'💫',name:'Healing & Chữa Lành',desc:'Xử lý vết thương tâm lý, buông bỏ, tái tạo',free:false},
+];
+
+var READERS=[
+  {ico:'🌙',name:'Luna Nguyễn',exp:'4 năm',stars:'★★★★★',specs:['Tình yêu','Healing','Tiền kiếp'],energy:'Năng lượng số 7 · Chiêm tinh Scorpio',rating:'4.9',count:'312',tagline:'Chuyên gỡ rối mối quan hệ và người yêu cũ',reviews:['Đọc rất chính xác tình trạng mình đang gặp phải, không cần mình kể nhiều mà bài vẫn nói đúng.','Luna giúp mình thấy rõ pattern tiêu cực mình đang lặp lại trong tình yêu.']},
+  {ico:'🌸',name:'Sakura Trần',exp:'3 năm',stars:'★★★★★',specs:['Công việc','Sự nghiệp','Định hướng'],energy:'Năng lượng số 3 · Chiêm tinh Gemini',rating:'4.8',count:'247',tagline:'Chuyên định hướng sự nghiệp và chuyển ngành',reviews:['Giúp mình quyết định chuyển việc đúng thời điểm, bài nói rất hợp với cảm giác của mình.','Sakura rất bình tĩnh và không phán xét, dễ chia sẻ hơn.']},
+  {ico:'⭐',name:'Stella Lê',exp:'5 năm',stars:'★★★★★',specs:['Dự báo năm','Tổng quan','Astrology'],energy:'Năng lượng số 1 · Chiêm tinh Leo',rating:'4.9',count:'428',tagline:'Chuyên dự báo tổng quan và bản đồ năm',reviews:['Xem dự báo năm với Stella rất chi tiết và có hướng dẫn cụ thể từng quý.','Bài nói về tài chính năm 2024 của mình đúng đến từng giai đoạn.']},
+  {ico:'🦋',name:'Butterfly Mai',exp:'2 năm',stars:'★★★★☆',specs:['Sức khoẻ','Chữa lành','Thiền định'],energy:'Năng lượng số 2 · Chiêm tinh Pisces',rating:'4.7',count:'118',tagline:'Chuyên Healing và chữa lành cảm xúc sâu',reviews:['Buổi Healing với Butterfly giúp mình khóc và nhẹ lòng hơn rất nhiều.','Butterfly có năng lượng rất nhẹ nhàng và an toàn để chia sẻ.']},
+];
+
+var GOIS=[
+  {ico:'🎴',name:'Gói Cơ Bản',time:'1 câu hỏi · 30 phút',price:'99.000',orig:'150.000',hot:false,feats:['Xem 1 câu hỏi bất kỳ','Qua Zalo Chat / Video','Phân tích 1-3 lá bài','Phản hồi trong 30 phút','Đổi Reader nếu không hợp']},
+  {ico:'🌟',name:'Gói Tiêu Chuẩn',time:'Không giới hạn câu hỏi · 45 phút',price:'199.000',orig:'299.000',hot:true,feats:['Không giới hạn câu hỏi','Xem qua Zalo Video / Zoom','Đồng hồ đếm ngược minh bạch','Gia hạn thêm 15 phút dễ dàng','Ghi âm buổi xem nếu muốn','Đổi Reader miễn phí 100%']},
+  {ico:'✨',name:'Gói Healing',time:'Chữa lành · 90 phút',price:'350.000',orig:'499.000',hot:false,feats:['Kết nối và ổn định năng lượng','Tarot + Chữa lành cảm xúc','Xử lý vết thương tâm lý','Hướng dẫn thiền & buông bỏ','Tài liệu theo dõi sau buổi','Hỗ trợ chat 7 ngày sau']},
+];
+
+var REVIEWS=[
+  {stars:'★★★★★',text:'"Reader Luna hiểu rõ tình huống của mình dù chưa kể nhiều. Những gì bài nói về mối quan hệ hiện tại rất đúng với cảm xúc bên trong mình."',user:'Phương Anh, TP.HCM',topic:'Tình yêu · Gói Tiêu chuẩn'},
+  {stars:'★★★★★',text:'"Đang phân vân giữa 2 công việc, sau buổi xem với Stella mình đã rõ hơn rất nhiều. Không phải bài nói câu trả lời mà giúp mình hiểu mình muốn gì."',user:'Minh Quân, Hà Nội',topic:'Công việc · Gói Tiêu chuẩn'},
+  {stars:'★★★★★',text:'"Gói Healing 90 phút với Butterfly thật sự rất khác. Mình đã khóc và cảm thấy nhẹ nhõm. Rất khuyến khích cho ai đang mang nhiều cảm xúc."',user:'Thuý Linh, Đà Nẵng',topic:'Healing · Gói Healing'},
+];
+
+var GIFTS=[
+  {ico:'💝',name:'Gift · Healing',desc:'Tặng người thân buổi xem bài chữa lành 90 phút. Kèm thiệp điện tử kèm lời nhắn cá nhân gửi qua Zalo.',price:'350.000đ',ribbon:'TẶNG NGAY'},
+  {ico:'🌸',name:'Gift · Tiêu Chuẩn',desc:'Voucher 45 phút xem bài tất cả chủ đề. Phù hợp tặng sinh nhật, khích lệ bạn bè.',price:'199.000đ',ribbon:'PHỔ BIẾN'},
+  {ico:'👑',name:'Gift · VIP Bundle',desc:'Gói 3 buổi xem bài. Người nhận tự chọn thời gian và Reader. Quà tặng ý nghĩa cho người yêu thương.',price:'499.000đ',ribbon:'SANG TRỌNG'},
+];
+
+var BLOGS=[
+  {ico:'❤️',cat:'Tình yêu',title:'10 lá bài Tarot báo hiệu tình yêu đang đến gần',excerpt:'Những lá bài nào thường xuất hiện khi năng lượng tình cảm đang tích cực và cách đọc chúng.',date:'15/01/2025',main:true},
+  {ico:'💼',cat:'Công việc',title:'Tarot cho người đang cân nhắc chuyển việc',excerpt:'The Chariot, Eight of Wands — đâu là dấu hiệu bạn đã sẵn sàng cho bước tiếp theo?',date:'12/01/2025',main:false},
+  {ico:'🌙',cat:'Kiến thức',title:'Major Arcana: Giải thích 22 lá bài lớn cho người mới',excerpt:'Hướng dẫn đầy đủ ý nghĩa 22 lá Major Arcana và cách áp dụng trong cuộc sống hàng ngày.',date:'08/01/2025',main:false},
+  {ico:'💰',cat:'Tài chính',title:'Cách đặt câu hỏi đúng khi xem Tarot về tiền bạc',excerpt:'Tarot không dự báo con số cụ thể nhưng cho thấy hướng đi. Đây là cách đặt câu hỏi hiệu quả nhất.',date:'05/01/2025',main:false},
+];
+
+var POOL=[
+  {name:'The Star',vi:'Ngôi Sao',ico:'⭐',love:'Hi vọng được hồi sinh. Ánh sáng đang trở lại trong tình cảm của bạn — hãy tin vào quá trình.',work:'Sau giai đoạn khó khăn, cơ hội tốt đang đến gần. Giữ vững định hướng.',money:'Vận tài chính đang dần cải thiện. Sự kiên nhẫn sẽ được đền đáp.',health:'Sức khoẻ đang phục hồi. Hãy trân trọng từng tiến bộ nhỏ.'},
+  {name:'The Sun',vi:'Mặt Trời',ico:'☀️',love:'Tình yêu rạng ngời. Đây là thời kỳ hạnh phúc và sự nhận biết rõ ràng.',work:'Thành công và sự ghi nhận đang đến trong công việc.',money:'Vận tài chính tích cực — thời điểm tốt để hành động quyết đoán.',health:'Sức khoẻ tốt và năng lượng dồi dào. Tận hưởng trạng thái này.'},
+  {name:'The Moon',vi:'Mặt Trăng',ico:'🌙',love:'Có điều gì đó chưa rõ ràng. Hãy chú ý trực giác và không vội kết luận.',work:'Chưa nên đưa ra quyết định lớn lúc này. Quan sát thêm.',money:'Cẩn thận với những lời hứa không có cơ sở rõ ràng.',health:'Chú ý đến giấc ngủ và sức khoẻ tinh thần — chúng cần được quan tâm hơn.'},
+  {name:'Strength',vi:'Sức Mạnh',ico:'🦁',love:'Tình yêu cần sự kiên nhẫn và thấu hiểu. Bạn có sức mạnh nội tâm đủ để vượt qua.',work:'Đối mặt với thách thức bằng sự bình tĩnh và dũng cảm sẽ mang lại kết quả.',money:'Kiên trì với kế hoạch tài chính — sức mạnh thực sự ở sự nhất quán.',health:'Sức mạnh nội tâm đang hỗ trợ sức khoẻ thể chất của bạn.'},
+  {name:'The Lovers',vi:'Những Người Yêu',ico:'💑',love:'Một quyết định quan trọng trong tình cảm đang chờ bạn. Nghe theo trái tim.',work:'Cần đưa ra lựa chọn quan trọng về công việc hay hợp tác — cân nhắc kỹ.',money:'Cân nhắc trước khi chia sẻ tài chính hay đầu tư chung.',health:'Cân bằng giữa nhu cầu của bản thân và người thân là điều cần thiết.'},
+  {name:'The World',vi:'Thế Giới',ico:'🌍',love:'Một chu kỳ tình cảm đang hoàn tất. Sự toàn vẹn và trưởng thành đang đến.',work:'Hoàn thành và đạt được mục tiêu. Bạn xứng đáng với vị trí tiếp theo.',money:'Thành công về tài chính sau một giai đoạn dài nỗ lực.',health:'Sức khoẻ toàn diện và sự cân bằng tuyệt vời.'},
+  {name:'The Fool',vi:'Kẻ Khờ',ico:'🤡',love:'Khởi đầu mới trong tình cảm. Hãy mở lòng đón nhận mà không sợ hãi.',work:'Một cơ hội mới đang chờ — đừng sợ thử những điều chưa từng làm.',money:'Một cuộc phiêu lưu tài chính mới — hãy cẩn thận nhưng đừng bỏ lỡ.',health:'Năng lượng tươi mới và tràn đầy đang bắt đầu.'},
+];
+
+var currentTopic='love';
+var breathTimer=null;
+var breathCount=5;
+
+// ── RENDER ────────────────────────────────────────────────────
+function renderAll(){
+  // topics
+  var tg=document.getElementById('topic-grid');
+  if(tg) tg.innerHTML=TOPICS.map(function(t){
+    return '<div class="tc" onclick="go(\'xem-bai\',null)">'
+      +'<div class="tc-ico">'+t.ico+'</div>'
+      +'<div class="tc-name">'+t.name+'</div>'
+      +'<div class="tc-desc">'+t.desc+'</div>'
+      +'<span class="tc-badge '+(t.free?'tc-free':'tc-vip')+'">'+(t.free?'Miễn phí':'VIP')+'</span>'
+      +'</div>';
+  }).join('');
+  var tg2=document.getElementById('topic-grid-2');
+  if(tg2&&tg) tg2.innerHTML=tg.innerHTML;
+
+  // topic list sidebar
+  var tl=document.getElementById('topic-list');
+  if(tl) tl.innerHTML=TOPICS.map(function(t){
+    return '<button style="display:flex;align-items:center;gap:8px;padding:8px 11px;border:1.5px solid var(--border);border-radius:var(--r);background:var(--bg);font-size:12px;font-weight:500;color:var(--muted);cursor:pointer;text-align:left;width:100%;font-family:var(--sans);transition:all .2s" onmouseover="this.style.borderColor=\'var(--ora)\';this.style.color=\'var(--ora)\'" onmouseout="this.style.borderColor=\'var(--border)\';this.style.color=\'var(--muted)\'"><span>'+t.ico+'</span><span>'+t.name+'</span></button>';
+  }).join('');
+
+  // readers
+  ['reader-grid','reader-full'].forEach(function(id){
+    var el=document.getElementById(id);
+    if(el) el.innerHTML=READERS.map(function(r,i){
+      return '<div class="rc" onclick="openReaderProfile('+i+')">'
+        +'<div class="rc-avatar">'+r.ico+'</div>'
+        +'<div class="rc-name">'+r.name+'</div>'
+        +'<div class="rc-exp">'+r.exp+' kinh nghiệm</div>'
+        +'<div class="rc-stars">'+r.stars+' ('+r.count+' đánh giá)</div>'
+        +'<div class="rc-specs">'+r.specs.map(function(s){return '<span class="rc-tag">'+s+'</span>';}).join('')+'</div>'
+        +'<div class="rc-energy">'+r.energy+'</div>'
+        +'<button class="rc-btn" onclick="event.stopPropagation();openModal(\'modal-booking\')">Đặt lịch với '+r.name.split(' ')[0]+'</button>'
+        +'</div>';
+    }).join('');
+  });
+
+  // reviews
+  var rv=document.getElementById('rv-grid');
+  if(rv) rv.innerHTML=REVIEWS.map(function(r){
+    return '<div class="rv"><div class="rv-stars">'+r.stars+'</div><div class="rv-text">'+r.text+'</div><div class="rv-user">'+r.user+'</div><div class="rv-topic">'+r.topic+'</div></div>';
+  }).join('');
+
+  // gois
+  ['goi-full'].forEach(function(id){
+    var el=document.getElementById(id);
+    if(el) el.innerHTML='<div class="goi-grid">'+GOIS.map(function(g){
+      return '<div class="goi'+(g.hot?' hot':'')+'">'
+        +'<div class="goi-ico">'+g.ico+'</div>'
+        +'<div class="goi-name">'+g.name+'</div>'
+        +'<div class="goi-time">'+g.time+'</div>'
+        +'<div class="goi-price">'+g.price+'<span> VNĐ</span></div>'
+        +'<div class="goi-orig">Giá gốc '+g.orig+'đ</div>'
+        +'<ul class="goi-feats">'+g.feats.map(function(f){return '<li>'+f+'</li>';}).join('')+'</ul>'
+        +'<button class="goi-btn '+(g.hot?'pri':'out')+'" onclick="openModal(\'modal-booking\')">Đặt lịch gói này</button>'
+        +'</div>';
+    }).join('')+'</div>';
+  });
+
+  // gifts
+  ['gift-grid','gift-full'].forEach(function(id){
+    var el=document.getElementById(id);
+    if(el) el.innerHTML=GIFTS.map(function(g){
+      return '<div class="gift-card" data-ribbon="'+g.ribbon+'">'
+        +'<div class="gf-ico">'+g.ico+'</div>'
+        +'<div class="gf-name">'+g.name+'</div>'
+        +'<div class="gf-desc">'+g.desc+'</div>'
+        +'<div class="gf-price">'+g.price+'</div>'
+        +'<button class="gf-btn" onclick="openModal(\'modal-booking\')">🎁 Mua tặng ngay</button>'
+        +'</div>';
+    }).join('');
+  });
+
+  // blog
+  ['blog-home','blog-full'].forEach(function(id){
+    var el=document.getElementById(id);
+    if(el) el.innerHTML=blogGrid(BLOGS);
+  });
+
+  // arc
+  buildArc('arc-container',12);
+  buildArc('full-arc',22);
+}
+
+function blogGrid(items){
+  var main=items[0];var sides=items.slice(1);
+  return '<div class="bg-main"><div class="bg-img">'+main.ico+'</div><div class="bg-body"><div class="bg-cat">'+main.cat+'</div><div class="bg-title">'+main.title+'</div><div class="bg-exc">'+main.excerpt+'</div><div class="bg-date">'+main.date+'</div></div></div>'
+    +'<div class="bg-side">'+sides.map(function(b){
+      return '<div class="bg-sm"><div class="bg-sm-img">'+b.ico+'</div><div class="bg-sm-body"><div class="bg-sm-cat">'+b.cat+'</div><div class="bg-sm-title">'+b.title+'</div><div class="bg-sm-date">'+b.date+'</div></div></div>';
+    }).join('')+'</div>';
+}
+
+function renderAcademy(){
+  var el=document.getElementById('academy-courses');
+  if(!el||el.innerHTML.trim()) return;
+  var courses=[
+    {ico:'🌱',name:'Tarot Nhập Môn',desc:'78 lá bài, ý nghĩa cơ bản, trải bài Celtic Cross. Dành cho người mới bắt đầu hoàn toàn.',price:'Miễn phí',teacher:'Stella Lê'},
+    {ico:'🌿',name:'Tarot Trung Cấp',desc:'Đọc bài chuyên sâu, kết hợp chiêm tinh, đọc bài cho người khác một cách đạo đức.',price:'499.000đ',teacher:'Luna Nguyễn'},
+    {ico:'🌳',name:'Tarot Chuyên Sâu & Reader',desc:'Xây dựng phong cách đọc riêng, kỹ năng tư vấn, đạo đức nghề và cách mở dịch vụ cá nhân.',price:'1.200.000đ',teacher:'Sakura Trần'},
+  ];
+  el.innerHTML=courses.map(function(c){
+    return '<div style="background:var(--surface);border:1.5px solid var(--border);border-radius:var(--r2);padding:22px;transition:all .25s" onmouseover="this.style.borderColor=\'var(--ora)\';this.style.boxShadow=\'var(--sh2)\'" onmouseout="this.style.borderColor=\'var(--border)\';this.style.boxShadow=\'none\'">'
+      +'<div style="font-size:30px;margin-bottom:11px">'+c.ico+'</div>'
+      +'<div style="font-family:var(--pf);font-size:15px;font-weight:600;color:var(--ink);margin-bottom:3px">'+c.name+'</div>'
+      +'<div style="font-size:11px;color:var(--amb);font-weight:600;margin-bottom:9px">Giảng viên: '+c.teacher+'</div>'
+      +'<div style="font-size:12.5px;color:var(--muted);line-height:1.65;margin-bottom:14px">'+c.desc+'</div>'
+      +'<div style="font-family:var(--pf);font-size:20px;font-weight:700;color:var(--ora);margin-bottom:12px">'+c.price+'</div>'
+      +'<button class="btn-main" style="width:100%;font-size:12.5px;padding:10px" onclick="openModal(\'modal-booking\')">Đăng ký khoá học</button>'
+      +'</div>';
+  }).join('');
+}
+
+// ── READER PROFILE ────────────────────────────────────────────
+function openReaderProfile(i){
+  var r=READERS[i];
+  document.getElementById('rp-content').innerHTML=
+    '<div class="rp-hero">'
+    +'<div class="rp-av">'+r.ico+'</div>'
+    +'<div class="rp-name">'+r.name+'</div>'
+    +'<div class="rp-tagline">'+r.tagline+'</div>'
+    +'<div class="rp-stats"><div><div class="rp-stat-n">'+r.exp+'</div><div class="rp-stat-l">Kinh nghiệm</div></div><div><div class="rp-stat-n">'+r.rating+'★</div><div class="rp-stat-l">Đánh giá</div></div><div><div class="rp-stat-n">'+r.count+'</div><div class="rp-stat-l">Lượt xem</div></div></div>'
+    +'</div>'
+    +'<div class="rp-body">'
+    +'<div class="rp-section"><div class="rp-sec-title">THÔNG TIN NĂNG LƯỢNG</div><p style="font-size:12.5px;color:var(--muted);line-height:1.7">'+r.energy+'</p></div>'
+    +'<div class="rp-section"><div class="rp-sec-title">THẾ MẠNH CHUYÊN SÂU</div><div class="rp-chips">'+r.specs.map(function(s){return '<span class="rp-chip">'+s+'</span>';}).join('')+'</div></div>'
+    +'<div class="rp-section"><div class="rp-sec-title">CẢM NHẬN TỪ KHÁCH CŨ</div>'
+    +r.reviews.map(function(rv){return '<div class="rp-review">'+rv+'<div class="rp-review-user">★★★★★ — Khách hàng ẩn danh</div></div>';}).join('')
+    +'</div>'
+    +'<div class="rp-sec-title" style="margin-bottom:8px">LINK AFFILIATE CÁ NHÂN</div>'
+    +'<div style="background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);padding:9px 12px;font-size:12px;color:var(--ora);font-weight:600;margin-bottom:14px">xemtarot.com.vn/'+r.name.toLowerCase().replace(/ /g,'-')+'</div>'
+    +'<button class="rp-book-btn" onclick="openModal(\'modal-booking\');closeModal(\'modal-reader\')">Đặt lịch với '+r.name.split(' ')[0]+'</button>'
+    +'</div>';
+  openModal('modal-reader');
+}
+
+// ── ARC CARDS ────────────────────────────────────────────────
+function buildArc(containerId,count){
+  var el=document.getElementById(containerId);
+  if(!el) return;
+  var spread=80;
+  var startAngle=-spread/2;
+  var cards=['🌟','🌙','✨','🔮','⭐','🌸','💫','🎴','🌺','🌼','🍀','💎','🌊','🔥','🌈','🎭','🦋','🌻','🌷','🌹','💜','🌙'];
+  el.innerHTML='';
+  for(var i=0;i<count;i++){
+    var angle=startAngle+(spread/(count-1))*i;
+    var rad=(angle-90)*(Math.PI/180);
+    var r=180;
+    var x=50+(r*Math.cos(rad)*0.5);
+    var y=100+(r*Math.sin(rad)*0.5)+100;
+    var card=document.createElement('div');
+    card.className='arc-card';
+    card.style.left=(x-20)+'px';
+    card.style.bottom=(170-y)+'px';
+    card.style.transform='rotate('+angle+'deg)';
+    card.innerHTML='<div class="card-face"><span style="font-size:14px">'+cards[i%cards.length]+'</span></div>';
+    card.onclick=(function(c,ico){
+      return function(){selectArcCard(c,ico);};
+    })(card,cards[i%cards.length]);
+    el.appendChild(card);
+  }
+}
+
+var selectedArcCard=null;
+function selectArcCard(cardEl,ico){
+  if(selectedArcCard) selectedArcCard.classList.remove('selected');
+  cardEl.classList.add('selected');
+  selectedArcCard=cardEl;
+  setTimeout(function(){flipCard(cardEl,ico);},600);
+}
+
+function flipCard(cardEl,ico){
+  cardEl.classList.add('flipping');
+  setTimeout(function(){showFlipResult(ico);},1500);
+}
+
+function showFlipResult(ico){
+  var topic=currentTopic;
+  var card=POOL[Math.floor(Math.random()*POOL.length)];
+  var msg=card[topic]||card.love;
+  var resEl=document.getElementById('flip-result');
+  resEl.style.display='block';
+  resEl.innerHTML='<div class="fr-ico">'+ico+'</div>'
+    +'<div class="fr-name">'+card.name+' — '+card.vi+'</div>'
+    +'<div class="fr-vi" style="margin-bottom:6px;color:var(--muted)">✦ '+card.vi+' ✦</div>'
+    +'<div class="fr-msg">'+msg+'</div>'
+    +'<div class="fr-cta" onclick="openModal(\'modal-booking\')">Muốn xem sâu hơn? Đặt lịch Reader 1-1 →</div>';
+  document.getElementById('arc-screen').style.display='none';
+}
+
+function drawRandom(){
+  var ico=['🌟','🌙','✨','🔮','⭐'][Math.floor(Math.random()*5)];
+  showFlipResult(ico);
+}
+
+// ── BREATH ────────────────────────────────────────────────────
+function startBreath(){
+  var bs=document.getElementById('breath-screen');
+  var arc=document.getElementById('arc-screen');
+  var prog=document.getElementById('breath-prog');
+  var num=document.getElementById('breath-num');
+  var count=5;
+  num.textContent=count;
+  prog.style.width='0%';
+  var interval=setInterval(function(){
+    count--;
+    num.textContent=count;
+    prog.style.width=((5-count)/5*100)+'%';
+    if(count<=0){
+      clearInterval(interval);
+      bs.style.display='none';
+      arc.style.display='block';
+    }
+  },1000);
+}
+
+function drawFull3(){
+  var results=[];
+  var pool=[...POOL];
+  for(var i=0;i<3;i++){
+    var idx=Math.floor(Math.random()*pool.length);
+    results.push(pool.splice(idx,1)[0]);
+  }
+  var labels=['Quá khứ','Hiện tại','Tương lai'];
+  var el=document.getElementById('full-result');
+  el.style.display='block';
+  el.innerHTML='<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:14px">'
+    +results.map(function(r,i){
+      return '<div style="background:var(--surface);border:1.5px solid var(--border);border-radius:var(--r2);padding:16px;text-align:center">'
+        +'<div style="font-size:9px;font-weight:600;letter-spacing:.1em;color:var(--amb);margin-bottom:7px">'+labels[i]+'</div>'
+        +'<div style="font-size:30px;margin-bottom:7px">'+r.ico+'</div>'
+        +'<div style="font-family:var(--pf);font-size:13px;font-weight:600;color:var(--ink);margin-bottom:3px">'+r.name+'</div>'
+        +'<div style="font-size:11px;color:var(--muted);margin-bottom:8px">'+r.vi+'</div>'
+        +'<div style="font-size:11.5px;color:var(--ink2);line-height:1.65">'+r.love+'</div>'
+        +'</div>';
+    }).join('')+'</div>'
+    +'<button class="btn-main" style="font-size:12px;padding:9px 20px" onclick="openModal(\'modal-booking\')">Muốn xem sâu hơn? Đặt lịch Reader →</button>';
+  document.getElementById('free-arc-panel').style.display='none';
+}
+
+// ── AI CHAT ──────────────────────────────────────────────────
+var aiRemaining=1;
+var aiResponses=[
+  'Cảm ơn bạn đã chia sẻ 🌙 Hãy để tôi rút 3 lá bài...\n\n✦ Quá khứ: The Moon — Có những cảm xúc chưa được giải quyết đang ảnh hưởng đến hiện tại.\n✦ Hiện tại: The Lovers — Bạn đang đứng trước một quyết định quan trọng về tình cảm.\n✦ Tương lai: The Star — Ánh sáng đang ở phía trước nếu bạn tin vào quá trình.',
+  'Tôi cảm nhận được năng lượng của bạn ✨ Ba lá bài nói lên điều này:\n\n✦ Strength — Bạn có đủ sức mạnh nội tâm để vượt qua giai đoạn này.\n✦ The Hermit — Đây là thời điểm để nhìn vào bên trong thay vì tìm kiếm câu trả lời bên ngoài.\n✦ The World — Một chu kỳ đang hoàn tất, bạn sắp bước sang trang mới.',
+  'Câu hỏi của bạn rất sâu sắc 💫 Bài nói:\n\n✦ The Sun — Năng lượng tích cực đang bao quanh bạn trong lĩnh vực này.\n✦ Wheel of Fortune — Sự thay đổi đang đến, đừng cưỡng lại nó.\n✦ The Empress — Hãy tin vào bản năng và sự phong phú sẵn có trong bạn.',
+];
+var aiRespIdx=0;
+
+function sendAiDemo(inp){
+  if(!inp.value.trim()) return;
+  var msgs=inp.closest('.ai-demo')||document.querySelector('.ai-msgs');
+  showToast('Hỏi AI không giới hạn với gói 49k/tháng');
+}
+
+function sendAiMain(){
+  var inp=document.getElementById('ai-main-inp');
+  var msgs=document.getElementById('ai-chat-msgs');
+  if(!inp||!msgs||!inp.value.trim()) return;
+  if(aiRemaining<=0){openModal('modal-ai-upgrade');return;}
+  var q=inp.value;
+  inp.value='';
+  msgs.innerHTML+='<div class="msg-user">'+q+'</div>';
+  msgs.scrollTop=msgs.scrollHeight;
+  setTimeout(function(){
+    msgs.innerHTML+='<div class="msg-ai" style="white-space:pre-line">'+aiResponses[aiRespIdx%aiResponses.length]+'</div>';
+    aiRespIdx++;
+    aiRemaining--;
+    var rem=document.getElementById('ai-remaining');
+    if(rem) rem.textContent=Math.max(0,aiRemaining);
+    msgs.scrollTop=msgs.scrollHeight;
+    if(aiRemaining<=0){setTimeout(function(){openModal('modal-ai-upgrade');},1200);}
+  },1400);
+}
+
+function sendQuickQ(q){
+  var inp=document.getElementById('ai-main-inp');
+  if(inp){inp.value=q;sendAiMain();}
+}
+
+// ── CHIP SELECT ──────────────────────────────────────────────
+function selectChip(btn,topic){
+  var topicMap={tinh_yeu:'love','tinh-yeu':'love','cong-viec':'work','tai-chinh':'money','suc-khoe':'health'};
+  currentTopic=topicMap[topic]||'love';
+  btn.closest('.topic-chips').querySelectorAll('.chip').forEach(function(c){c.classList.remove('on');});
+  btn.classList.add('on');
+  document.getElementById('flip-result').style.display='none';
+  document.getElementById('arc-screen').style.display='none';
+  document.getElementById('breath-screen').style.display='block';
+}
+
+// ── THEME TOGGLE ──────────────────────────────────────────────
+function toggleTheme(){
+  var html=document.documentElement;
+  var isDark=html.getAttribute('data-theme')==='dark';
+  html.setAttribute('data-theme',isDark?'light':'dark');
+  document.getElementById('theme-btn').textContent=isDark?'🌙':'☀️';
+}
+
+// ── TIMER DEMO ────────────────────────────────────────────────
+var timerMins=38,timerSecs=24;
+setInterval(function(){
+  timerSecs--;if(timerSecs<0){timerSecs=59;timerMins--;}
+  if(timerMins<0){timerMins=0;timerSecs=0;}
+  var el=document.getElementById('timer-display');
+  var bar=document.getElementById('timer-bar');
+  var banner=document.getElementById('extend-banner');
+  if(el) el.textContent=(timerMins<10?'0':'')+timerMins+':'+(timerSecs<10?'0':'')+timerSecs;
+  if(el) el.className='tw-time'+(timerMins<5?' warning':'');
+  if(bar) bar.style.width=((timerMins*60+timerSecs)/(45*60)*100)+'%';
+  if(banner&&timerMins===4&&timerSecs===59) banner.classList.add('show');
+},1000);
+
+// ── NAV + UTILS ───────────────────────────────────────────────
+function go(pageId,navEl){
+  document.querySelectorAll('.page').forEach(function(p){p.classList.remove('on');});
+  var pg=document.getElementById('pg-'+pageId);
+  if(pg) pg.classList.add('on');
+  document.querySelectorAll('.nl').forEach(function(n){n.classList.remove('on');});
+  if(navEl) navEl.classList.add('on');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function openModal(id){var m=document.getElementById(id);if(m)m.classList.add('on');}
+function closeModal(id){
+  var m=document.getElementById(id);
+  if(m) m.classList.remove('on');
+  // also close reader modal
+  if(id==='modal-reader'){var rm=document.getElementById('modal-reader');if(rm)rm.style.display='none';setTimeout(function(){if(rm)rm.style.display='';},0);}
+}
+document.addEventListener('keydown',function(e){if(e.key==='Escape')document.querySelectorAll('.modal-overlay.on').forEach(function(m){m.classList.remove('on');});});
+function showToast(msg){var t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(function(){t.classList.remove('show');},3000);}
+
+
+// ── (i-a) SPREAD SELECTION + DYNAMIC BUTTON + CARD SLOTS ────
+var currentSpread={count:1,label:'1 lá',slots:['Thông điệp hôm nay']};
+function selectSpread(count,label,btnLabel,slots){
+  currentSpread={count:count,label:label,slots:slots};
+  // Update button styles
+  ['sp-1','sp-3','sp-5','sp-10'].forEach(function(id){
+    var el=document.getElementById(id);
+    if(!el) return;
+    el.classList.remove('sp-active');
+    el.style.borderColor='';el.style.background='';el.style.color='';el.style.fontWeight='';
+  });
+  var activeId='sp-'+count;
+  var active=document.getElementById(activeId);
+  if(active) active.classList.add('sp-active');
+  // Update dynamic draw button
+  var btn=document.getElementById('draw-btn-dyn');
+  if(btn) btn.textContent='🎴 Rút '+btnLabel+' ngay';
+  // Render card slots
+  renderCardSlots(count,slots);
+}
+function renderCardSlots(count,slots){
+  var c=document.getElementById('card-slots-container');
+  if(!c) return;
+  if(count===10){
+    // Celtic Cross layout
+    // Positions: [row,col] in 4-row 5-col grid
+    var positions=[
+      [1,2,'Tình huống'],[1,2,'Thách thức'],[0,2,'Quá khứ'],[2,2,'Tương lai gần'],
+      [1,1,'Cái gì đằng sau'],[1,3,'Cái gì phía trước'],
+      [3,4,'Kết quả'],[2,4,'Hy vọng/Sợ'],[1,4,'Môi trường'],[0,4,'Bản thân']
+    ];
+    c.innerHTML='<div style="font-size:10px;color:var(--muted);text-align:center;margin-bottom:8px;font-weight:600;letter-spacing:.08em">SƠ ĐỒ CELTIC CROSS — 10 LÁ</div>'
+      +'<div class="celtic-grid">'+Array(20).fill('').map(function(_,i){
+        var r=Math.floor(i/5),col=i%5;
+        var match=positions.findIndex(function(p,idx){return p[0]===r&&p[1]===col&&idx<10;});
+        if(match>-1){
+          var p=positions[match];
+          return '<div class="celtic-cell" title="Lá '+( match+1)+': '+p[2]+'" onclick="flipCeltic(this,'+match+')" data-flipped="0">🂠</div>';
+        }
+        return '<div class="celtic-cell empty"></div>';
+      }).join('')+'</div>'
+      +'<div style="font-size:10px;color:var(--faint);text-align:center;margin-top:4px">Bấm từng lá để lật · Yêu cầu Premium</div>';
+  } else {
+    var html='<div class="card-slots">';
+    slots.forEach(function(label,i){
+      html+='<div class="card-slot">'
+        +'<div class="card-slot-frame" id="slot-'+i+'" onclick="flipSlot('+i+')" data-flipped="0"><span class="card-slot-back">🂠</span></div>'
+        +'<div class="card-slot-label">'+label+'</div>'
+        +'</div>';
+    });
+    html+='</div>';
+    c.innerHTML=html;
+  }
+}
+function flipSlot(idx){
+  var el=document.getElementById('slot-'+idx);
+  if(!el||el.dataset.flipped==='1') return;
+  el.dataset.flipped='1';
+  el.classList.add('flipped');
+  var cards=['🌟','🌙','☀️','⭐','🔮','💫','✨','🌈','🌊','🌺'];
+  el.innerHTML='<span style="font-size:20px">'+cards[Math.floor(Math.random()*cards.length)]+'</span>';
+}
+function flipCeltic(el,idx){
+  if(el.dataset.flipped==='1') return;
+  el.dataset.flipped='1';el.classList.add('flipped');
+  var cards=['🌟','🌙','☀️','⭐','🔮','💫'];
+  el.innerHTML='<span style="font-size:14px">'+cards[Math.floor(Math.random()*cards.length)]+'</span>';
+}
+function drawDynamic(){
+  var slots=currentSpread.slots;
+  var count=currentSpread.count;
+  // Draw real cards from POOL
+  var pool=[...POOL];
+  var drawn=[];
+  for(var i=0;i<Math.min(count,pool.length);i++){
+    var idx=Math.floor(Math.random()*pool.length);
+    drawn.push(pool.splice(idx,1)[0]);
+  }
+  // Flip card slot frames with real card icons
+  drawn.forEach(function(card,i){
+    var el=document.getElementById('slot-'+i);
+    if(!el) return;
+    el.dataset.flipped='1';
+    el.classList.add('flipped');
+    el.innerHTML='<span style="font-size:20px">'+card.ico+'</span>';
+  });
+  // Show result
+  var r=document.getElementById('full-result');
+  var pdf=document.getElementById('pdf-export-strip');
+  if(r){
+    r.style.display='block';
+    var html='<div style="background:var(--surface);border:1.5px solid var(--ora-g);border-radius:var(--r2);padding:20px">'
+      +'<div style="font-size:10px;font-weight:700;letter-spacing:.1em;color:var(--amb);margin-bottom:14px">✨ KẾT QUẢ TRẢI BÀI · '+currentSpread.label.toUpperCase()+'</div>'
+      +'<div style="display:grid;grid-template-columns:repeat('+Math.min(count,3)+',1fr);gap:12px;margin-bottom:14px">';
+    drawn.forEach(function(card,i){
+      html+='<div style="background:var(--bg2);border-radius:var(--r2);padding:14px;text-align:center">'
+        +(slots[i]?'<div style="font-size:9px;font-weight:700;letter-spacing:.1em;color:var(--amb);margin-bottom:7px">'+slots[i].toUpperCase()+'</div>':''  )
+        +'<div style="font-size:32px;margin-bottom:7px">'+card.ico+'</div>'
+        +'<div style="font-family:var(--pf);font-size:13px;font-weight:600;color:var(--ink);margin-bottom:3px">'+card.name+'</div>'
+        +'<div style="font-size:10.5px;color:var(--muted);margin-bottom:8px">'+card.vi+'</div>'
+        +'<div style="font-size:11.5px;color:var(--ink2);line-height:1.65">'+card.love+'</div>'
+        +'</div>';
+    });
+    html+='</div>';
+    // Summary
+    html+='<div style="background:var(--ora-l);border:1px solid var(--ora-g);border-radius:var(--r);padding:12px 14px;font-size:13px;color:var(--ink);line-height:1.75;margin-bottom:12px">'
+      +'🔮 <strong>Thông điệp tổng hợp:</strong> Năng lượng các lá bài cho thấy bạn đang trong giai đoạn '
+      +drawn.map(function(c){return'<strong>'+c.name+'</strong>';}).join(' — ')
+      +'. Hãy lắng nghe trực giác sâu bên trong và đón nhận sự thay đổi đang đến.'
+      +'</div>';
+    html+='<button class="btn-main" style="font-size:12px;padding:9px 20px" onclick="openModal(\'modal-booking\')">Muốn xem sâu hơn? Đặt lịch Reader →</button>';
+    html+='</div>';
+    r.innerHTML=html;
+  }
+  if(pdf) pdf.style.display='flex';
+  // Reset arc
+  var arcPanel=document.getElementById('free-arc-panel');
+  if(arcPanel) arcPanel.style.display='none';
+}
+// Init card slots on load
+setTimeout(function(){selectSpread(1,'1 lá','1 lá',['Thông điệp hôm nay']);},400);
+
+// ── (i-b) AI QUICK CHIPS — hide after question sent ──────────
+var aiQuestionSent=false;
+var _origSendAiMain=sendAiMain;
+sendAiMain=function(){
+  if(!aiQuestionSent){
+    aiQuestionSent=true;
+    var chips=document.getElementById('ai-quick-chips');
+    if(chips) chips.style.display='none';
+    // Show virtual card flip UI after AI responds
+    setTimeout(function(){showAiCardFlip();},1800);
+  }
+  _origSendAiMain();
+};
+var _origSendQuickQ=sendQuickQ;
+sendQuickQ=function(q){
+  if(!aiQuestionSent){
+    aiQuestionSent=true;
+    var chips=document.getElementById('ai-quick-chips');
+    if(chips) chips.style.display='none';
+    setTimeout(function(){showAiCardFlip();},1800);
+  }
+  _origSendQuickQ(q);
+};
+function showAiCardFlip(){
+  var msgs=document.getElementById('ai-chat-msgs');
+  if(!msgs) return;
+  // Add 3 virtual cards in chat
+  var cardDiv=document.createElement('div');
+  cardDiv.className='msg-ai';
+  cardDiv.innerHTML='Hãy để tôi kết nối với năng lượng của bạn... 🔮<br><br>'
+    +'<div style="display:flex;gap:10px;justify-content:center;margin:10px 0">'
+    +[0,1,2].map(function(i){
+      return '<div onclick="flipAiCard(this,'+i+')" data-flipped="0" style="width:54px;height:80px;border:2px solid var(--ora-g);border-radius:8px;background:linear-gradient(135deg,#2D1260,#1A0A38);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .3s;font-size:20px" onmouseover="this.style.borderColor=\'var(--ora)\'" onmouseout="if(this.dataset.flipped!==\'1\')this.style.borderColor=\'var(--ora-g)\'">🂠</div>';
+    }).join('')
+    +'</div>'
+    +'<div style="font-size:11px;color:var(--muted);text-align:center">Bấm từng lá để lật và nhận phân tích</div>';
+  msgs.appendChild(cardDiv);
+  msgs.scrollTop=msgs.scrollHeight;
+}
+function flipAiCard(el,idx){
+  if(el.dataset.flipped==='1') return;
+  el.dataset.flipped='1';
+  var cards=['🌟','🌙','☀️','⭐','🔮'];
+  el.style.background='linear-gradient(135deg,var(--ora-l),var(--bg2))';
+  el.style.borderColor='var(--ora)';
+  el.innerHTML=cards[Math.floor(Math.random()*cards.length)];
+  // Add AI response after flipping all 3
+  var allFlipped=el.parentNode.querySelectorAll('[data-flipped="1"]').length;
+  if(allFlipped===3){
+    setTimeout(function(){
+      var msgs=document.getElementById('ai-chat-msgs');
+      var r=document.createElement('div');
+      r.className='msg-ai';
+      r.innerHTML='✨ Tôi đã đọc 3 lá bài của bạn. Năng lượng hiện tại cho thấy <strong>sự chuyển hóa đang đến</strong>. Hãy tin tưởng trực giác và bước tiếp...<br><br><span style="font-size:11.5px;color:var(--muted)">Muốn phân tích sâu hơn? <span style="color:var(--ora);cursor:pointer;font-weight:600" onclick="openModal(\'modal-booking\')">Đặt lịch Reader chuyên nghiệp →</span></span>';
+      msgs.appendChild(r);
+      msgs.scrollTop=msgs.scrollHeight;
+    },700);
+  }
+}
+
+// ── (ii) TIME-SLOT CALENDAR ──────────────────────────────────
+var bookedSlots={};
+var tsSelectedSlot=null;
+var tsReaderName='';
+var tsPlanName='';
+
+function openTimeslot(readerName,planName){
+  tsReaderName=readerName;
+  tsPlanName=planName;
+  tsSelectedSlot=null;
+  var panel=document.getElementById('timeslot-panel');
+  if(!panel) return;
+  panel.style.display='block';
+  document.getElementById('ts-reader-name').textContent='🌙 '+readerName;
+  document.getElementById('ts-plan-name').textContent=planName;
+  document.getElementById('ts-confirm-bar').style.display='none';
+  renderTSDates();
+  panel.scrollIntoView({behavior:'smooth'});
+}
+
+function renderTSDates(){
+  var el=document.getElementById('ts-dates');
+  if(!el) return;
+  var days=['CN','T2','T3','T4','T5','T6','T7'];
+  var today=new Date();
+  el.innerHTML='';
+  for(var i=0;i<7;i++){
+    var d=new Date(today);d.setDate(today.getDate()+i);
+    var key=d.toLocaleDateString('vi-VN');
+    var isToday=i===0;
+    var btn=document.createElement('button');
+    btn.setAttribute('data-date',key);
+    btn.style.cssText='flex-shrink:0;padding:10px 14px;border:1.5px solid var(--border);border-radius:var(--r);background:var(--bg);cursor:pointer;font-family:var(--sans);text-align:center;min-width:60px;transition:all .2s';
+    btn.innerHTML='<div style="font-size:9px;color:var(--muted);font-weight:600">'+days[d.getDay()]+'</div><div style="font-size:16px;font-weight:800;color:var(--ink)">'+d.getDate()+'</div>';
+    if(isToday){btn.style.borderColor='var(--ora)';btn.style.background='var(--ora-l)';}
+    btn.onclick=function(){
+      el.querySelectorAll('button').forEach(function(b){b.style.borderColor='var(--border)';b.style.background='var(--bg)';});
+      this.style.borderColor='var(--ora)';this.style.background='var(--ora-l)';
+      renderTSSlots(this.getAttribute('data-date'));
+    };
+    el.appendChild(btn);
+  }
+  renderTSSlots(today.toLocaleDateString('vi-VN'));
+}
+
+function renderTSSlots(dateKey){
+  var el=document.getElementById('ts-slots');
+  if(!el) return;
+  var times=['08:00','08:45','09:30','10:15','14:00','14:45','15:30','16:15','19:00','19:45','20:30','21:15'];
+  // Random some booked
+  el.innerHTML='';
+  times.forEach(function(t){
+    var slotKey=dateKey+'_'+t;
+    var isBooked=bookedSlots[slotKey];
+    var btn=document.createElement('button');
+    btn.style.cssText='padding:11px 8px;border:1.5px solid '+(isBooked?'var(--border)':'var(--ora-g)')+';border-radius:var(--r);background:'+(isBooked?'var(--bg)':'var(--surface)')+';cursor:'+(isBooked?'not-allowed':'pointer')+';font-family:var(--sans);font-size:12.5px;font-weight:600;color:'+(isBooked?'var(--faint)':'var(--ink)')+';transition:all .2s;text-align:center';
+    btn.innerHTML='<div>'+t+'</div><div style="font-size:9.5px;font-weight:400;color:'+(isBooked?'var(--faint)':'var(--muted)')+'">'+(isBooked?'Đã đặt':'Còn trống')+'</div>';
+    if(!isBooked){
+      btn.onmouseover=function(){this.style.borderColor='var(--ora)';this.style.background='var(--ora-l)';};
+      btn.onmouseout=function(){if(this.dataset.sel!=='1'){this.style.borderColor='var(--ora-g)';this.style.background='var(--surface)';}};
+      btn.onclick=function(){
+        el.querySelectorAll('button').forEach(function(b){b.dataset.sel='0';b.style.borderColor='var(--ora-g)';b.style.background='var(--surface)';});
+        this.dataset.sel='1';this.style.borderColor='var(--ora)';this.style.background='var(--ora-l)';
+        tsSelectedSlot={date:dateKey,time:t,key:slotKey};
+        var bar=document.getElementById('ts-confirm-bar');
+        document.getElementById('ts-selected-text').textContent='📅 '+dateKey+' · ⏰ '+t+' — '+tsPlanName;
+        bar.style.display='flex';
+      };
+    }
+    el.appendChild(btn);
+  });
+}
+
+function confirmBooking(){
+  if(!tsSelectedSlot) return;
+  bookedSlots[tsSelectedSlot.key]=true;
+  showToast('✅ Đã đặt lịch thành công! '+tsSelectedSlot.date+' lúc '+tsSelectedSlot.time+'. Reader '+tsReaderName+' sẽ liên hệ Zalo trong 15 phút.');
+  document.getElementById('timeslot-panel').style.display='none';
+  // Re-render current date
+  setTimeout(function(){renderTSSlots(tsSelectedSlot.date);},300);
+}
+
+// Patch reader card buttons to open timeslot
+function openReaderBooking(name){
+  openModal('modal-booking');
+}
+
+// ── (iv) PDF EXPORT + SHARE ───────────────────────────────────
+function exportPDF(){
+  var result=document.getElementById('full-result');
+  if(!result||result.style.display==='none'){showToast('⚠ Hãy rút bài trước khi xuất PDF');return;}
+
+  // Collect drawn cards from DOM
+  var drawnCards=[];
+  result.querySelectorAll('[style*="background:var(--bg2)"]').forEach(function(box){
+    var pos=box.querySelector('[style*="color:var(--amb)"]');
+    var ico=box.querySelector('[style*="font-size:32px"]');
+    var name=box.querySelector('[style*="font-family:var(--pf)"]');
+    var vi=box.querySelector('[style*="color:var(--muted)"]');
+    var msg=box.querySelector('[style*="color:var(--ink2)"]');
+    if(name) drawnCards.push({
+      pos:pos?pos.textContent.trim():'',
+      ico:ico?ico.textContent.trim():'🔮',
+      name:name?name.textContent.trim():'—',
+      vi:vi?vi.textContent.trim():'',
+      msg:msg?msg.textContent.trim():''
+    });
+  });
+  var sumEl=result.querySelector('[style*="background:var(--ora-l)"]');
+  var summary=sumEl?sumEl.textContent.trim():'';
+  var spreadLabel=currentSpread?currentSpread.label:'Trải bài Tarot';
+  var now=new Date();
+  var dateStr=now.toLocaleDateString('vi-VN',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+  var timeStr=now.toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit'});
+
+  var pw=window.open('','_blank','width=720,height=1000');
+  if(!pw){showToast('⚠ Cho phép popup để xuất PDF');return;}
+
+  // Card grid columns
+  var cols=Math.min(drawnCards.length,3);
+
+  pw.document.write('<!DOCTYPE html><html lang="vi"><head><meta charset="UTF-8">');
+  pw.document.write('<title>Nhật ký Năng lượng · '+dateStr+' · XemTarot.com.vn</title>');
+  pw.document.write('<style>');
+  pw.document.write('@import url(\'https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap\');');
+  pw.document.write('*{margin:0;padding:0;box-sizing:border-box}');
+  pw.document.write('html{background:#06030F}');
+  pw.document.write('body{font-family:"Inter",sans-serif;background:linear-gradient(160deg,#06030F 0%,#12083A 50%,#06030F 100%);color:#F0E6FF;min-height:100vh;padding:0}');
+  // Decorative stars
+  pw.document.write('.stars{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}');
+  pw.document.write('.star{position:absolute;border-radius:50%;background:#fff;animation:twinkle 3s infinite}');
+  pw.document.write('@keyframes twinkle{0%,100%{opacity:.15}50%{opacity:.6}}');
+  pw.document.write('.page{position:relative;z-index:1;max-width:680px;margin:0 auto;padding:40px 32px}');
+  // Header
+  pw.document.write('.pdf-header{text-align:center;padding:36px 24px 28px;border-bottom:1px solid rgba(255,200,100,.2);margin-bottom:32px;position:relative}');
+  pw.document.write('.pdf-logo{font-family:"Playfair Display",serif;font-size:13px;letter-spacing:.25em;color:rgba(255,200,100,.6);text-transform:uppercase;margin-bottom:16px}');
+  pw.document.write('.pdf-title{font-family:"Playfair Display",serif;font-size:36px;font-weight:700;background:linear-gradient(135deg,#F0C020,#E8A020,#C8A84B);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:8px;line-height:1.2}');
+  pw.document.write('.pdf-subtitle{font-size:13px;color:rgba(255,230,255,.5);letter-spacing:.05em;margin-bottom:18px}');
+  pw.document.write('.pdf-seal{display:inline-flex;align-items:center;gap:8px;background:rgba(255,200,100,.08);border:1px solid rgba(255,200,100,.2);border-radius:30px;padding:7px 18px;font-size:11px;color:rgba(255,200,100,.7);letter-spacing:.08em}');
+  // User info box
+  pw.document.write('.user-box{background:rgba(255,255,255,.04);border:1px solid rgba(255,200,100,.15);border-radius:14px;padding:18px 22px;margin-bottom:28px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}');
+  pw.document.write('.ub-item{text-align:center}');
+  pw.document.write('.ub-label{font-size:9px;font-weight:600;letter-spacing:.12em;color:rgba(255,200,100,.5);text-transform:uppercase;margin-bottom:5px}');
+  pw.document.write('.ub-val{font-size:13px;font-weight:600;color:#F0E6FF}');
+  // Section label
+  pw.document.write('.sec-lbl{font-size:9px;font-weight:700;letter-spacing:.2em;color:rgba(255,200,100,.5);text-transform:uppercase;text-align:center;margin-bottom:18px}');
+  // Card grid
+  pw.document.write('.cards-row{display:grid;grid-template-columns:repeat('+cols+',1fr);gap:14px;margin-bottom:28px}');
+  pw.document.write('.card-box{background:linear-gradient(160deg,rgba(123,79,160,.18),rgba(30,10,80,.4));border:1px solid rgba(255,200,100,.2);border-radius:14px;padding:20px 14px;text-align:center;position:relative;overflow:hidden}');
+  pw.document.write('.card-box::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 0%,rgba(255,200,100,.06),transparent 70%)}');
+  pw.document.write('.card-pos{font-size:8px;font-weight:700;letter-spacing:.18em;color:rgba(255,200,100,.6);text-transform:uppercase;margin-bottom:12px;padding:3px 10px;background:rgba(255,200,100,.07);border-radius:20px;display:inline-block}');
+  pw.document.write('.card-ico-wrap{width:72px;height:72px;border-radius:50%;background:linear-gradient(135deg,rgba(123,79,160,.4),rgba(75,40,120,.6));border:2px solid rgba(255,200,100,.2);display:flex;align-items:center;justify-content:center;margin:0 auto 12px;font-size:32px}');
+  pw.document.write('.card-name-en{font-family:"Playfair Display",serif;font-size:15px;font-weight:700;color:#F0C020;margin-bottom:3px}');
+  pw.document.write('.card-name-vi{font-size:10px;color:rgba(255,200,100,.45);letter-spacing:.06em;margin-bottom:12px}');
+  pw.document.write('.card-divider{height:1px;background:linear-gradient(90deg,transparent,rgba(255,200,100,.2),transparent);margin-bottom:12px}');
+  pw.document.write('.card-msg{font-size:11.5px;color:rgba(240,230,255,.7);line-height:1.75;text-align:left}');
+  // Summary box
+  pw.document.write('.summary-box{background:linear-gradient(135deg,rgba(255,200,100,.06),rgba(123,79,160,.1));border:1px solid rgba(255,200,100,.2);border-radius:14px;padding:20px 22px;margin-bottom:28px}');
+  pw.document.write('.sum-title{font-family:"Playfair Display",serif;font-size:15px;font-weight:700;color:#F0C020;margin-bottom:10px}');
+  pw.document.write('.sum-body{font-size:13px;color:rgba(240,230,255,.75);line-height:1.85}');
+  // Message box
+  pw.document.write('.msg-box{background:rgba(123,79,160,.1);border:1px solid rgba(123,79,160,.25);border-radius:14px;padding:18px 22px;margin-bottom:28px;text-align:center}');
+  pw.document.write('.msg-ico{font-size:26px;margin-bottom:8px}');
+  pw.document.write('.msg-text{font-family:"Playfair Display",serif;font-size:15px;font-style:italic;color:rgba(240,230,255,.7);line-height:1.7}');
+  // Footer
+  pw.document.write('.pdf-footer{border-top:1px solid rgba(255,200,100,.1);padding-top:20px;text-align:center}');
+  pw.document.write('.ft-brand{font-family:"Playfair Display",serif;font-size:16px;color:#C8A84B;margin-bottom:5px}');
+  pw.document.write('.ft-sub{font-size:10px;color:rgba(255,255,255,.2);letter-spacing:.08em}');
+  pw.document.write('.ft-note{font-size:9.5px;color:rgba(255,255,255,.12);margin-top:10px;line-height:1.6}');
+  // Print
+  pw.document.write('@media print{body{-webkit-print-color-adjust:exact;print-color-adjust:exact}.stars{display:none}}');
+  pw.document.write('</style></head><body>');
+
+  // Decorative stars (JS-generated)
+  pw.document.write('<div class="stars" id="stars"></div>');
+
+  pw.document.write('<div class="page">');
+
+  // Header
+  pw.document.write('<div class="pdf-header">');
+  pw.document.write('<div class="pdf-logo">✦ XemTarot.com.vn ✦</div>');
+  pw.document.write('<div class="pdf-title">Nhật Ký Năng Lượng</div>');
+  pw.document.write('<div class="pdf-subtitle">Tarot Reading Journal · '+spreadLabel+'</div>');
+  pw.document.write('<div class="pdf-seal">🔮 Phiên xem bài · '+dateStr+' · '+timeStr+'</div>');
+  pw.document.write('</div>');
+
+  // User info
+  pw.document.write('<div class="user-box">');
+  pw.document.write('<div class="ub-item"><div class="ub-label">Ngày xem</div><div class="ub-val">'+now.toLocaleDateString('vi-VN')+'</div></div>');
+  pw.document.write('<div class="ub-item"><div class="ub-label">Kiểu trải bài</div><div class="ub-val">'+spreadLabel+'</div></div>');
+  pw.document.write('<div class="ub-item"><div class="ub-label">Số lá bài</div><div class="ub-val">'+drawnCards.length+' lá</div></div>');
+  pw.document.write('</div>');
+
+  // Cards
+  if(drawnCards.length>0){
+    pw.document.write('<div class="sec-lbl">✦ Các lá bài của bạn ✦</div>');
+    pw.document.write('<div class="cards-row">');
+    drawnCards.forEach(function(card){
+      pw.document.write('<div class="card-box">');
+      if(card.pos) pw.document.write('<div style="margin-bottom:10px"><span class="card-pos">'+card.pos+'</span></div>');
+      pw.document.write('<div class="card-ico-wrap">'+card.ico+'</div>');
+      pw.document.write('<div class="card-name-en">'+card.name+'</div>');
+      pw.document.write('<div class="card-name-vi">'+card.vi+'</div>');
+      pw.document.write('<div class="card-divider"></div>');
+      pw.document.write('<div class="card-msg">'+card.msg+'</div>');
+      pw.document.write('</div>');
+    });
+    pw.document.write('</div>');
+  } else {
+    // Fallback: use currentSpread data if DOM parsing fails
+    pw.document.write('<div class="sec-lbl">✦ Các lá bài của bạn ✦</div>');
+    pw.document.write('<div class="cards-row">');
+    var fallbackCards=POOL.slice(0,Math.max(1,currentSpread?currentSpread.count:3)).map(function(c,i){return {pos:currentSpread&&currentSpread.slots?currentSpread.slots[i]||'Lá '+(i+1):'Lá '+(i+1),ico:c.ico,name:c.name,vi:c.vi,msg:c.love};});
+    fallbackCards.forEach(function(card){
+      pw.document.write('<div class="card-box">');
+      pw.document.write('<div style="margin-bottom:10px"><span class="card-pos">'+card.pos+'</span></div>');
+      pw.document.write('<div class="card-ico-wrap">'+card.ico+'</div>');
+      pw.document.write('<div class="card-name-en">'+card.name+'</div>');
+      pw.document.write('<div class="card-name-vi">'+card.vi+'</div>');
+      pw.document.write('<div class="card-divider"></div>');
+      pw.document.write('<div class="card-msg">'+card.msg+'</div>');
+      pw.document.write('</div>');
+    });
+    pw.document.write('</div>');
+  }
+
+  // Summary
+  if(summary){
+    pw.document.write('<div class="summary-box">');
+    pw.document.write('<div class="sum-title">🌟 Thông điệp tổng hợp</div>');
+    pw.document.write('<div class="sum-body">'+summary+'</div>');
+    pw.document.write('</div>');
+  }
+
+  // Inspirational message
+  var msgs=[
+    'Vũ trụ không bao giờ ngẫu nhiên. Những lá bài hôm nay là tấm gương phản chiếu năng lượng đang hiện diện trong cuộc đời bạn.',
+    'Tarot không đoán định số phận — nó soi chiếu con đường. Bạn luôn có quyền năng để viết lại câu chuyện của mình.',
+    'Hãy lưu giữ nhật ký này như một tài sản tâm linh. Sau 30 ngày, đọc lại và khám phá bao nhiêu điều đã ứng nghiệm.',
+  ];
+  pw.document.write('<div class="msg-box">');
+  pw.document.write('<div class="msg-ico">✨</div>');
+  pw.document.write('<div class="msg-text">'+msgs[Math.floor(Math.random()*msgs.length)]+'</div>');
+  pw.document.write('</div>');
+
+  // Footer
+  pw.document.write('<div class="pdf-footer">');
+  pw.document.write('<div class="ft-brand">🔮 XemTarot.com.vn</div>');
+  pw.document.write('<div class="ft-sub">TAROT · CHIÊM TINH · CHỮA LÀNH</div>');
+  pw.document.write('<div class="ft-sub" style="margin-top:4px">Thuộc hệ sinh thái VEA Media · VEA Group</div>');
+  pw.document.write('<div class="ft-note">Tài liệu này được tạo riêng cho phiên xem bài ngày '+now.toLocaleDateString('vi-VN')+'. Bản quyền nội dung © XemTarot.com.vn.<br>Không sao chép hoặc phân phối khi chưa được phép.</div>');
+  pw.document.write('</div>');
+
+  pw.document.write('</div>');
+
+  // Generate stars
+  pw.document.write('<scr'+'ipt>');
+  pw.document.write('var s=document.getElementById("stars");');
+  pw.document.write('for(var i=0;i<80;i++){var d=document.createElement("div");d.className="star";d.style.cssText="left:"+Math.random()*100+"%;top:"+Math.random()*100+"%;width:"+(Math.random()*2+1)+"px;height:"+(Math.random()*2+1)+"px;animation-delay:"+Math.random()*3+"s;animation-duration:"+(2+Math.random()*3)+"s";s.appendChild(d);}');
+  pw.document.write('<'+'/script>');
+
+  pw.document.write('</body></html>');
+  pw.document.close();
+  setTimeout(function(){pw.print();},800);
+}
+  // Build print window
+  var pw=window.open('','_blank','width=700,height=900');
+  var cards=result.querySelectorAll('[style*="grid"]>div');
+  var cardHTML='';
+  cards.forEach(function(c){cardHTML+=c.outerHTML;});
+  pw.document.write('<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Nhật ký Năng lượng — XemTarot.com.vn</title><style>'
+    +'*{margin:0;padding:0;box-sizing:border-box}'
+    +'body{font-family:Georgia,serif;background:linear-gradient(135deg,#1A0A38,#0D0517);color:#fff;padding:40px;min-height:100vh}'
+    +'.header{text-align:center;margin-bottom:40px;padding-bottom:28px;border-bottom:1px solid rgba(255,200,100,.3)}'
+    +'.logo{font-size:28px;font-weight:700;letter-spacing:2px;color:#C8A84B;margin-bottom:6px}'
+    +'.subtitle{font-size:13px;color:rgba(255,255,255,.5);letter-spacing:.1em}'
+    +'.date{font-size:12px;color:rgba(255,200,100,.7);margin-top:8px}'
+    +'.cards-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:20px;margin-bottom:36px}'
+    +'.card-box{background:rgba(255,255,255,.07);border:1px solid rgba(255,200,100,.25);border-radius:12px;padding:20px;text-align:center}'
+    +'.card-pos{font-size:9px;font-weight:700;letter-spacing:.15em;color:#C8A84B;margin-bottom:10px}'
+    +'.card-ico{font-size:42px;margin-bottom:10px}'
+    +'.card-name{font-size:15px;font-weight:700;color:#F0E6FF;margin-bottom:4px}'
+    +'.card-vi{font-size:11px;color:rgba(255,255,255,.45);margin-bottom:10px}'
+    +'.card-msg{font-size:12px;color:rgba(255,255,255,.7);line-height:1.7}'
+    +'.summary{background:rgba(255,200,100,.07);border:1px solid rgba(255,200,100,.2);border-radius:10px;padding:20px;margin-bottom:32px;font-size:13px;line-height:1.8;color:rgba(255,255,255,.8)}'
+    +'.footer{text-align:center;font-size:11px;color:rgba(255,255,255,.25);padding-top:24px;border-top:1px solid rgba(255,255,255,.08)}'
+    +'@media print{body{-webkit-print-color-adjust:exact;print-color-adjust:exact}}'
+    +'</style></head><body>');
+  // Header
+  pw.document.write('<div class="header"><div class="logo">🔮 NHẬT KÝ NĂNG LƯỢNG</div><div class="subtitle">XemTarot.com.vn — Tarot Reading Journal</div><div class="date">Ngày xem bài: '+new Date().toLocaleDateString('vi-VN')+'</div></div>');
+  // Cards
+  pw.document.write('<div class="cards-row">');
+  result.querySelectorAll('[style*="background:var(--bg2)"]').forEach(function(box){
+    var pos=box.querySelector('[style*="color:var(--amb)"]');
+    var ico=box.querySelector('[style*="font-size:32px"]');
+    var name=box.querySelector('[style*="font-family:var(--pf)"]');
+    var vi=box.querySelector('[style*="color:var(--muted)"]');
+    var msg=box.querySelector('[style*="color:var(--ink2)"]');
+    pw.document.write('<div class="card-box">'
+      +(pos?'<div class="card-pos">'+pos.textContent+'</div>':''  )
+      +(ico?'<div class="card-ico">'+ico.textContent+'</div>':''  )
+      +(name?'<div class="card-name">'+name.textContent+'</div>':''  )
+      +(vi?'<div class="card-vi">'+vi.textContent+'</div>':''  )
+      +(msg?'<div class="card-msg">'+msg.textContent+'</div>':''  )
+      +'</div>');
+  });
+  pw.document.write('</div>');
+  // Summary
+  var sumEl=result.querySelector('[style*="background:var(--ora-l)"]');
+  if(sumEl) pw.document.write('<div class="summary">'+(sumEl.textContent||'')+'</div>');
+  // Footer
+  pw.document.write('<div class="footer">Bản quyền nội dung © XemTarot.com.vn · Dành riêng cho người dùng này · Không sao chép</div>');
+  pw.document.write('</body></html>');
+  pw.document.close();
+  setTimeout(function(){pw.print();},600);
+}
+function shareReading(){
+  var title='Nhật ký Tarot của tôi 🔮';
+  var text='Tôi vừa xem bài Tarot tại XemTarot.com.vn và nhận được thông điệp thật sự ý nghĩa. Bạn cũng thử đi!';
+  var url='https://xemtarot.com.vn';
+  if(navigator.share){
+    navigator.share({title:title,text:text,url:url}).catch(function(){});
+  } else {
+    var dummy=document.createElement('input');
+    document.body.appendChild(dummy);
+    dummy.value=url;dummy.select();
+    try{document.execCommand('copy');}catch(e){}
+    document.body.removeChild(dummy);
+    showToast('↗ Đã copy link! Dán vào Facebook, Zalo hoặc TikTok nhé');
+  }
+}
+
+
+// ── ADMIN / USER SIDEBAR DASHBOARD ───────────────────────────
+var XT_ACCOUNTS={'admin@xemtarot.com.vn':'Admin@2025','user@xemtarot.com.vn':'User@2025'};
+var xtUser=null;
+var XT_LEADS=[
+  {name:'Nguyễn Thị A',phone:'0912 111 222',chu_de:'Tình cảm',goi:'Tiêu chuẩn',time:'2 giờ trước',status:'Mới'},
+  {name:'Trần Văn B',phone:'0934 222 333',chu_de:'Công việc',goi:'Healing',time:'5 giờ trước',status:'Đã liên hệ'},
+  {name:'Lê Thu C',phone:'0956 333 444',chu_de:'Tài chính',goi:'Cơ bản',time:'1 ngày trước',status:'Mới'},
+  {name:'Phạm Minh D',phone:'0978 444 555',chu_de:'Tổng quát',goi:'VIP Năm',time:'2 ngày trước',status:'Đã đặt lịch'},
+  {name:'Hoàng Lan E',phone:'0901 555 666',chu_de:'Tình cảm',goi:'Tiêu chuẩn',time:'3 ngày trước',status:'Mới'},
+];
+var XT_BOOKINGS=[
+  {user:'nguyen.a@gmail.com',reader:'Luna Nguyễn',goi:'Tiêu chuẩn · 199k',date:'20/01/2025',time:'20:30',status:'Hoàn thành'},
+  {user:'tran.b@gmail.com',reader:'Stella Trần',goi:'Healing · 350k',date:'20/01/2025',time:'19:00',status:'Đang diễn ra'},
+  {user:'le.c@gmail.com',reader:'Mystara',goi:'Cơ bản · 99k',date:'21/01/2025',time:'09:00',status:'Chờ xác nhận'},
+  {user:'pham.d@gmail.com',reader:'Luna Nguyễn',goi:'VIP Năm · 1.5tr',date:'22/01/2025',time:'20:00',status:'Đã xác nhận'},
+];
+var XT_PAYMENTS=[
+  {user:'nguyen.a@gmail.com',goi:'Tiêu chuẩn',amount:'199.000đ',date:'20/01/2025',method:'VietQR',status:'Thành công'},
+  {user:'tran.b@gmail.com',goi:'Healing',amount:'350.000đ',date:'19/01/2025',method:'Momo',status:'Thành công'},
+  {user:'le.c@gmail.com',goi:'AI Premium · 49k/tháng',amount:'49.000đ',date:'18/01/2025',method:'VietQR',status:'Thành công'},
+  {user:'pham.d@gmail.com',goi:'VIP Năm',amount:'1.500.000đ',date:'17/01/2025',method:'CK',status:'Chờ xác nhận'},
+  {user:'hoang.e@gmail.com',goi:'Cơ bản',amount:'99.000đ',date:'16/01/2025',method:'Momo',status:'Thành công'},
+];
+var XT_BLOGS=[
+  {title:'Ý nghĩa 22 lá bài Arcana Lớn trong tình yêu',cat:'Tarot',date:'20/01/2025',views:18400,status:'Đã đăng'},
+  {title:'The Moon — Lá bài của sự huyền bí và tiềm thức',cat:'Tarot',date:'15/01/2025',views:12700,status:'Đã đăng'},
+  {title:'Cách đặt câu hỏi Tarot hiệu quả',cat:'Hướng dẫn',date:'10/01/2025',views:9300,status:'Đã đăng'},
+  {title:'Tarot và chiêm tinh học — Mối liên hệ sâu xa',cat:'Chiêm tinh',date:'05/01/2025',views:7100,status:'Bản nháp'},
+];
+var XT_READERS=[
+  {name:'Luna Nguyễn',certs:'Rider-Waite · Thần số',reviews:'4.9★ (127)',bookings:47,revenue:'9.353.000đ',status:'Hoạt động'},
+  {name:'Stella Trần',certs:'Thoth · Healing',reviews:'4.8★ (98)',bookings:35,revenue:'7.350.000đ',status:'Hoạt động'},
+  {name:'Mystara',certs:'Celtic · Chiêm tinh',reviews:'4.9★ (82)',bookings:31,revenue:'6.138.000đ',status:'Hoạt động'},
+];
+var XT_ADMIN_MENU=[
+  {key:'overview',ico:'📊',label:'Tổng quan'},
+  {key:'leads',ico:'📋',label:'Lead & Booking'},
+  {key:'payments',ico:'💳',label:'Thanh toán'},
+  {key:'readers',ico:'🧑‍🎤',label:'Quản lý Reader'},
+  {key:'blog',ico:'📝',label:'Blog CMS'},
+  {key:'affiliate',ico:'💰',label:'Affiliate'},
+  {key:'settings',ico:'⚙️',label:'Cài đặt',sep:true},
+];
+var XT_USER_MENU=[
+  {key:'overview',ico:'🏠',label:'Tổng quan'},
+  {key:'history',ico:'🔮',label:'Lịch sử xem bài'},
+  {key:'bookings',ico:'📅',label:'Lịch đã đặt'},
+  {key:'upgrade',ico:'🚀',label:'Gói & Thanh toán',sep:true},
+];
+
+function sp(txt,cls){return '<span class="sp '+cls+'">'+txt+'</span>';}
+function dc(ico,label,val,sub,color){
+  return '<div class="dcard"><div class="dcard-ico">'+ico+'</div><div class="dcard-l">'+label+'</div><div class="dcard-v" style="color:'+(color||'var(--ink)')+'">'+val+'</div>'+(sub?'<div class="dcard-sub">'+sub+'</div>':'')+'</div>';
+}
+
+function xtLogin(){
+  var e=document.getElementById('xt-email').value.trim().toLowerCase();
+  var p=document.getElementById('xt-pass').value;
+  var err=document.getElementById('xt-err');
+  if(XT_ACCOUNTS[e]&&XT_ACCOUNTS[e]===p){
+    xtUser={email:e,isAdmin:e.startsWith('admin'),name:e.split('@')[0]};
+    document.getElementById('xt-login-screen').style.display='none';
+    document.getElementById('xt-dash-screen').style.display='block';
+    document.getElementById('xt-avatar').textContent=xtUser.isAdmin?'⚙️':'🔮';
+    document.getElementById('xt-uname').textContent=xtUser.isAdmin?'Admin':'Member';
+    document.getElementById('xt-urole').textContent=xtUser.email;
+    var menu=xtUser.isAdmin?XT_ADMIN_MENU:XT_USER_MENU;
+    var menuEl=document.getElementById('xt-menu');
+    menuEl.innerHTML='';
+    menu.forEach(function(m){
+      if(m.sep) menuEl.innerHTML+='<div class="dash-sec-label">Cài đặt</div>';
+      var btn=document.createElement('button');
+      btn.className='dash-mi';btn.id='xm-'+m.key;
+      btn.innerHTML='<span class="mi-ico">'+m.ico+'</span>'+m.label;
+      btn.onclick=function(){xtSwitchTab(m.key);};
+      menuEl.appendChild(btn);
+    });
+    var navBtn=document.getElementById('nav-login-btn')||document.querySelector('[onclick*="pg-admin"]');
+    if(navBtn) navBtn.textContent=xtUser.isAdmin?'⚙ Admin':'👤 '+xtUser.name;
+    if(err) err.style.display='none';
+    xtSwitchTab('overview');
+  } else {
+    if(err) err.style.display='block';
+    document.getElementById('xt-pass').value='';
+  }
+}
+function xtLogout(){
+  xtUser=null;
+  document.getElementById('xt-login-screen').style.display='flex';
+  document.getElementById('xt-dash-screen').style.display='none';
+  document.getElementById('xt-email').value='';
+  document.getElementById('xt-pass').value='';
+}
+function xtSwitchTab(key){
+  document.querySelectorAll('.dash-mi').forEach(function(b){b.classList.remove('active');});
+  var btn=document.getElementById('xm-'+key);
+  if(btn) btn.classList.add('active');
+  var c=document.getElementById('xt-dash-content');
+  if(!c) return;
+  if(xtUser&&xtUser.isAdmin) xtAdminPage(key,c);
+  else if(xtUser) xtUserPage(key,c);
+}
+function xtAdminPage(key,c){
+  var titles={overview:'📊 Tổng quan',leads:'📋 Lead & Booking',payments:'💳 Thanh toán',readers:'🧑‍🎤 Quản lý Reader',blog:'📝 Blog CMS',affiliate:'💰 Affiliate',settings:'⚙️ Cài đặt'};
+  var h='<div class="dash-topbar"><div class="dash-title">'+(titles[key]||key)+'</div>';
+  if(key==='blog') h+='<button class="btn-main" style="font-size:12px;padding:7px 15px" onclick="showToast(\'📝 Mở editor...\')">+ Bài viết mới</button>';
+  h+='</div>';
+  if(key==='overview'){
+    h+='<div class="sg4">'+dc('📋','Lead tháng này','147','↑ 18% so tháng trước','var(--purple)')+dc('💰','Doanh thu','38.500.000đ','Tháng 1/2025','#059669')+dc('📅','Buổi xem bài','234','Hoàn thành','var(--ink)')+dc('🧑‍🎤','Reader hoạt động','12','','var(--ora)')+'</div>';
+    h+='<div style="display:grid;grid-template-columns:1fr 1fr;gap:20px">';
+    h+='<div class="dcard"><div style="font-size:13px;font-weight:700;color:var(--ink);margin-bottom:14px">🔥 Lead mới nhất</div>'+XT_LEADS.slice(0,4).map(function(l){return '<div style="display:flex;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border)"><div><div style="font-size:13px;font-weight:600;color:var(--ink)">'+l.name+'</div><div style="font-size:11px;color:var(--muted)">'+l.chu_de+' · '+l.time+'</div></div>'+sp(l.status,l.status==='Mới'?'sp-new':'sp-done')+'</div>';}).join('')+'</div>';
+    h+='<div class="dcard"><div style="font-size:13px;font-weight:700;color:var(--ink);margin-bottom:14px">📅 Lịch hôm nay</div>'+XT_BOOKINGS.map(function(b){return '<div style="display:flex;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border)"><div><div style="font-size:13px;font-weight:600;color:var(--ink)">'+b.user+'</div><div style="font-size:11px;color:var(--muted)">'+b.reader+' · '+b.time+'</div></div>'+sp(b.status,b.status==='Hoàn thành'?'sp-done':b.status==='Đang diễn ra'?'sp-active':'sp-wait')+'</div>';}).join('')+'</div>';
+    h+='</div>';
+  }
+  else if(key==='leads'){
+    h+='<div class="sg3">'+dc('📥','Lead mới hôm nay','34','','var(--purple)')+dc('📞','Đã liên hệ','89','Tháng này','#059669')+dc('📅','Đã đặt lịch','24','Tháng này','var(--ora)')+'</div>';
+    h+='<div class="dcard" style="overflow-x:auto"><table class="dt"><thead><tr><th>Họ tên</th><th>SĐT</th><th>Chủ đề</th><th>Gói</th><th>Thời gian</th><th>Trạng thái</th><th>Hành động</th></tr></thead><tbody>'+XT_LEADS.map(function(l){return '<tr><td style="font-weight:600">'+l.name+'</td><td>'+l.phone+'</td><td>'+l.chu_de+'</td><td style="color:var(--purple);font-weight:600">'+l.goi+'</td><td style="color:var(--muted)">'+l.time+'</td><td>'+sp(l.status,l.status==='Mới'?'sp-new':l.status==='Đã liên hệ'?'sp-wait':'sp-done')+'</td><td><button onclick="showToast(\'Gọi '+l.phone+'\')" style="font-size:11px;padding:4px 9px;border:1px solid var(--border);border-radius:20px;background:transparent;cursor:pointer;font-family:var(--sans)">📞 Liên hệ</button></td></tr>';}).join('')+'</tbody></table></div>';
+  }
+  else if(key==='payments'){
+    h+='<div class="sg4">'+dc('💰','Tổng doanh thu','38.500.000đ','Tháng 1/2025','#059669')+dc('🔮','Buổi xem bài','199.000đ avg','Giá trung bình','var(--purple)')+dc('📦','Gói AI Premium','49.000đ','Tháng này','var(--ora)')+dc('⏳','Chờ xác nhận','3','Cần duyệt','var(--amb)')+'</div>';
+    h+='<div class="dcard" style="overflow-x:auto"><table class="dt"><thead><tr><th>Email</th><th>Gói</th><th>Số tiền</th><th>Phương thức</th><th>Ngày</th><th>Trạng thái</th></tr></thead><tbody>'+XT_PAYMENTS.map(function(p){return '<tr><td>'+p.user+'</td><td style="color:var(--purple);font-weight:600">'+p.goi+'</td><td style="font-weight:700;color:#059669">'+p.amount+'</td><td>'+p.method+'</td><td style="color:var(--muted)">'+p.date+'</td><td>'+sp(p.status,p.status==='Thành công'?'sp-done':'sp-wait')+'</td></tr>';}).join('')+'</tbody></table></div>';
+  }
+  else if(key==='readers'){
+    h+='<div class="sg3">'+dc('🧑‍🎤','Tổng Reader','12','Hoạt động','var(--purple)')+dc('📅','Buổi tháng này','234','↑ 15%','#059669')+dc('💰','Hoa hồng (30%)','11.550.000đ','Nền tảng nhận','var(--ora)')+'</div>';
+    h+='<div class="dcard" style="overflow-x:auto"><table class="dt"><thead><tr><th>Reader</th><th>Chứng chỉ</th><th>Đánh giá</th><th>Buổi T1</th><th>Doanh thu</th><th>Trạng thái</th></tr></thead><tbody>'+XT_READERS.map(function(r){return '<tr><td style="font-weight:600;color:var(--purple)">'+r.name+'</td><td style="color:var(--muted)">'+r.certs+'</td><td style="color:var(--amb);font-weight:600">'+r.reviews+'</td><td style="font-weight:700">'+r.bookings+'</td><td style="font-weight:700;color:#059669">'+r.revenue+'</td><td>'+sp(r.status,'sp-active')+'</td></tr>';}).join('')+'</tbody></table></div>';
+  }
+  else if(key==='blog'){
+    h+='<div class="dcard" style="overflow-x:auto"><table class="dt"><thead><tr><th>Tiêu đề</th><th>Danh mục</th><th>Ngày đăng</th><th>Lượt xem</th><th>Trạng thái</th><th>Hành động</th></tr></thead><tbody>'+XT_BLOGS.map(function(b){return '<tr><td style="font-weight:600;max-width:240px">'+b.title+'</td><td style="color:var(--muted)">'+b.cat+'</td><td style="color:var(--muted)">'+b.date+'</td><td style="font-weight:700;color:var(--purple)">'+b.views.toLocaleString()+'</td><td>'+sp(b.status,b.status==='Đã đăng'?'sp-done':'sp-wait')+'</td><td><button onclick="showToast(\'Mở editor...\')" style="font-size:11px;padding:4px 9px;border:1px solid var(--border);border-radius:20px;background:transparent;cursor:pointer;font-family:var(--sans)">✏ Sửa</button></td></tr>';}).join('')+'</tbody></table></div>';
+  }
+  else if(key==='affiliate'){
+    h+='<div class="sg4">'+dc('🖱','Tổng click','22.480','Tháng này','var(--purple)')+dc('📝','Đăng ký','312','Conversion 1.4%','#059669')+dc('💰','Hoa hồng Reader','28.980.000đ','Đã chi trả','var(--ora)')+dc('⏳','Chờ duyệt','18','','var(--amb)')+'</div>';
+    h+='<div class="dcard"><div style="font-size:13px;font-weight:700;color:var(--ink);margin-bottom:14px">Top affiliate links</div>'+[['xemtarot.com.vn/luna','9.800.000đ',80],['xemtarot.com.vn/stella','7.200.000đ',59],['xemtarot.com.vn/mystara','6.100.000đ',50]].map(function(a){return '<div style="margin-bottom:14px"><div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px"><span style="font-weight:600">'+a[0]+'</span><span style="font-weight:700;color:#059669">'+a[1]+'</span></div><div style="height:5px;background:var(--border);border-radius:3px;overflow:hidden"><div style="width:'+a[2]+'%;height:100%;background:linear-gradient(90deg,var(--purple),var(--ora));border-radius:3px"></div></div></div>';}).join('')+'</div>';
+  }
+  else if(key==='settings'){
+    h+='<div class="dcard"><div style="font-size:13px;font-weight:700;color:var(--ink);margin-bottom:14px">Cài đặt hệ thống</div><div style="display:flex;flex-direction:column;gap:12px;font-size:13px;color:var(--muted)"><div>📧 Email thông báo: admin@xemtarot.com.vn</div><div>💬 Zalo webhook: Đã kết nối</div><div>💳 Cổng thanh toán: VietQR · Momo · Chuyển khoản</div><div>🔮 AI Model: claude-sonnet-4-6</div></div></div>';
+  }
+  c.innerHTML=h;
+}
+function xtUserPage(key,c){
+  var titles={overview:'🏠 Tổng quan',history:'🔮 Lịch sử xem bài',bookings:'📅 Lịch đã đặt',upgrade:'🚀 Gói & Thanh toán'};
+  var h='<div class="dash-topbar"><div class="dash-title">'+(titles[key]||key)+'</div></div>';
+  if(key==='overview'){
+    h+='<div class="sg3">'+dc('🔮','Buổi đã xem','3','Tổng cộng','var(--purple)')+dc('📅','Buổi sắp tới','1','Đã đặt lịch','#059669')+dc('⭐','Gói hiện tại','Free','<a onclick="xtSwitchTab(\'upgrade\')" style="color:var(--ora);cursor:pointer;font-weight:600">Nâng cấp →</a>','var(--ora)')+'</div>';
+    h+='<div style="background:linear-gradient(135deg,var(--purple),#4A2880);border-radius:var(--r2);padding:20px 24px;color:#fff;margin-bottom:18px;display:flex;align-items:center;justify-content:space-between;gap:14px"><div><div style="font-size:15px;font-weight:700;margin-bottom:4px">🌟 Nâng cấp AI Tarot Premium · 49.000đ/tháng</div><div style="font-size:13px;color:rgba(255,255,255,.6)">Câu hỏi không giới hạn · Phân tích chuyên sâu · Lưu nhật ký</div></div><button onclick="xtSwitchTab(\'upgrade\')" style="background:#fff;color:var(--purple);border:none;padding:10px 20px;border-radius:var(--r3);font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap;flex-shrink:0">Nâng cấp ngay</button></div>';
+    h+='<div class="dcard"><div style="font-size:13px;font-weight:700;color:var(--ink);margin-bottom:12px">Hoạt động gần đây</div><div style="display:flex;flex-direction:column;gap:10px;font-size:13px;color:var(--muted)"><div style="padding:9px 0;border-bottom:1px solid var(--border)">🔮 Đã rút bài <strong style="color:var(--ink)">3 lá Tarot</strong> — chủ đề Tình cảm</div><div style="padding:9px 0;border-bottom:1px solid var(--border)">📅 Đặt lịch với <strong style="color:var(--ink)">Luna Nguyễn</strong> — 20/01/2025</div><div style="padding:9px 0">🤖 Hỏi AI Tarot: <strong style="color:var(--ink)">Vận công việc tháng này</strong></div></div></div>';
+  }
+  else if(key==='history'){
+    h+='<div class="dcard" style="overflow-x:auto"><table class="dt"><thead><tr><th>Ngày</th><th>Loại</th><th>Chủ đề</th><th>Lá bài</th><th>Hành động</th></tr></thead><tbody>'+[{date:'20/01/2025',type:'Free · 3 lá',chu_de:'Tình cảm',cards:'The Moon · The Lovers · The Star'},{date:'18/01/2025',type:'AI Tarot',chu_de:'Công việc',cards:'Strength · The Hermit · The World'},{date:'15/01/2025',type:'Reader · Luna',chu_de:'Tổng quát',cards:'The Sun · Wheel · The Empress'}].map(function(h2){return '<tr><td style="color:var(--muted)">'+h2.date+'</td><td style="font-weight:600;color:var(--purple)">'+h2.type+'</td><td>'+h2.chu_de+'</td><td style="font-size:12px;color:var(--muted)">'+h2.cards+'</td><td><button onclick="showToast(\'📄 Xuất PDF nhật ký...\')" style="font-size:11px;padding:4px 9px;border:1px solid var(--border);border-radius:20px;background:transparent;cursor:pointer;font-family:var(--sans)">📄 Xuất PDF</button></td></tr>';}).join('')+'</tbody></table></div>';
+  }
+  else if(key==='bookings'){
+    h+=XT_BOOKINGS.slice(0,2).map(function(b){return '<div class="dcard" style="display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:12px"><div><div style="font-size:14px;font-weight:700;color:var(--ink);margin-bottom:3px">Reader: '+b.reader+'</div><div style="font-size:12.5px;color:var(--muted);margin-bottom:5px">'+b.goi+'</div><div style="font-size:11.5px;color:var(--muted)">📅 '+b.date+' · ⏰ '+b.time+'</div></div>'+sp(b.status,b.status==='Hoàn thành'?'sp-done':b.status==='Đang diễn ra'?'sp-active':'sp-wait')+'</div>';}).join('');
+    h+='<button class="btn-main" style="font-size:13px" onclick="go(\'dat-lich\',null)">+ Đặt lịch Reader mới</button>';
+  }
+  else if(key==='upgrade'){
+    h+='<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px">'+[{name:'Free',price:'0đ',period:'',border:'var(--border)',color:'var(--muted)',feats:['1 câu hỏi AI/ngày','Rút bài miễn phí','Lộ trình cơ bản'],cta:'Đang dùng',dis:true},{name:'AI Premium',price:'49.000đ',period:'/tháng',border:'var(--purple)',color:'var(--purple)',hot:true,feats:['AI không giới hạn','Phân tích chuyên sâu','Lưu nhật ký PDF','Gợi ý chủ đề thông minh'],cta:'Nâng cấp ngay',dis:false},{name:'VIP Reader',price:'199.000đ',period:'/buổi',border:'var(--ora)',color:'var(--ora)',feats:['Xem bài 1-1 với Reader','45 phút chuyên sâu','Không giới hạn câu hỏi','Ghi âm buổi xem bài'],cta:'Đặt lịch ngay',dis:false}].map(function(plan){return '<div class="dcard" style="border:2px solid '+plan.border+';position:relative;overflow:hidden">'+(plan.hot?'<div style="position:absolute;top:12px;right:-24px;background:var(--purple);color:#fff;font-size:8.5px;font-weight:700;padding:3px 32px;transform:rotate(45deg);width:90px;text-align:center">PHỔ BIẾN</div>':'')+'<div style="font-size:15px;font-weight:800;color:'+plan.color+';margin-bottom:8px">'+plan.name+'</div><div style="font-size:26px;font-weight:800;color:var(--ink);margin-bottom:3px">'+plan.price+'<span style="font-size:13px;font-weight:400;color:var(--muted)">'+plan.period+'</span></div><div style="height:1px;background:var(--border);margin:14px 0"></div><div style="display:flex;flex-direction:column;gap:8px;margin-bottom:18px">'+plan.feats.map(function(f){return '<div style="display:flex;gap:7px;font-size:12.5px;color:var(--ink2)"><span style="color:var(--purple);font-weight:700;flex-shrink:0">✓</span>'+f+'</div>';}).join('')+'</div><button onclick="'+(plan.dis?'void(0)':'showToast(\'✅ Đang xử lý...\')')+'" style="width:100%;padding:11px;background:'+(plan.dis?'var(--bg)':plan.border)+';color:'+(plan.dis?'var(--muted)':'#fff')+';border:none;border-radius:var(--r3);font-size:13px;font-weight:700;cursor:'+(plan.dis?'default':'pointer')+';font-family:var(--sans)" '+(plan.dis?'disabled':'')+'>'+plan.cta+'</button></div>';}).join('')+'</div>';
+  }
+  c.innerHTML=h;
+}
+
+renderAll();
+</script>
+</body>
+</html>
