@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState, useTransition } from "react";
 import { LoginNotice } from "@/components/login-notice";
-import { hasLoginHint } from "@/lib/login-hint";
+import { canDraw, hasLoginHint } from "@/lib/login-hint";
 import { drawReadingAction } from "@/lib/actions/reading";
 import type { Reading } from "@/lib/tarot/reading";
 import { cardSymbol } from "@/lib/tarot/symbol";
@@ -24,6 +24,7 @@ export function HomeDraw({ topics, oneCardSpread, initialTopic }: { topics: Topi
   const [reading, setReading] = useState<Reading | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [needLogin, setNeedLogin] = useState(false);
+  const [guestDone, setGuestDone] = useState(false);
   const [drawing, startDraw] = useTransition();
 
   // Đếm ngược hít thở. Dừng đúng khi rời bước "breath" hoặc component bị gỡ.
@@ -42,7 +43,7 @@ export function HomeDraw({ topics, oneCardSpread, initialTopic }: { topics: Topi
   }, [stage]);
 
   function startBreath() {
-    if (!hasLoginHint()) return setNeedLogin(true);
+    if (!canDraw()) return setNeedLogin(true);
     setNeedLogin(false);
     setCount(BREATH_SECONDS);
     setStage("breath");
@@ -69,6 +70,7 @@ export function HomeDraw({ topics, oneCardSpread, initialTopic }: { topics: Topi
         return setError(res.error);
       }
       setReading(res.reading);
+      setGuestDone(!!res.guest);
       setStage("result");
     });
   }
@@ -134,7 +136,8 @@ export function HomeDraw({ topics, oneCardSpread, initialTopic }: { topics: Topi
           </Link>
         </div>
       )}
-      {needLogin && <LoginNotice what="rút bài" />}
+      {needLogin && <LoginNotice what="rút bài" trial={!hasLoginHint()} />}
+      {guestDone && stage === "result" && <LoginNotice what="rút bài" trial />}
       {error && <p className="mt-2 text-center text-xs text-rose">{error}</p>}
     </div>
   );

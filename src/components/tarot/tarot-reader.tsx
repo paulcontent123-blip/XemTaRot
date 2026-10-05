@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState, useTransition } from "react";
 import { LoginNotice } from "@/components/login-notice";
-import { hasLoginHint } from "@/lib/login-hint";
+import { canDraw, hasLoginHint } from "@/lib/login-hint";
 import { drawReadingAction, shareReadingAction } from "@/lib/actions/reading";
 import type { Reading } from "@/lib/tarot/reading";
 import type { ReaderOptions } from "@/lib/tarot/types";
@@ -33,6 +33,7 @@ export function TarotReader({ topics, spreads, initialSpread, initialTopic, lock
   const timers = useRef<ReturnType<typeof setTimeout>[]>([]);
   const [error, setError] = useState<string | null>(null);
   const [needLogin, setNeedLogin] = useState(false);
+  const [guestDone, setGuestDone] = useState(false);
   const [shareMsg, setShareMsg] = useState<string | null>(null);
   const [drawing, startDraw] = useTransition();
   const [sharing, startShare] = useTransition();
@@ -77,13 +78,14 @@ export function TarotReader({ topics, spreads, initialSpread, initialTopic, lock
       }
       setReading(res.reading);
       setSavedId(res.savedId ?? null);
+      setGuestDone(!!res.guest);
     });
   }
 
   /** Chạm một lá trên vòng cung → lá đó vào ô kế tiếp; đủ số lá thì lật bài. */
   function pick(index: number) {
     if (drawing || dealing || reading || picks.includes(index) || picks.length >= count) return;
-    if (!hasLoginHint()) return setNeedLogin(true);
+    if (!canDraw()) return setNeedLogin(true);
     setNeedLogin(false);
     const next = [...picks, index];
     setPicks(next);
@@ -93,7 +95,7 @@ export function TarotReader({ topics, spreads, initialSpread, initialTopic, lock
   /** Nút "Rút N lá ngay": máy chọn ngẫu nhiên các lá còn lại, lần lượt từng lá cho giống thật. */
   function autoPick() {
     if (drawing || dealing || reading) return;
-    if (!hasLoginHint()) return setNeedLogin(true);
+    if (!canDraw()) return setNeedLogin(true);
     setNeedLogin(false);
     const remaining = Array.from({ length: 78 }, (_, i) => i).filter((i) => !picks.includes(i));
     const need = count - picks.length;
@@ -237,7 +239,8 @@ export function TarotReader({ topics, spreads, initialSpread, initialTopic, lock
             </div>
           )}
           {shareMsg && <p className="mt-3 break-all text-xs text-muted">{shareMsg}</p>}
-          {needLogin && <LoginNotice what="rút bài" />}
+          {needLogin && <LoginNotice what="rút bài" trial={!hasLoginHint()} />}
+          {guestDone && reading && <LoginNotice what="rút bài" trial />}
           {error && <p className="mt-3 text-sm text-rose">{error}</p>}
         </div>
 

@@ -1,21 +1,30 @@
 "use server";
 
+import { cookies } from "next/headers";
 import { z } from "zod";
 import { getAllCards } from "@/lib/data/cards";
 import { getSession, getSessionToken } from "@/lib/auth";
 import { resolveReading, saveReading, saveReadingForUser } from "@/lib/data/readings";
+import { GUEST_DRAW_COOKIE } from "@/lib/login-hint";
+import { rateLimit } from "@/lib/rate-limit";
 import { getSpreadBySlug, getTopicBySlug } from "@/lib/data/reference";
 import { ENABLE_REVERSED } from "@/lib/site";
 import { drawCards } from "@/lib/tarot/draw";
 import type { Reading } from "@/lib/tarot/reading";
 
-/** savedId: có khi người rút đã đăng nhập — kết quả tự lưu vào lịch sử xem bài của họ. */
-export type DrawResult = { ok: true; reading: Reading; savedId?: string } | { ok: false; error: string; needLogin?: boolean };
+/** savedId: có khi người rút đã đăng nhập — kết quả tự lưu vào lịch sử xem bài của họ. guest: lượt rút thử miễn phí của khách chưa đăng nhập (không lưu lịch sử). */
+export type DrawResult = { ok: true; reading: Reading; savedId?: string; guest?: boolean } | { ok: false; error: string; needLogin?: boolean };
 
 /** Rút bài phía server để client không tự chọn lá và không cần tải toàn bộ lời giải. */
 export async function drawReadingAction(input: { spread: string; topic: string }): Promise<DrawResult> {
-  // Khách xem được các trang nhưng phải có tài khoản mới rút bài.
-  if (!(await getSession())) return { ok: false, error: "Bạn cần đăng ký / đăng nhập để rút bài.", needLogin: true };
+  // Khách chưa đăng nhập được rút thử 1 lần (đánh dấu bằng cookie ở thiết bị + giới hạn 3 lượt/ngày theo IP để chống lách bằng xóa cookie).
+  const session = await getSession();
+  const store = await cookies();
+  if (!session) {
+    if (store.has(GUEST_DRAW_COOKIE) || !(await rateLimit("guest-draw", 3, 86400))) {
+      return { ok: false, error: "Bạn đã dùng lượt rút thử miễn phí. Vui lòng đăng ký / đăng nhập để rút tiếp.", needLogin: true };
+    }
+  }
   const [spread, topic] = await Promise.all([getSpreadBySlug(input.spread), getTopicBySlug(input.topic)]);
   if (!spread || !topic) return { ok: false, error: "Kiểu trải bài hoặc chủ đề không hợp lệ." };
 
@@ -23,7 +32,12 @@ export async function drawReadingAction(input: { spread: string; topic: string }
   const picks = drawCards(deck, spread.positions.length, ENABLE_REVERSED);
   const token = await getSessionToken();
   const savedId = token ? await saveReadingForUser(token, spread.slug, topic.slug, picks) : null;
-  return { ok: true, reading: await resolveReading(spread, topic, picks), savedId: savedId ?? undefined };
+  const reading = await resolveReading(spread, topic, picks);
+  if (session) return { ok: true, reading, savedId: savedId ?? undefined };
+
+  // Dùng hết lượt rút thử: đánh dấu thiết bị (cookie đọc được ở trình duyệt để báo sớm, không cần bảo mật vì server còn giới hạn theo IP).
+  store.set(GUEST_DRAW_COOKIE, "1", { maxAge: 60 * 60 * 24 * 365, path: "/", sameSite: "lax", secure: process.env.NODE_ENV === "production" });
+  return { ok: true, reading, guest: true };
 }
 
 const shareSchema = z.object({
