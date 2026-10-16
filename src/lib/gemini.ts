@@ -15,7 +15,7 @@ export class GeminiError extends Error {
   }
 }
 
-type GenerateOptions = { system: string; user: string; maxTokens?: number; temperature?: number };
+type GenerateOptions = { system: string; user: string; maxTokens?: number; temperature?: number; /** true = bắt buộc trả JSON hợp lệ (responseMimeType) */ json?: boolean };
 
 const RETRYABLE = new Set([429, 500, 502, 503, 504]);
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
@@ -24,7 +24,7 @@ export function geminiModel() {
   return process.env.GEMINI_MODEL ?? "";
 }
 
-export async function geminiGenerate({ system, user, maxTokens = 900, temperature = 0.9 }: GenerateOptions): Promise<string> {
+export async function geminiGenerate({ system, user, maxTokens = 900, temperature = 0.9, json = false }: GenerateOptions): Promise<string> {
   const key = process.env.GEMINI_API_KEY;
   const model = process.env.GEMINI_MODEL;
   if (!key || !model) throw new GeminiError("Thiếu GEMINI_API_KEY hoặc GEMINI_MODEL trong .env");
@@ -34,7 +34,7 @@ export async function geminiGenerate({ system, user, maxTokens = 900, temperatur
     JSON.stringify({
       systemInstruction: { parts: [{ text: system }] },
       contents: [{ role: "user", parts: [{ text: user }] }],
-      generationConfig: { maxOutputTokens: maxTokens, temperature, ...(thinking ? { thinkingConfig: thinking } : {}) },
+      generationConfig: { maxOutputTokens: maxTokens, temperature, ...(json ? { responseMimeType: "application/json" } : {}), ...(thinking ? { thinkingConfig: thinking } : {}) },
     });
 
   let thinking: Record<string, unknown> | null = { thinkingLevel: "minimal" };

@@ -1,5 +1,6 @@
 import { timingSafeEqual } from "node:crypto";
 import { NextResponse } from "next/server";
+import { summarizeDueConsults } from "@/lib/ai/consult-engine";
 import { notifyBookingExpired, notifyPaymentsAwaiting, notifyPlanExpiring, type AwaitingPayment } from "@/lib/notify/transactional";
 import { serverSecret } from "@/lib/server-secret";
 import { db } from "@/lib/supabase/server";
@@ -26,6 +27,7 @@ function authorized(req: Request) {
  * trên VPS dùng crontab / cron-job.org). Mỗi việc idempotent nên gọi dư cũng an toàn:
  *   1. hủy đơn + lịch chưa thanh toán quá 24 giờ (mở lại khung giờ, báo khách);
  *   2. nhắc khách có gói trả phí hết hạn trong vòng 1 ngày;
+ *   4. tóm tắt các phiên tư vấn đã kết thúc mà chưa có bản tóm tắt (tối đa 5 phiên mỗi lần);
  *   3. nhắc admin các đơn khách đã báo chuyển khoản quá 2 giờ mà chưa được duyệt (chỉ nhắc, không tự hủy).
  */
 export async function GET(req: Request) {
@@ -33,7 +35,7 @@ export async function GET(req: Request) {
   if (ok === null) return NextResponse.json({ message: "CRON_SECRET chưa được cấu hình" }, { status: 503 });
   if (!ok) return NextResponse.json({ message: "unauthorized" }, { status: 401 });
 
-  const result = { expiredOrders: 0, expiredBookings: 0, reminders: 0, awaitingReminded: 0 };
+  const result = { expiredOrders: 0, expiredBookings: 0, reminders: 0, awaitingReminded: 0, consultSummarized: 0 };
 
   const expired = await db().rpc("system_expire_payments", { p_secret: serverSecret(), p_hours: ORDER_TTL_HOURS });
   if (expired.error) console.error("system_expire_payments:", expired.error.message);
@@ -59,6 +61,8 @@ export async function GET(req: Request) {
     await notifyPaymentsAwaiting(list);
     result.awaitingReminded = list.length;
   }
+
+  result.consultSummarized = await summarizeDueConsults(5);
 
   return NextResponse.json(result);
 }

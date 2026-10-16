@@ -4420,3 +4420,168 @@ details.toc {
   line-height: 20px;
   text-align: center;
 }
+
+/* ══ TƯ VẤN CÂU HỎI TỔNG HỢP (khối giới thiệu ở /dat-lich + hộp thoại) ═════════ */
+.cs-promo {
+  margin-top: 24px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 22px;
+  align-items: center;
+  background: linear-gradient(135deg, var(--purple-l), var(--ora-l));
+  border: 1.5px solid var(--ora-g);
+  border-radius: var(--r2);
+  padding: 24px 26px;
+}
+.cs-promo-t {
+  font-family: var(--pf);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 6px;
+}
+.cs-promo-d {
+  font-size: 13.5px;
+  line-height: 1.7;
+  color: var(--muted);
+  max-width: 640px;
+}
+.cs-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin-top: 12px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.cs-promo-cta {
+  text-align: center;
+  min-width: 190px;
+}
+.cs-price {
+  font-family: var(--pf);
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--ora);
+  line-height: 1.1;
+}
+.cs-price span {
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--muted);
+}
+@media (max-width: 720px) {
+  .cs-promo {
+    grid-template-columns: 1fr;
+  }
+}
+.cs-modal {
+  max-width: 680px;
+  padding: 22px 22px 18px;
+}
+.cs-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 8px;
+}
+.cs-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 10px 14px;
+  background: var(--bg);
+}
+.cs-item-b {
+  flex: 1;
+  min-width: 0;
+}
+.cs-item-t {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ink);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.cs-item-m {
+  font-size: 11.5px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+.cs-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 0 28px 10px 0;
+  font-size: 12.5px;
+}
+.cs-bar-t {
+  font-family: var(--pf);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--ink);
+  flex: 1;
+  min-width: 140px;
+}
+.cs-chip {
+  background: var(--purple-l);
+  color: var(--purple);
+  border-radius: 10px;
+  padding: 3px 10px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.cs-chip.warn {
+  background: var(--rose-l);
+  color: var(--rose);
+}
+.cs-box {
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface);
+  overflow: hidden;
+}
+.cs-box .ai-chat-msgs {
+  min-height: 240px;
+  max-height: min(52vh, 460px);
+}
+.cs-cards {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin: 4px 0 2px;
+  padding: 10px;
+  border-radius: 12px;
+  background: var(--purple-l);
+}
+.cs-sum {
+  margin: 12px 14px 14px;
+  border-left: 3px solid var(--ora);
+  background: var(--ora-l);
+  border-radius: 10px;
+  padding: 12px 14px;
+  font-size: 13px;
+  line-height: 1.7;
+  white-space: pre-line;
+}
+.cs-sum b {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--ora);
+}
+.cs-note {
+  font-size: 11.5px;
+  color: var(--muted);
+  line-height: 1.6;
+  margin-top: 10px;
+}
+.cs-center {
+  text-align: center;
+  padding: 22px 14px;
+}

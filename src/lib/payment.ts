@@ -23,7 +23,7 @@ export const BANKS = [
   { code: "VBA", name: "Agribank" },
 ] as const;
 
-export type PaymentKind = "plan" | "booking" | "gift";
+export type PaymentKind = "plan" | "booking" | "gift" | "consult";
 export type PaymentStatus = "pending" | "paid" | "cancelled" | "refunded";
 
 /** Trạng thái hiển thị: suy ra từ status trong database + việc khách đã bấm "Đã thanh toán" hay chưa. */
@@ -37,7 +37,7 @@ export const PAYMENT_STATE: Record<PaymentState, string> = {
   refunded: "Đã hoàn tiền",
 };
 export const PAYMENT_STATE_CLASS: Record<PaymentState, string> = { unpaid: "sp-miss", awaiting: "sp-wait", paid: "sp-done", cancelled: "sp-miss", refunded: "sp-wait" };
-export const PAYMENT_KIND: Record<PaymentKind, string> = { plan: "Gói AI", booking: "Đặt lịch", gift: "Quà tặng" };
+export const PAYMENT_KIND: Record<PaymentKind, string> = { plan: "Gói AI", booking: "Đặt lịch", gift: "Quà tặng", consult: "Tư vấn" };
 
 export const paymentState = (status: PaymentStatus, confirmed: boolean): PaymentState =>
   status === "pending" ? (confirmed ? "awaiting" : "unpaid") : status;

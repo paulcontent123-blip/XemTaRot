@@ -3,9 +3,9 @@
 import { useRef } from "react";
 
 /** Nút "Hoàn tiền": hỏi ghi chú hoàn tiền (bắt buộc, gửi cho khách trong email) rồi gửi form. */
-export function RefundPaymentButton({ code, amount, kind }: { code: string; amount: string; kind: "plan" | "booking" | "gift" }) {
+export function RefundPaymentButton({ code, amount, kind }: { code: string; amount: string; kind: "plan" | "booking" | "gift" | "consult" }) {
   const note = useRef<HTMLInputElement>(null);
-  const effect = kind === "plan" ? "Gói của khách sẽ bị thu hồi về gói miễn phí." : kind === "booking" ? "Lịch của khách sẽ bị hủy và mở lại khung giờ." : "Quà tặng sẽ bị hủy.";
+  const effect = kind === "plan" ? "Gói của khách sẽ bị thu hồi về gói miễn phí." : kind === "booking" ? "Lịch của khách sẽ bị hủy và mở lại khung giờ." : kind === "consult" ? "Phiên tư vấn của khách sẽ bị hủy (không dùng được nữa)." : "Quà tặng sẽ bị hủy.";
   return (
     <>
       <input ref={note} type="hidden" name="note" />

@@ -1,6 +1,9 @@
+import { ConsultPromo } from "@/components/consult/consult-promo";
 import { PendingOrders } from "@/components/payment/pending-orders";
 import { BookingFlow } from "@/components/booking/booking-flow";
 import { PageHead } from "@/components/page-head";
+import { getSession } from "@/lib/auth";
+import { getConsultConfig } from "@/lib/data/consult";
 import { getBookingConfig, getBookingPlans } from "@/lib/data/booking";
 import { getReaders } from "@/lib/data/home";
 import { getTopics } from "@/lib/data/reference";
@@ -18,7 +21,7 @@ export default async function BookingPage(props: PageProps<"/dat-lich">) {
     const v = sp[k];
     return (Array.isArray(v) ? v[0] : v) ?? "";
   };
-  const [plans, readers, topics, config] = await Promise.all([getBookingPlans(), getReaders(), getTopics(), getBookingConfig()]);
+  const [plans, readers, topics, config, consult, session] = await Promise.all([getBookingPlans(), getReaders(), getTopics(), getBookingConfig(), getConsultConfig(), getSession()]);
 
   return (
     <>
@@ -44,6 +47,7 @@ export default async function BookingPage(props: PageProps<"/dat-lich">) {
           initialVoucher={one("voucher").slice(0, 30)}
           initialRef={one("ref").slice(0, 60)}
         />
+        <ConsultPromo config={consult} loggedIn={!!session} autoOpen={one("tu-van") === "1"} />
         <div className="hb" style={{ marginTop: 24 }}>
           <div className="hb-t">🔒 Cam kết nền tảng</div>
           <div className="hb-b">

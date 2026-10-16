@@ -10,7 +10,7 @@ export type Database = {
   // Allows to automatically instantiate createClient with right options
   // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
   __InternalSupabase: {
-    PostgrestVersion: "14.5"
+    PostgrestVersion: "14.18"
   }
   public: {
     Tables: {
@@ -581,6 +581,166 @@ export type Database = {
           slug?: string
         }
         Relationships: []
+      }
+      consult_knowledge: {
+        Row: {
+          advice: string | null
+          card_slugs: string[]
+          created_at: string
+          id: string
+          norm: string
+          question_summary: string
+          session_id: string
+          situation: string | null
+          topic: string | null
+        }
+        Insert: {
+          advice?: string | null
+          card_slugs?: string[]
+          created_at?: string
+          id?: string
+          norm: string
+          question_summary: string
+          session_id: string
+          situation?: string | null
+          topic?: string | null
+        }
+        Update: {
+          advice?: string | null
+          card_slugs?: string[]
+          created_at?: string
+          id?: string
+          norm?: string
+          question_summary?: string
+          session_id?: string
+          situation?: string | null
+          topic?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "consult_knowledge_session_id_fkey"
+            columns: ["session_id"]
+            isOneToOne: true
+            referencedRelation: "consult_sessions"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      consult_messages: {
+        Row: {
+          cards: Json | null
+          content: string
+          created_at: string
+          id: number
+          kind: string
+          role: string
+          session_id: string
+        }
+        Insert: {
+          cards?: Json | null
+          content: string
+          created_at?: string
+          id?: never
+          kind: string
+          role: string
+          session_id: string
+        }
+        Update: {
+          cards?: Json | null
+          content?: string
+          created_at?: string
+          id?: never
+          kind?: string
+          role?: string
+          session_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "consult_messages_session_id_fkey"
+            columns: ["session_id"]
+            isOneToOne: false
+            referencedRelation: "consult_sessions"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      consult_sessions: {
+        Row: {
+          busy_at: string | null
+          cards: Json
+          closed_at: string | null
+          created_at: string
+          ends_at: string | null
+          id: string
+          intake_used: number
+          max_minutes: number
+          max_questions: number
+          payment_id: string | null
+          questions_used: number
+          started_at: string | null
+          summary: string | null
+          summary_at: string | null
+          summary_tries: number
+          title: string | null
+          topic: string | null
+          user_id: string
+        }
+        Insert: {
+          busy_at?: string | null
+          cards?: Json
+          closed_at?: string | null
+          created_at?: string
+          ends_at?: string | null
+          id?: string
+          intake_used?: number
+          max_minutes: number
+          max_questions: number
+          payment_id?: string | null
+          questions_used?: number
+          started_at?: string | null
+          summary?: string | null
+          summary_at?: string | null
+          summary_tries?: number
+          title?: string | null
+          topic?: string | null
+          user_id: string
+        }
+        Update: {
+          busy_at?: string | null
+          cards?: Json
+          closed_at?: string | null
+          created_at?: string
+          ends_at?: string | null
+          id?: string
+          intake_used?: number
+          max_minutes?: number
+          max_questions?: number
+          payment_id?: string | null
+          questions_used?: number
+          started_at?: string | null
+          summary?: string | null
+          summary_at?: string | null
+          summary_tries?: number
+          title?: string | null
+          topic?: string | null
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "consult_sessions_payment_id_fkey"
+            columns: ["payment_id"]
+            isOneToOne: false
+            referencedRelation: "payments"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "consult_sessions_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "users"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       council_stats: {
         Row: {
@@ -1821,6 +1981,44 @@ export type Database = {
       }
       _booking_ended: { Args: { p_id: string }; Returns: boolean }
       _booking_hold_expired: { Args: { p_booking: string }; Returns: boolean }
+      _consult_json: {
+        Args: { s: Database["public"]["Tables"]["consult_sessions"]["Row"] }
+        Returns: Json
+      }
+      _consult_norm: { Args: { p_text: string }; Returns: string }
+      _consult_owned: {
+        Args: { p_id: string; p_token: string }
+        Returns: {
+          busy_at: string | null
+          cards: Json
+          closed_at: string | null
+          created_at: string
+          ends_at: string | null
+          id: string
+          intake_used: number
+          max_minutes: number
+          max_questions: number
+          payment_id: string | null
+          questions_used: number
+          started_at: string | null
+          summary: string | null
+          summary_at: string | null
+          summary_tries: number
+          title: string | null
+          topic: string | null
+          user_id: string
+        }
+        SetofOptions: {
+          from: "*"
+          to: "consult_sessions"
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
+      _consult_state: {
+        Args: { s: Database["public"]["Tables"]["consult_sessions"]["Row"] }
+        Returns: string
+      }
       _create_session: { Args: { p_user_id: string }; Returns: string }
       _effective_plan: { Args: { p_user: string }; Returns: string }
       _gift_issue: { Args: { p_id: string }; Returns: string }
@@ -2353,6 +2551,45 @@ export type Database = {
         Args: { p_new: string; p_old: string; p_token: string }
         Returns: Json
       }
+      app_consult_abort_turn: {
+        Args: { p_id: string; p_msg_id: number; p_token: string }
+        Returns: undefined
+      }
+      app_consult_begin_turn: {
+        Args: { p_id: string; p_text: string; p_token: string }
+        Returns: Json
+      }
+      app_consult_close: {
+        Args: { p_id: string; p_token: string }
+        Returns: Json
+      }
+      app_consult_config: { Args: never; Returns: Json }
+      app_consult_create_order: {
+        Args: { p_method: string; p_token: string }
+        Returns: Json
+      }
+      app_consult_end_turn: {
+        Args: {
+          p_cards: Json
+          p_counted: boolean
+          p_id: string
+          p_intake: boolean
+          p_msgs: Json
+          p_title: string
+          p_token: string
+          p_topic: string
+        }
+        Returns: Json
+      }
+      app_consult_get: {
+        Args: { p_id: string; p_token: string }
+        Returns: Json
+      }
+      app_consult_list: { Args: { p_token: string }; Returns: Json }
+      app_consult_start: {
+        Args: { p_greeting: string; p_id: string; p_token: string }
+        Returns: Json
+      }
       app_create_booking: {
         Args: {
           p_date: string
@@ -2506,6 +2743,37 @@ export type Database = {
       }
       system_admin_emails: { Args: { p_secret: string }; Returns: string[] }
       system_booking_info: {
+        Args: { p_id: string; p_secret: string }
+        Returns: Json
+      }
+      system_consult_due: {
+        Args: { p_limit: number; p_secret: string }
+        Returns: Json
+      }
+      system_consult_similar: {
+        Args: {
+          p_cards: string[]
+          p_limit: number
+          p_query: string
+          p_secret: string
+        }
+        Returns: Json
+      }
+      system_consult_store: {
+        Args: {
+          p_advice: string
+          p_cards: string[]
+          p_id: string
+          p_question: string
+          p_secret: string
+          p_situation: string
+          p_summary: string
+          p_title: string
+          p_topic: string
+        }
+        Returns: Json
+      }
+      system_consult_transcript: {
         Args: { p_id: string; p_secret: string }
         Returns: Json
       }

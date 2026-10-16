@@ -11,6 +11,7 @@ export const metadata: Metadata = {
 const NAV: NavItem[] = [
   { href: "/tai-khoan", label: "Tổng quan", icon: "🏠" },
   { href: "/tai-khoan/lich-su", label: "Lịch sử xem bài", icon: "🔮" },
+  { href: "/tai-khoan/tu-van", label: "Câu hỏi tổng hợp", icon: "💬" },
   { href: "/tai-khoan/lich-hen", label: "Lịch đã đặt", icon: "📅" },
   { href: "/tai-khoan/qua-tang", label: "Quà đã tặng", icon: "🎁" },
   { href: "/tai-khoan/goi", label: "Gói & Thanh toán", icon: "🚀", section: "Cài đặt" },

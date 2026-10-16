@@ -192,7 +192,7 @@ export function notifyBookingSelfService(bookingId: string, kind: "cancelled" | 
 type PaymentInfo = {
   id: string;
   code: string;
-  kind: "plan" | "booking" | "gift";
+  kind: "plan" | "booking" | "gift" | "consult";
   target_id: string | null;
   title: string;
   amount: number;
@@ -242,9 +242,11 @@ export function notifyPaymentPaid(paymentId: string, opts: { alsoAdmin?: boolean
           ? [p.plan_stored ? `Gói ${p.plan_name ?? ""} đã được thêm vào kho gói của bạn, chưa mất ngày nào của gói đang dùng. Vào mục Gói & Thanh toán để chọn lúc nào muốn dùng.` : `Gói ${p.plan_name ?? ""} của bạn đã được kích hoạt và có hiệu lực ngay. Chúc bạn có những trải nghiệm AI Tarot thật hay.`]
           : booking
             ? ["Lịch xem bài của bạn đã được xác nhận. Reader sẽ liên hệ bạn qua Zalo đúng giờ hẹn."]
-            : ["Đơn của bạn đã được xác nhận thanh toán. Cảm ơn bạn đã tin tưởng XemTarot."],
+            : p.kind === "consult"
+              ? ["Phiên tư vấn câu hỏi tổng hợp của bạn đã sẵn sàng. Vào trang Đặt lịch, chọn \"Trả lời câu hỏi tổng hợp\" và bấm bắt đầu khi bạn thuận tiện — thời gian chỉ được tính từ lúc bạn bắt đầu."]
+              : ["Đơn của bạn đã được xác nhận thanh toán. Cảm ơn bạn đã tin tưởng XemTarot."],
         rows,
-        cta: plan ? { label: "Xem gói của tôi", href: url("/tai-khoan/goi") } : booking ? { label: "Xem lịch đã đặt", href: url("/tai-khoan/lich-hen") } : undefined,
+        cta: plan ? { label: "Xem gói của tôi", href: url("/tai-khoan/goi") } : booking ? { label: "Xem lịch đã đặt", href: url("/tai-khoan/lich-hen") } : p.kind === "consult" ? { label: "Bắt đầu phiên tư vấn", href: url("/dat-lich") } : undefined,
       }),
       `payment-paid/${p.id}`,
     );
@@ -303,7 +305,7 @@ export function notifyPaymentRefunded(paymentId: string) {
         subject: `Đã hoàn tiền đơn ${p.code} — XemTarot`,
         heading: `Chúng tôi đã hoàn tiền cho đơn ${p.code}`,
         paragraphs: [
-          p.kind === "plan" ? "Gói của bạn đã được thu hồi và tài khoản về gói miễn phí." : p.kind === "booking" ? "Lịch xem bài của bạn đã được hủy." : "Quà tặng này đã được hủy.",
+          p.kind === "plan" ? "Gói của bạn đã được thu hồi và tài khoản về gói miễn phí." : p.kind === "booking" ? "Lịch xem bài của bạn đã được hủy." : p.kind === "consult" ? "Phiên tư vấn của bạn đã được hủy." : "Quà tặng này đã được hủy.",
           ...(p.refund_note ? [`Thông tin hoàn tiền: ${p.refund_note}`] : []),
           "Tiền thường về tài khoản của bạn trong 1–3 ngày làm việc tùy ngân hàng. Cần hỗ trợ thêm, bạn cứ nhắn Zalo hoặc liên hệ với chúng tôi nhé.",
         ],
