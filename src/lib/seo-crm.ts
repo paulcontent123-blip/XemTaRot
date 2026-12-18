@@ -83,6 +83,8 @@ export function applySeo(meta: Metadata, o: SeoOverride, path: string): Metadata
       siteName: SITE.name,
       locale: SITE.locale,
       type: "website",
+      // Trang chưa có ảnh chia sẻ thì dùng biểu tượng web (có sẵn ở /favicon.ico) để mạng xã hội không để trống.
+      images: meta.openGraph?.images ?? [`${SITE.url}/favicon.ico`],
     };
   }
   return out;
