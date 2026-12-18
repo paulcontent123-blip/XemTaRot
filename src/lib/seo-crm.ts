@@ -11,7 +11,7 @@ import { SITE } from "./site";
 //   SEO_SITE_KEY - khóa riêng của web này, lấy từ dashboard (npm run seo:site-key xemtarot.com.vn)
 //
 // Trang của web được dựng sẵn (ISR). Không đọc header/cookie ở đây để trang vẫn là HTML tĩnh; sửa đổi có hiệu lực khi
-// trang được dựng lại: ngay lập tức nếu dashboard gọi /api/seo-crm/revalidate, chậm nhất sau SEO_CACHE_SECONDS.
+// trang được dựng lại: ngay lập tức nếu dashboard gọi /api/seo-crm/revalidate, chậm nhất khi trang tự dựng lại theo chu kỳ (10 phút đến 1 giờ). LƯU Ý khi build: phải đặt SEO_CRM_URL và SEO_SITE_KEY (xem chú thích ở getSeoOverride).
 
 export type SeoOverride = {
   title?: string;
@@ -25,41 +25,51 @@ export const SEO_CACHE_SECONDS = 300;
 export const seoTag = (path: string) => `seo-crm:${path}`;
 export const PATH_OK = /^\/[A-Za-z0-9/._~%-]{0,200}$/;
 
-// Cầu dao: dashboard hỏng hoặc treo một lần thì nghỉ 30 giây, không để mỗi trang phải chờ thêm.
+// Dashboard chạy trên Vercel (gói miễn phí): lần gọi đầu có thể mất vài giây vì khởi động lạnh. Việc dựng lại trang chạy nền nên chờ lâu
+// không ảnh hưởng người xem; gọi quá sớm thì trang bị lưu "không có sửa đổi" cho tới lần dựng lại sau.
+const TIMEOUT_MS = 8000;
+const TRIES = 2;
+
+// Cầu dao: dashboard hỏng hoặc treo cả hai lần thử thì nghỉ 20 giây, không để mỗi trang phải chờ thêm.
 let downUntil = 0;
 
 const text = (v: unknown, max: number) =>
   typeof v === "string" && v.length > 0 && v.length <= max && !/[<>]/.test(v) ? v : undefined;
 
-/** Lấy sửa đổi của một trang. Lỗi gì cũng trả {} (web chạy như cũ). */
+/** Lấy sửa đổi của một trang. Lỗi gì cũng trả {} (web chạy như cũ) và ghi lý do vào log (không ghi khóa). */
 export async function getSeoOverride(path: string): Promise<SeoOverride> {
   const base = process.env.SEO_CRM_URL;
   const key = process.env.SEO_SITE_KEY;
   if (Date.now() < downUntil) return {};
   if (!base || !key || !PATH_OK.test(path) || path.includes("..")) return {};
-  try {
-    const res = await fetch(`${base.replace(/\/$/, "")}/api/public/seo?path=${encodeURIComponent(path)}`, {
-      headers: { "x-seo-site": SITE.domain, "x-seo-key": key },
-      next: { revalidate: SEO_CACHE_SECONDS, tags: [seoTag(path)] },
-      signal: AbortSignal.timeout(2500),
-    });
-    if (!res.ok) {
-      downUntil = Date.now() + 30_000;
-      return {};
+  for (let attempt = 1; attempt <= TRIES; attempt++) {
+    try {
+      const res = await fetch(`${base.replace(/\/$/, "")}/api/public/seo?path=${encodeURIComponent(path)}`, {
+        headers: { "x-seo-site": SITE.domain, "x-seo-key": key },
+        // Nhãn theo trang: lệnh làm mới của dashboard (revalidateTag) chỉ chạm được các trang đã hỏi dashboard khi dựng, nên PHẢI build
+        // với SEO_CRM_URL và SEO_SITE_KEY để mọi trang có nhãn này.
+        next: { revalidate: SEO_CACHE_SECONDS, tags: [seoTag(path)] },
+        signal: AbortSignal.timeout(TIMEOUT_MS),
+      });
+      if (res.ok) {
+        const raw = (await res.json()) as Record<string, unknown>;
+        // Không tin tuyệt đối dashboard: chỉ nhận đúng các giá trị mở cho Google.
+        return {
+          title: text(raw.title, 70),
+          description: text(raw.description, 170),
+          canonical: raw.canonical === "self" ? "self" : undefined,
+          robots: raw.robots === "index" ? "index" : undefined,
+          share: raw.share === "auto" ? "auto" : undefined,
+        };
+      }
+      console.error(`[seo-crm] ${path}: dashboard trả ${res.status} (lần ${attempt}/${TRIES})`);
+      if (res.status < 500) break; // 4xx là cấu hình sai (khóa, địa chỉ), thử lại cũng vô ích
+    } catch (e) {
+      console.error(`[seo-crm] ${path}: ${e instanceof Error ? e.name : "lỗi"} (lần ${attempt}/${TRIES})`);
     }
-    const raw = (await res.json()) as Record<string, unknown>;
-    // Không tin tuyệt đối dashboard: chỉ nhận đúng các giá trị mở cho Google.
-    return {
-      title: text(raw.title, 70),
-      description: text(raw.description, 170),
-      canonical: raw.canonical === "self" ? "self" : undefined,
-      robots: raw.robots === "index" ? "index" : undefined,
-      share: raw.share === "auto" ? "auto" : undefined,
-    };
-  } catch {
-    downUntil = Date.now() + 30_000;
-    return {};
   }
+  downUntil = Date.now() + 20_000;
+  return {};
 }
 
 const plainTitle = (t: Metadata["title"]): string | undefined =>

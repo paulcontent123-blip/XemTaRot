@@ -1,5 +1,5 @@
 import { createHash, timingSafeEqual } from "node:crypto";
-import { revalidatePath, revalidateTag } from "next/cache";
+import { revalidateTag } from "next/cache";
 import { NextResponse } from "next/server";
 import { PATH_OK, seoTag } from "@/lib/seo-crm";
 
@@ -22,7 +22,9 @@ export async function POST(request: Request) {
   if (typeof path !== "string" || !PATH_OK.test(path) || path.includes("..")) {
     return NextResponse.json({ error: "path không hợp lệ" }, { status: 400 });
   }
-  revalidateTag(seoTag(path), { expire: 0 });
-  revalidatePath(path);
+  // "max": giữ trang cũ cho người đang xem và dựng bản mới ở nền (lần xem đầu sau lệnh vẫn thấy bản cũ, lần sau là bản mới).
+  // KHÔNG dùng { expire: 0 } hay revalidatePath: với trang /boi-bai-tarot/<chủ-đề> (dynamicParams = false) chúng xóa trang ngay và
+  // Next không dựng lại được (NoFallbackError), để lại trang hỏng/404 (xảy ra ngày 18/12).
+  revalidateTag(seoTag(path), "max");
   return NextResponse.json({ ok: true });
 }
