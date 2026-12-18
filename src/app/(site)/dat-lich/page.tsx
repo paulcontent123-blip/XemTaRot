@@ -7,9 +7,9 @@ import { getConsultConfig } from "@/lib/data/consult";
 import { getBookingConfig, getBookingPlans } from "@/lib/data/booking";
 import { getReaders } from "@/lib/data/home";
 import { getTopics } from "@/lib/data/reference";
-import { pageMetadata } from "@/lib/seo";
+import { seoPage } from "@/lib/seo-crm";
 
-export const metadata = pageMetadata({
+export const generateMetadata = () => seoPage({
   title: "Đặt lịch xem bài Tarot 1-1 cùng Reader",
   description: "Đặt lịch xem bài Tarot 1-1 với Reader chuyên nghiệp qua Zalo Video / Zoom. Chọn gói, chọn Reader và khung giờ phù hợp. Không hợp năng lượng — đổi Reader miễn phí.",
   path: "/dat-lich",

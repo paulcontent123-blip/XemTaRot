@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { Fragment } from "react";
 import { BlogGrid } from "@/components/blog-grid";
@@ -11,7 +12,7 @@ import { getGiftPackages, getHomeStats, getPartners, getReaders, getTestimonials
 import { getCategories, getPublishedPosts } from "@/lib/data/posts";
 import { getSpreads, getTopics } from "@/lib/data/reference";
 import { formatVnd, formatVndShort } from "@/lib/format";
-import { pageMetadata } from "@/lib/seo";
+import { seoPage } from "@/lib/seo-crm";
 import { SITE } from "@/lib/site";
 
 // Title + description nguyên văn từ thiết kế gốc.
@@ -29,10 +30,11 @@ const HOME_TITLE = "XemTarot.com.vn — Tarot Online · AI 24/7 · Reader 1-1";
 const HOME_DESCRIPTION =
   "XemTarot.com.vn — Bói bài Tarot online miễn phí. Rút bài AI 24/7, đặt lịch Reader 1-1, học Tarot, quà tặng tâm linh.";
 
-export const metadata = {
-  ...pageMetadata({ title: HOME_TITLE, description: HOME_DESCRIPTION, path: "/" }),
-  title: { absolute: HOME_TITLE },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const meta = await seoPage({ title: HOME_TITLE, description: HOME_DESCRIPTION, path: "/" });
+  // Tiêu đề trang chủ không đi qua mẫu "%s | XemTarot".
+  return typeof meta.title === "string" ? { ...meta, title: { absolute: meta.title } } : meta;
+}
 
 // Chưa có trang đặt lịch / mua quà: các nút đó tạm dẫn về form liên hệ.
 const BOOKING_HREF = "/dat-lich";

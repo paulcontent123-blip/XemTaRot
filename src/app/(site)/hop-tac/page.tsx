@@ -4,9 +4,9 @@ import { PageHead } from "@/components/page-head";
 import { getBookingPlans } from "@/lib/data/booking";
 import { getSiteSettings } from "@/lib/data/home";
 import { getAdvisors, getCouncilStats, getCourses, getHubs } from "@/lib/data/partnership";
-import { pageMetadata } from "@/lib/seo";
+import { seoPage } from "@/lib/seo-crm";
 
-export const metadata = pageMetadata({
+export const generateMetadata = () => seoPage({
   title: "Hợp tác — Tuyển Reader, XemTarot Academy, sự kiện B2B, Affiliate",
   description: "Gia nhập đội ngũ Reader Tarot, học tại XemTarot Academy, thuê Reader cho sự kiện doanh nghiệp, trở thành cộng tác viên affiliate hoặc đặt banner quảng cáo trên XemTarot.",
   path: "/hop-tac",

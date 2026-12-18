@@ -1,9 +1,9 @@
 import Link from "next/link";
 import { PageHead } from "@/components/page-head";
 import { getSpreads } from "@/lib/data/reference";
-import { pageMetadata } from "@/lib/seo";
+import { seoPage } from "@/lib/seo-crm";
 
-export const metadata = pageMetadata({
+export const generateMetadata = () => seoPage({
   title: "Các kiểu trải bài Tarot phổ biến",
   description: "Hướng dẫn các kiểu trải bài Tarot: 1 lá, 3 lá Quá khứ – Hiện tại – Tương lai, 5 lá và Celtic Cross 10 lá.",
   path: "/trai-bai",

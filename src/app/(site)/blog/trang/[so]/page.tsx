@@ -2,7 +2,7 @@ import { notFound, redirect } from "next/navigation";
 import { BlogListing, blogPageCount } from "@/components/blog-listing";
 import { PageHead } from "@/components/page-head";
 import { getCategories, getPublishedPosts } from "@/lib/data/posts";
-import { pageMetadata } from "@/lib/seo";
+import { seoPage } from "@/lib/seo-crm";
 
 export const revalidate = 600;
 
@@ -15,7 +15,7 @@ const pageNo = (so: string) => (/^\d{1,4}$/.test(so) ? Number(so) : 0);
 
 export async function generateMetadata(props: PageProps<"/blog/trang/[so]">) {
   const n = pageNo((await props.params).so);
-  return pageMetadata({
+  return seoPage({
     title: `Blog Tarot — Trang ${n}`,
     description: "Kiến thức Tarot cho người mới, cách đọc bài, ý nghĩa các lá bài và chiêm tinh, chữa lành.",
     path: `/blog/trang/${n}`,

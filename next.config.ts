@@ -8,6 +8,10 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [{ source: "/admin/login", destination: "/dang-nhap", permanent: false }];
   },
+  // Báo cho dashboard SEO (vea-seo) biết web đã cài gói nhận sửa đổi: nút "Kiểm tra cài đặt" đọc header này (thay đổi 014).
+  async headers() {
+    return [{ source: "/:path*", headers: [{ key: "x-seo-crm", value: "1" }] }];
+  },
   images: {
     remotePatterns: cloudName ? [{ protocol: "https", hostname: "res.cloudinary.com", pathname: `/${cloudName}/image/upload/**` }] : [],
   },

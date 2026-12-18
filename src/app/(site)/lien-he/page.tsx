@@ -1,9 +1,9 @@
 import Link from "next/link";
 import { ContactForm } from "@/components/contact-form";
 import { PageHead } from "@/components/page-head";
-import { pageMetadata } from "@/lib/seo";
+import { seoPage } from "@/lib/seo-crm";
 
-export const metadata = pageMetadata({
+export const generateMetadata = () => seoPage({
   title: "Liên hệ",
   description: "Liên hệ với XemTarot để được tư vấn, hợp tác hoặc góp ý.",
   path: "/lien-he",

@@ -4,7 +4,7 @@ import { PageHead } from "@/components/page-head";
 import { TarotReader } from "@/components/tarot/tarot-reader";
 import { TopicGrid } from "@/components/topic-grid";
 import { getReaderOptions, getSpreads, getTopicBySlug, getTopics } from "@/lib/data/reference";
-import { pageMetadata } from "@/lib/seo";
+import { seoPage } from "@/lib/seo-crm";
 
 export const dynamicParams = false;
 
@@ -15,7 +15,7 @@ export async function generateStaticParams() {
 export async function generateMetadata(props: PageProps<"/boi-bai-tarot/[chu-de]">) {
   const topic = await getTopicBySlug((await props.params)["chu-de"]);
   if (!topic) return {};
-  return pageMetadata({ title: topic.metaTitle, description: topic.metaDescription, path: `/boi-bai-tarot/${topic.slug}` });
+  return seoPage({ title: topic.metaTitle, description: topic.metaDescription, path: `/boi-bai-tarot/${topic.slug}` });
 }
 
 export default async function TopicPage(props: PageProps<"/boi-bai-tarot/[chu-de]">) {

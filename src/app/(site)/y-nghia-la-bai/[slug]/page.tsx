@@ -14,7 +14,7 @@ import {
 } from "@/lib/data/cards";
 import { getPublishedPosts } from "@/lib/data/posts";
 import { getTopics } from "@/lib/data/reference";
-import { pageMetadata } from "@/lib/seo";
+import { seoPage } from "@/lib/seo-crm";
 import { ENABLE_REVERSED } from "@/lib/site";
 
 export const dynamicParams = false;
@@ -27,7 +27,7 @@ export async function generateMetadata(props: PageProps<"/y-nghia-la-bai/[slug]"
   const card = await getCardBySlug((await props.params).slug);
   if (!card) return {};
   const hasContent = (await getCardSlugsWithContent()).has(card.slug);
-  return pageMetadata({
+  return seoPage({
     // Trang chưa có lời giải là nội dung mỏng — chặn index cho tới khi viết xong.
     noindex: !hasContent,
     title: `Ý nghĩa lá ${card.nameEn} (${card.nameVi}) trong Tarot`,

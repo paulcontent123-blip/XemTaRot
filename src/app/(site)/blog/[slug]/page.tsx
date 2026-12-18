@@ -8,7 +8,8 @@ import { PostToc } from "@/components/post-toc";
 import { getAllCards } from "@/lib/data/cards";
 import { getCategories, getPostBySlug, getPublishedPosts, isThinPost } from "@/lib/data/posts";
 import { renderPostContent } from "@/lib/post-html";
-import { absoluteUrl, pageMetadata } from "@/lib/seo";
+import { absoluteUrl } from "@/lib/seo";
+import { seoPage } from "@/lib/seo-crm";
 import { SITE } from "@/lib/site";
 
 export const revalidate = 600;
@@ -20,7 +21,7 @@ export async function generateStaticParams() {
 export async function generateMetadata(props: PageProps<"/blog/[slug]">) {
   const post = await getPostBySlug((await props.params).slug);
   if (!post) return {};
-  return pageMetadata({
+  return seoPage({
     title: post.metaTitle ?? post.title,
     description: post.metaDescription ?? post.excerpt ?? post.title,
     path: `/blog/${post.slug}`,

@@ -3,7 +3,7 @@ import { InternalLinks } from "@/components/internal-links";
 import { PageHead } from "@/components/page-head";
 import { TarotReader } from "@/components/tarot/tarot-reader";
 import { getDefaultTopic, getReaderOptions, getSpreadBySlug, getSpreads } from "@/lib/data/reference";
-import { pageMetadata } from "@/lib/seo";
+import { seoPage } from "@/lib/seo-crm";
 
 export const dynamicParams = false;
 
@@ -14,7 +14,7 @@ export async function generateStaticParams() {
 export async function generateMetadata(props: PageProps<"/trai-bai/[kieu]">) {
   const spread = await getSpreadBySlug((await props.params).kieu);
   if (!spread) return {};
-  return pageMetadata({ title: spread.h1, description: spread.metaDescription, path: `/trai-bai/${spread.slug}` });
+  return seoPage({ title: spread.h1, description: spread.metaDescription, path: `/trai-bai/${spread.slug}` });
 }
 
 export default async function SpreadPage(props: PageProps<"/trai-bai/[kieu]">) {

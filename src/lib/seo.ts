@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { SITE } from "./site";
 
-type PageMetaInput = {
+export type PageMetaInput = {
   title: string;
   description: string;
   path: string;

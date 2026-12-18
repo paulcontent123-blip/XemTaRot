@@ -2,10 +2,10 @@ import { PageHead } from "@/components/page-head";
 import { CardTile } from "@/components/tarot/card-tile";
 import { getAllCards } from "@/lib/data/cards";
 import { getSuits } from "@/lib/data/reference";
-import { pageMetadata } from "@/lib/seo";
+import { seoPage } from "@/lib/seo-crm";
 import type { TarotCard } from "@/lib/tarot/types";
 
-export const metadata = pageMetadata({
+export const generateMetadata = () => seoPage({
   title: "Ý nghĩa 78 lá bài Tarot",
   description:
     "Tra cứu ý nghĩa 78 lá bài Tarot: 22 lá Ẩn Chính và 56 lá Ẩn Phụ (Gậy, Cốc, Kiếm, Tiền) theo tình yêu, công việc, tài chính, sức khỏe.",

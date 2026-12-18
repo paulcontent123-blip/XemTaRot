@@ -3,7 +3,7 @@ import { TestimonialGrid } from "@/components/home/testimonial-grid";
 import { PageHead } from "@/components/page-head";
 import { Pager } from "@/components/pager";
 import { getTestimonials } from "@/lib/data/home";
-import { pageMetadata } from "@/lib/seo";
+import { seoPage } from "@/lib/seo-crm";
 import { pathPage, pathPageParams, paginate } from "@/lib/pagination";
 
 export const revalidate = 600;
@@ -17,7 +17,7 @@ export async function generateStaticParams() {
 
 export async function generateMetadata(props: PageProps<"/phan-hoi-khach-hang/[[...trang]]">) {
   const n = pathPage((await props.params).trang) ?? 1;
-  return pageMetadata({
+  return seoPage({
     title: n > 1 ? `Khách hàng nói gì về XemTarot — Trang ${n}` : "Khách hàng nói gì về XemTarot",
     description: "Phản hồi thật của khách hàng sau khi xem bài Tarot cùng AI và Reader tại XemTarot.",
     path: n > 1 ? `${BASE}/trang/${n}` : BASE,

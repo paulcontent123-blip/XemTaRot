@@ -1,11 +1,11 @@
 import { BlogListing } from "@/components/blog-listing";
 import { PageHead } from "@/components/page-head";
 import { getCategories, getPublishedPosts } from "@/lib/data/posts";
-import { pageMetadata } from "@/lib/seo";
+import { seoPage } from "@/lib/seo-crm";
 
 export const revalidate = 600;
 
-export const metadata = pageMetadata({
+export const generateMetadata = () => seoPage({
   title: "Blog Tarot — Kiến thức Tarot & tâm linh",
   description: "Kiến thức Tarot cho người mới, cách đọc bài, ý nghĩa các lá bài và chiêm tinh, chữa lành.",
   path: "/blog",

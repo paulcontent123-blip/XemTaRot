@@ -3,7 +3,7 @@ import { ReaderGrid } from "@/components/home/reader-grid";
 import { PageHead } from "@/components/page-head";
 import { Pager } from "@/components/pager";
 import { getReaders } from "@/lib/data/home";
-import { pageMetadata } from "@/lib/seo";
+import { seoPage } from "@/lib/seo-crm";
 import { pathPage, pathPageParams, paginate } from "@/lib/pagination";
 
 export const revalidate = 600;
@@ -22,7 +22,7 @@ export async function generateStaticParams() {
 
 export async function generateMetadata(props: PageProps<"/doi-ngu-reader/[[...trang]]">) {
   const n = pathPage((await props.params).trang) ?? 1;
-  return pageMetadata({
+  return seoPage({
     title: n > 1 ? `Đội ngũ Reader Tarot — Trang ${n}` : "Đội ngũ Reader Tarot",
     description: "Các Reader Tarot được XemTarot sát hạch: chuyên môn, điểm đánh giá thật từ khách hàng và lịch xem bài 1-1.",
     path: n > 1 ? `${BASE}/trang/${n}` : BASE,

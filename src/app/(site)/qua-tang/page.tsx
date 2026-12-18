@@ -2,9 +2,9 @@ import { PendingOrders } from "@/components/payment/pending-orders";
 import { GiftFlow } from "@/components/gift/gift-flow";
 import { PageHead } from "@/components/page-head";
 import { getGiftPackages } from "@/lib/data/home";
-import { pageMetadata } from "@/lib/seo";
+import { seoPage } from "@/lib/seo-crm";
 
-export const metadata = pageMetadata({
+export const generateMetadata = () => seoPage({
   title: "Quà tặng tâm linh — Tặng E-Voucher xem bài Tarot",
   description: "Tặng người thân E-Voucher xem bài Tarot 1-1 cùng Reader: gói Tiêu chuẩn, Healing, VIP. Thiệp điện tử kèm mã kích hoạt gửi qua Zalo hoặc Email.",
   path: "/qua-tang",

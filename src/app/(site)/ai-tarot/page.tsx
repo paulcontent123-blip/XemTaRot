@@ -7,10 +7,10 @@ import { getAiHistory, getAiStatus } from "@/lib/data/ai";
 import { getAllCards } from "@/lib/data/cards";
 import { getPlans } from "@/lib/data/home";
 import { formatVnd, periodLabel } from "@/lib/format";
-import { pageMetadata } from "@/lib/seo";
+import { seoPage } from "@/lib/seo-crm";
 import { cardSymbol } from "@/lib/tarot/symbol";
 
-export const metadata = pageMetadata({
+export const generateMetadata = () => seoPage({
   title: "AI Tarot 24/7 — Hỏi đáp Tarot với trí tuệ nhân tạo",
   description: "AI Tarot: đặt câu hỏi, lật 3 lá bài và nhận luận giải Tarot bằng trí tuệ nhân tạo, phân tích theo bối cảnh riêng của bạn. 1 câu miễn phí mỗi ngày.",
   path: "/ai-tarot",

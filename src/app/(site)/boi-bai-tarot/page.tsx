@@ -2,9 +2,9 @@ import { PageHead } from "@/components/page-head";
 import { TarotReader } from "@/components/tarot/tarot-reader";
 import { TopicGrid } from "@/components/topic-grid";
 import { getDefaultTopic, getReaderOptions, getTopics } from "@/lib/data/reference";
-import { pageMetadata } from "@/lib/seo";
+import { seoPage } from "@/lib/seo-crm";
 
-export const metadata = pageMetadata({
+export const generateMetadata = () => seoPage({
   title: "Bói bài Tarot miễn phí — Rút bài online",
   description:
     "Rút bài Tarot online miễn phí: chọn chủ đề, chọn kiểu trải 1 lá, 3 lá, 5 lá hoặc Celtic Cross và nhận luận giải cho từng lá.",

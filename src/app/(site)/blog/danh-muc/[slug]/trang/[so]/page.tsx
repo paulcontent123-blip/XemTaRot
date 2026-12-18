@@ -2,7 +2,7 @@ import { notFound, redirect } from "next/navigation";
 import { BlogListing, blogPageCount } from "@/components/blog-listing";
 import { PageHead } from "@/components/page-head";
 import { getCategories, getPublishedPosts } from "@/lib/data/posts";
-import { pageMetadata } from "@/lib/seo";
+import { seoPage } from "@/lib/seo-crm";
 
 export const revalidate = 600;
 
@@ -22,7 +22,7 @@ export async function generateMetadata(props: PageProps<"/blog/danh-muc/[slug]/t
   const category = (await getCategories()).find((c) => c.slug === slug);
   if (!category) return {};
   const n = pageNo(so);
-  return pageMetadata({
+  return seoPage({
     title: `${category.name} — Blog Tarot, trang ${n}`,
     description: category.description ?? `Các bài viết về ${category.name.toLowerCase()} trên blog Tarot.`,
     path: `/blog/danh-muc/${category.slug}/trang/${n}`,
