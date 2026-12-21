@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Inter, Playfair_Display } from "next/font/google";
 import Script from "next/script";
+import GoogleAnalytics from "@/components/GoogleAnalytics";
 import { SITE } from "@/lib/site";
 import "./globals.css";
 
@@ -15,6 +16,8 @@ export const metadata: Metadata = {
   title: { default: `${SITE.name} — Bói bài Tarot online miễn phí`, template: `%s | ${SITE.name}` },
   description: SITE.description,
   openGraph: { siteName: SITE.name, locale: SITE.locale, type: "website" },
+  // Google Search Console (xác minh bằng thẻ meta): điền NEXT_PUBLIC_GSC_VERIFICATION; bỏ trống = không xuất thẻ.
+  verification: process.env.NEXT_PUBLIC_GSC_VERIFICATION ? { google: process.env.NEXT_PUBLIC_GSC_VERIFICATION } : undefined,
 };
 
 // Áp dụng giao diện sáng/tối đã lưu TRƯỚC khi trang hiển thị (tránh nháy màu). Mặc định: sáng như thiết kế gốc.
@@ -36,6 +39,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       </head>
       <body className="flex min-h-screen flex-col">
         {children}
+        {process.env.NEXT_PUBLIC_GA_ID && <GoogleAnalytics id={process.env.NEXT_PUBLIC_GA_ID} />}
         {/* Plausible Analytics (TechSpec): bật bằng NEXT_PUBLIC_PLAUSIBLE_DOMAIN; không đo khu vực quản trị/tài khoản/thanh toán. */}
         {process.env.NEXT_PUBLIC_PLAUSIBLE_DOMAIN && (
           <Script

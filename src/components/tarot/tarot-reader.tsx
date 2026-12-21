@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState, useTransition } from "react";
 import { LoginNotice } from "@/components/login-notice";
 import { canDraw, hasLoginHint } from "@/lib/login-hint";
-import { drawReadingAction, shareReadingAction } from "@/lib/actions/reading";
+import { drawReadingAction, shareReadingAction, topicAccessAction } from "@/lib/actions/reading";
 import type { Reading } from "@/lib/tarot/reading";
 import type { ReaderOptions } from "@/lib/tarot/types";
 import { DeckFan } from "./deck-fan";
@@ -38,10 +38,26 @@ export function TarotReader({ topics, spreads, initialSpread, initialTopic, lock
   const [drawing, startDraw] = useTransition();
   const [sharing, startShare] = useTransition();
 
+  // Chủ đề VIP: trang công khai là HTML tĩnh nên quyền truy cập được hỏi server sau khi tải trang (null = đang kiểm tra).
+  const [access, setAccess] = useState<{ topic: string; loggedIn: boolean; allowed: boolean } | null>(null);
+
   const spread = spreads.find((s) => s.slug === spreadSlug) ?? spreads[0];
   const count = spread.positions.length;
+  const topic = topics.find((t) => t.slug === topicSlug);
+  const isVipTopic = !!topic?.isPremium;
+  const checked = access?.topic === topicSlug ? access : null;
+  const locked = isVipTopic && !checked?.allowed;
 
   useEffect(() => () => timers.current.forEach(clearTimeout), []);
+
+  useEffect(() => {
+    if (!isVipTopic) return;
+    let live = true;
+    topicAccessAction(topicSlug).then((r) => live && setAccess({ topic: topicSlug, ...r }));
+    return () => {
+      live = false;
+    };
+  }, [isVipTopic, topicSlug]);
 
   function reset() {
     timers.current.forEach(clearTimeout);
@@ -73,6 +89,7 @@ export function TarotReader({ topics, spreads, initialSpread, initialTopic, lock
       setDealing(false);
       if (!res.ok) {
         setPicks([]);
+        if (res.needVip) return setAccess({ topic: topicSlug, loggedIn: !res.needLogin, allowed: false });
         if (res.needLogin) return setNeedLogin(true);
         return setError(res.error);
       }
@@ -168,6 +185,7 @@ export function TarotReader({ topics, spreads, initialSpread, initialTopic, lock
                 <>
                   <span>{t.icon}</span>
                   <span>{t.fullName}</span>
+                  {t.isPremium && <span className="ml-auto text-[10px] font-bold text-amb">👑 VIP</span>}
                 </>
               );
               return lockTopic ? (
@@ -203,6 +221,49 @@ export function TarotReader({ topics, spreads, initialSpread, initialTopic, lock
       </aside>
 
       <div className="min-w-0">
+        {locked ? (
+          <div className="panel">
+            <div className="vip-lock">
+              <div className="vip-lock-ico">🔒</div>
+              <div className="vip-lock-title">
+                {topic?.icon} {topic?.fullName} — Chủ đề VIP
+              </div>
+              {!checked ? (
+                <p className="vip-lock-txt">Đang kiểm tra quyền truy cập…</p>
+              ) : (
+                <>
+                  <p className="vip-lock-txt">
+                    Chủ đề này dành riêng cho <strong>thành viên VIP</strong>, không nằm trong lượt rút miễn phí.
+                    {!checked.loggedIn && " Hãy đăng nhập — nếu tài khoản của bạn đang là VIP, bạn sẽ rút bài được ngay."}
+                  </p>
+                  <ul className="vip-lock-list">
+                    <li>✓ Rút bài không giới hạn ở các chủ đề VIP (Tarot năm, Tiền kiếp &amp; Nghiệp, Healing)</li>
+                    <li>✓ Lời giải chuyên sâu theo từng chủ đề</li>
+                    <li>✓ Lưu lịch sử và xuất Nhật ký Năng lượng PDF</li>
+                    <li>✓ Ưu tiên đặt lịch xem bài 1-1 với Reader</li>
+                  </ul>
+                  <div className="flex flex-wrap justify-center gap-2.5">
+                    {checked.loggedIn ? (
+                      <Link href="/tai-khoan/goi" className="btn-main" style={{ fontSize: 13, padding: "11px 24px" }}>
+                        👑 Nâng cấp gói VIP
+                      </Link>
+                    ) : (
+                      <Link href="/dang-nhap" className="btn-main" style={{ fontSize: 13, padding: "11px 24px" }}>
+                        Đăng nhập
+                      </Link>
+                    )}
+                    <Link href="/dat-lich?goi=vip-nam" className="btn-ghost" style={{ fontSize: 13, padding: "10px 20px" }}>
+                      Đặt lịch Reader VIP
+                    </Link>
+                  </div>
+                  <p className="vip-lock-txt" style={{ marginTop: 14 }}>
+                    Bạn vẫn có thể rút miễn phí ở các chủ đề có nhãn <strong>Miễn phí</strong> bên trái.
+                  </p>
+                </>
+              )}
+            </div>
+          </div>
+        ) : (
         <div className="panel">
           {!reading && (
             <>
@@ -234,7 +295,7 @@ export function TarotReader({ topics, spreads, initialSpread, initialTopic, lock
                 {drawing || dealing ? "Đang rút bài…" : `🎴 Rút ${picks.length ? count - picks.length : count} lá ngay`}
               </button>
               <button type="button" onClick={reset} disabled={drawing || dealing} className="btn-ghost" style={{ fontSize: 13, padding: "10px 20px" }}>
-                🔀 {picks.length ? "Chọn lại" : "Xáo bài"}
+                {picks.length ? "↩ Bỏ tất cả lá đã chọn" : "🔀 Xáo bài"}
               </button>
             </div>
           )}
@@ -243,8 +304,9 @@ export function TarotReader({ topics, spreads, initialSpread, initialTopic, lock
           {guestDone && reading && <LoginNotice what="rút bài" trial />}
           {error && <p className="mt-3 text-sm text-rose">{error}</p>}
         </div>
+        )}
 
-        {reading && <ReadingResult reading={reading} />}
+        {reading && !locked && <ReadingResult reading={reading} />}
 
         <div className="upsell">
           <div>

@@ -62,3 +62,11 @@ desktop.ini
 # Supabase CLI (trạng thái liên kết dự án cục bộ; supabase/.gitignore cũng đã chặn .temp)
 /supabase/.temp
 /supabase/.branches
+
+.vercel
+.env*
+
+# Gói deploy lên hosting
+/deploy
+/xemtarot-deploy.zip
+/xemtarot-update.zip

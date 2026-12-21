@@ -13,7 +13,7 @@ update public.topics set full_name = 'Sức Khoẻ & Năng Lượng', name = 'S�
 update public.topics set full_name = 'Tổng Quan Ngày Hôm Nay' where key = 'general';
 
 insert into public.topics (key, slug, sort_order, name, full_name, icon, short_description, h1, meta_title, meta_description, intro, advice, default_spread_slug, is_premium) values
-  ('year', 'tarot-nam', 6, 'Tarot năm', 'Bài Tarot Năm 2025', '⭐', 'Tổng quan vận mệnh cả năm — tình, tài, nghiệp',
+  ('year', 'tarot-nam', 6, 'Tarot năm', 'Bài Tarot Năm 2027', '⭐', 'Tổng quan vận mệnh cả năm — tình, tài, nghiệp',
    'Bói bài Tarot năm', 'Bói bài Tarot năm — Dự báo tổng quan cả năm',
    'Trải bài Tarot năm: tổng quan vận mệnh cả năm về tình yêu, tài chính, sự nghiệp và những cột mốc cần lưu ý.',
    'Nghĩ về một năm sắp tới của bạn, chọn kiểu trải bài rồi rút lá để nhận thông điệp tổng quan.',

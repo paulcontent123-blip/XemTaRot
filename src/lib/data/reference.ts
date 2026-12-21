@@ -68,7 +68,7 @@ export async function getSpreadBySlug(slug: string) {
 export async function getReaderOptions(): Promise<ReaderOptions> {
   const [topics, spreads] = await Promise.all([getTopics(), getSpreads()]);
   return {
-    topics: topics.map((t) => ({ slug: t.slug, name: t.name, fullName: t.fullName, icon: t.icon })),
+    topics: topics.map((t) => ({ slug: t.slug, name: t.name, fullName: t.fullName, icon: t.icon, isPremium: t.isPremium })),
     spreads: spreads.map((s) => ({
       slug: s.slug,
       name: s.name,
