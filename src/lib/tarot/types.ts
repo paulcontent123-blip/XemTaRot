@@ -74,7 +74,7 @@ export type Spread = {
 };
 
 /** Bản rút gọn gửi xuống client (công cụ rút bài). */
-export type TopicOption = { slug: string; name: string; fullName: string; icon: string };
+export type TopicOption = { slug: string; name: string; fullName: string; icon: string; isPremium: boolean };
 export type SpreadOption = Pick<Spread, "slug" | "name" | "layout" | "gridCols" | "menuLabel" | "isPremium"> & {
   positions: Pick<SpreadPosition, "name" | "col" | "row" | "crossing">[];
 };

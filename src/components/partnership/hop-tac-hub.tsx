@@ -6,7 +6,7 @@ import { formatVnd } from "@/lib/format";
 import type { Course, Hub, HubKey } from "@/lib/data/partnership";
 import { PartnerForm } from "./partner-form";
 
-type Modal = { kind: "b2b" | "affiliate" | "banner" | "academy"; course?: string } | null;
+type Modal = { kind: "banner" | "academy"; course?: string } | null;
 
 const B2B_EVENTS = ["Valentine / Lễ tình nhân", "Halloween", "Khai trương / Grand opening", "Team building", "Sinh nhật thương hiệu", "Khác"];
 const EXPERIENCE = ["Dưới 1 năm", "1-2 năm", "2-5 năm", "Trên 5 năm"];
@@ -36,9 +36,13 @@ export function HopTacHub({
 }) {
   const [readerOpen, setReaderOpen] = useState(false);
   const [academyOpen, setAcademyOpen] = useState(false);
+  const [b2bOpen, setB2bOpen] = useState(false);
+  const [affiliateOpen, setAffiliateOpen] = useState(false);
   const [modal, setModal] = useState<Modal>(null);
   const readerRef = useRef<HTMLDivElement>(null);
   const academyRef = useRef<HTMLDivElement>(null);
+  const b2bRef = useRef<HTMLDivElement>(null);
+  const affiliateRef = useRef<HTMLDivElement>(null);
 
   function open(key: HubKey | "banner") {
     if (key === "reader") {
@@ -47,6 +51,12 @@ export function HopTacHub({
     } else if (key === "academy") {
       setAcademyOpen(true);
       setTimeout(() => academyRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }), 60);
+    } else if (key === "b2b") {
+      setB2bOpen(true);
+      setTimeout(() => b2bRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }), 60);
+    } else if (key === "affiliate") {
+      setAffiliateOpen(true);
+      setTimeout(() => affiliateRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }), 60);
     } else setModal({ kind: key });
   }
 
@@ -58,8 +68,19 @@ export function HopTacHub({
       if (key) open(key);
     };
     apply();
+    // Bấm link menu khi đang ở sẵn trang này: Next đổi URL bằng pushState nên KHÔNG có sự kiện hashchange → tự bắt cú bấm vào link cùng trang.
+    const onClick = (e: MouseEvent) => {
+      const a = (e.target as Element | null)?.closest?.("a[href*='#']") as HTMLAnchorElement | null;
+      if (!a || a.pathname !== window.location.pathname) return;
+      const key = MAP[a.hash];
+      if (key) setTimeout(() => open(key), 0);
+    };
     window.addEventListener("hashchange", apply);
-    return () => window.removeEventListener("hashchange", apply);
+    document.addEventListener("click", onClick);
+    return () => {
+      window.removeEventListener("hashchange", apply);
+      document.removeEventListener("click", onClick);
+    };
   }, []);
 
   useEffect(() => {
@@ -187,51 +208,61 @@ export function HopTacHub({
         </div>
       )}
 
+      {b2bOpen && (
+        <div ref={b2bRef} id="b2b" style={{ marginTop: 40 }}>
+          <div className="sec-label" style={{ marginBottom: 14 }}>
+            Báo giá Reader sự kiện B2B
+          </div>
+          <div className="form-box" style={{ maxWidth: 560 }}>
+            <div className="modal-title">🏢 Dịch Vụ Reader Sự Kiện</div>
+            <div className="modal-sub">Báo giá trong 2 giờ làm việc. Phục vụ toàn quốc.</div>
+            <PartnerForm
+              kind="b2b"
+              submitLabel="Yêu cầu báo giá"
+              rows={[
+                [{ name: "company", label: "Tên doanh nghiệp / Nhãn hàng", required: true, placeholder: "Công ty / Cửa hàng ABC" }],
+                [
+                  { name: "zalo", label: "Liên hệ", type: "tel", required: true, placeholder: "0912 xxx xxx" },
+                  { name: "readers", label: "Số Reader cần", type: "select", options: ["3 Reader", "4 Reader", "5 Reader", "5+ Reader"] },
+                ],
+                [{ name: "email", label: "Email (tùy chọn, để nhận phản hồi)", type: "email", placeholder: "email@gmail.com" }],
+                [{ name: "event_type", label: "Loại sự kiện", type: "select", options: B2B_EVENTS }],
+                [{ name: "event_info", label: "Ngày tổ chức & Địa điểm", placeholder: "VD: 14/2/2026 · Vincom Đồng Khởi Q1 TP.HCM" }],
+              ]}
+            />
+          </div>
+        </div>
+      )}
+
+      {affiliateOpen && (
+        <div ref={affiliateRef} id="affiliate" style={{ marginTop: 40 }}>
+          <div className="sec-label" style={{ marginBottom: 14 }}>
+            Đăng ký Affiliate &amp; Referral
+          </div>
+          <div className="form-box" style={{ maxWidth: 560 }}>
+            <div className="modal-title">📢 Đăng ký Cộng tác viên Affiliate</div>
+            <div className="modal-sub">Nhận link riêng, theo dõi doanh thu và thanh toán hoa hồng hàng tuần.</div>
+            <PartnerForm
+              kind="affiliate"
+              submitLabel="Đăng ký CTV"
+              rows={[
+                [{ name: "name", label: "Họ tên / Nghệ danh", required: true, placeholder: "VD: Luna" }],
+                [{ name: "zalo", label: "Số Zalo liên hệ", type: "tel", required: true, placeholder: "0912 xxx xxx" }],
+                [{ name: "email", label: "Email (tùy chọn, để nhận phản hồi)", type: "email", placeholder: "email@gmail.com" }],
+                [{ name: "channel", label: "Link kênh TikTok / Instagram / Facebook", placeholder: "https://tiktok.com/@tenban" }],
+                [{ name: "note", label: "Bạn dự định giới thiệu XemTarot thế nào? (tùy chọn)", type: "textarea", placeholder: "Clip TikTok, livestream, bài viết..." }],
+              ]}
+            />
+          </div>
+        </div>
+      )}
+
       {modal && (
         <div className="modal-overlay on" onClick={() => setModal(null)} role="presentation">
           <div className="modal" role="dialog" aria-modal="true" onClick={(e) => e.stopPropagation()}>
             <button type="button" className="modal-close" onClick={() => setModal(null)} aria-label="Đóng">
               ×
             </button>
-            {modal.kind === "b2b" && (
-              <>
-                <div className="modal-title">🏢 Dịch Vụ Reader Sự Kiện</div>
-                <div className="modal-sub">Báo giá trong 2 giờ làm việc. Phục vụ toàn quốc.</div>
-                <PartnerForm
-                  kind="b2b"
-                  submitLabel="Yêu cầu báo giá"
-                  onDone={() => setModal(null)}
-                  rows={[
-                    [{ name: "company", label: "Tên doanh nghiệp / Nhãn hàng", required: true, placeholder: "Công ty / Cửa hàng ABC" }],
-                    [
-                      { name: "zalo", label: "Liên hệ", type: "tel", required: true, placeholder: "0912 xxx xxx" },
-                      { name: "readers", label: "Số Reader cần", type: "select", options: ["3 Reader", "4 Reader", "5 Reader", "5+ Reader"] },
-                    ],
-                    [{ name: "email", label: "Email (tùy chọn, để nhận phản hồi)", type: "email", placeholder: "email@gmail.com" }],
-                    [{ name: "event_type", label: "Loại sự kiện", type: "select", options: B2B_EVENTS }],
-                    [{ name: "event_info", label: "Ngày tổ chức & Địa điểm", placeholder: "VD: 14/2/2026 · Vincom Đồng Khởi Q1 TP.HCM" }],
-                  ]}
-                />
-              </>
-            )}
-            {modal.kind === "affiliate" && (
-              <>
-                <div className="modal-title">📢 Đăng ký Cộng tác viên Affiliate</div>
-                <div className="modal-sub">Nhận link riêng, theo dõi doanh thu và thanh toán hoa hồng hàng tuần.</div>
-                <PartnerForm
-                  kind="affiliate"
-                  submitLabel="Đăng ký CTV"
-                  onDone={() => setModal(null)}
-                  rows={[
-                    [{ name: "name", label: "Họ tên / Nghệ danh", required: true, placeholder: "VD: Luna" }],
-                    [{ name: "zalo", label: "Số Zalo liên hệ", type: "tel", required: true, placeholder: "0912 xxx xxx" }],
-                    [{ name: "email", label: "Email (tùy chọn, để nhận phản hồi)", type: "email", placeholder: "email@gmail.com" }],
-                    [{ name: "channel", label: "Link kênh TikTok / Instagram / Facebook", placeholder: "https://tiktok.com/@tenban" }],
-                    [{ name: "note", label: "Bạn dự định giới thiệu XemTarot thế nào? (tùy chọn)", type: "textarea", placeholder: "Clip TikTok, livestream, bài viết..." }],
-                  ]}
-                />
-              </>
-            )}
             {modal.kind === "banner" && (
               <>
                 <div className="modal-title">📣 Đặt Banner Quảng Cáo</div>

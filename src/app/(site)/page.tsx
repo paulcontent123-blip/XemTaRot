@@ -111,7 +111,7 @@ export default async function HomePage() {
             </div>
           </div>
           <HomeDraw
-            topics={drawTopics.map((t) => ({ slug: t.slug, name: t.name, fullName: t.fullName, icon: t.icon }))}
+            topics={drawTopics.map((t) => ({ slug: t.slug, name: t.name, fullName: t.fullName, icon: t.icon, isPremium: t.isPremium }))}
             oneCardSpread={oneCard.slug}
             initialTopic={drawTopics[0]?.slug ?? topics[0].slug}
           />

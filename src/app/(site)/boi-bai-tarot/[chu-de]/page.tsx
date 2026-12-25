@@ -33,7 +33,7 @@ export default async function TopicPage(props: PageProps<"/boi-bai-tarot/[chu-de
           { name: "Bói bài Tarot", href: "/boi-bai-tarot" },
           { name: topic.fullName, href: `/boi-bai-tarot/${topic.slug}` },
         ]}
-        label={`${topic.icon} Xem bài miễn phí`}
+        label={topic.isPremium ? `${topic.icon} Chủ đề VIP · Dành cho thành viên VIP` : `${topic.icon} Xem bài miễn phí`}
         title={title}
         accent={accent}
         intro={topic.intro}

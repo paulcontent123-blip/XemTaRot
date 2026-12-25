@@ -4,8 +4,8 @@ import type { NextConfig } from "next";
 const cloudName = process.env.CLOUDINARY_CLOUD_NAME;
 
 const nextConfig: NextConfig = {
-  // Vietnix (cPanel Node.js, app.js -> server.js) chạy bản standalone: build với NEXT_OUTPUT=standalone. Vercel và dev không bị ảnh hưởng.
-  ...(process.env.NEXT_OUTPUT === "standalone" ? { output: "standalone" as const } : {}),
+  // Gói gọn thành thư mục tự chạy (.next/standalone) để đưa lên hosting Node.js (Vietnix).
+  output: "standalone",
   // Trang đăng nhập cũ của admin đã gộp vào trang đăng nhập chung.
   async redirects() {
     return [{ source: "/admin/login", destination: "/dang-nhap", permanent: false }];
